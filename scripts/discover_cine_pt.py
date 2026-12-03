@@ -65,7 +65,11 @@ def confirm_portuguese(path,duration,tmp):
     for i,at in enumerate([max(0,min(10,duration-25)),max(0,duration/2-12),max(0,duration-30)]):
         wav=tmp/("language-"+str(i)+".wav")
         run("ffmpeg","-nostdin","-y","-v","error","-ss",str(at),"-i",str(path),"-t","25","-vn","-ac","1","-ar","16000",str(wav),timeout=40)
-        segments,info=_language_model.transcribe(str(wav),beam_size=1,condition_on_previous_text=False,vad_filter=True)
+        import wave,numpy as np
+        with wave.open(str(wav),"rb") as handle:
+            assert handle.getnchannels()==1 and handle.getsampwidth()==2 and handle.getframerate()==16000
+            pcm=np.frombuffer(handle.readframes(handle.getnframes()),dtype="<i2").astype(np.float32)/32768.0
+        segments,info=_language_model.transcribe(pcm,beam_size=1,condition_on_previous_text=False,vad_filter=True)
         spoken=" ".join(x.text for x in segments).strip()
         if len(spoken)<8:continue
         results.append((info.language,round(info.language_probability,3)))
