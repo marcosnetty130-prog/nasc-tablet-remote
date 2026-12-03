@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T20:38:46.793183+00:00",
+  "generated_utc": "2026-12-03T20:43:14.291596+00:00",
   "status": "ready",
   "items": [
     {
@@ -153,6 +153,10 @@
     {
       "id": "everest_ShowEmth1954",
       "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_8e50b4d1076f1f7e7486",
+      "reason": "CalledProcessError"
     }
   ]
 }
