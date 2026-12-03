@@ -10,6 +10,8 @@ on:
       - 'scripts/verify_release_assets.py'
       - 'authorized_youtube.json'
       - 'movies.json'
+      - 'minhas_fontes_cine.txt'
+      - 'cine_catalog.json'
 permissions:
   contents: write
 concurrency:

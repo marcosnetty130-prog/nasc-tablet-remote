@@ -6,7 +6,9 @@ https://commons.wikimedia.org/wiki/Category:Videos_in_Brazilian_Portuguese
 https://archive.org/details/opensource_movies
 
 # ========== COLE SUAS FONTES DE FILMES E SERIES ABAIXO ==========
-# Uma URL raiz por linha (colecao, JSON, RSS, M3U).
+# Uma URL pública HTTP(S) por linha (JSON, RSS, M3U ou MP4 direto).
+# Sem filtro de idioma nas fontes manuais. Séries: Nome S01E02 ou JSON com series/season/episode.
+# O acervo automático Commons/Archive é separado das fontes manuais.
 # Exemplo: https://exemplo.invalid/catalogo.json
 # Ou: https://exemplo.invalid/catalogo.json | serie | Series
 # Use fontes autorizadas; nao cole senhas ou tokens.

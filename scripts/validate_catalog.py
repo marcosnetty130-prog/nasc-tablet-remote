@@ -3,15 +3,18 @@ import concurrent.futures,datetime,json,re,subprocess,urllib.request,urllib.pars
 from pathlib import Path
 MAX_BYTES=512*1024
 MAX_ITEMS=60
-# Explicit public origin policy. Extend deliberately after reviewing a new provider.
-HOSTS={"iptv-org.github.io","archive.org","www.archive.org","dai.google.com","rnw-rn.otteravision.com","cdn.live.br1.jmvstream.com","github.com","raw.githubusercontent.com","release-assets.githubusercontent.com","objects.githubusercontent.com"}
+# Public HTTP(S) only; no domain or language allowlist. CI runs in an isolated UID
+# with an egress firewall, including redirects and HLS child requests.
 def safe(url):
     u=urllib.parse.urlsplit(url)
     h=u.hostname or ""
-    if u.scheme!="https" or u.username or u.password or u.port not in (None,443) or u.fragment or u.query:raise ValueError("public HTTPS URL without token required")
-    if h not in HOSTS and not re.fullmatch(r"ia[0-9]+\.us\.archive\.org",h):raise ValueError("unreviewed origin")
-    for a in socket.getaddrinfo(h,443,type=socket.SOCK_STREAM):
-        if not ipaddress.ip_address(a[4][0]).is_global:raise ValueError("nonpublic origin")
+    if u.scheme not in ("http","https") or not h or u.username or u.password or u.port not in (None,80 if u.scheme=="http" else 443) or u.fragment:
+        raise ValueError("public HTTP(S) URL required")
+    if any(re.search(r"(?i)token|password|passwd|secret|signature|auth|session|api[_-]?key",k) for k,v in urllib.parse.parse_qsl(u.query)):
+        raise ValueError("credentials must not be published")
+    for a in socket.getaddrinfo(h,u.port or (443 if u.scheme=="https" else 80),type=socket.SOCK_STREAM):
+        ip=ipaddress.ip_address(a[4][0])
+        if not ip.is_global or ip.is_multicast or ip.is_reserved:raise ValueError("nonpublic origin")
     return url
 class Redirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
@@ -86,7 +89,6 @@ def expand(title,url,kind,cat):
             elif line and not line.startswith("#"):
                 try:
                     candidate=urllib.parse.urljoin(url,line)
-                    if urllib.parse.urlsplit(url).hostname=="iptv-org.github.io" and urllib.parse.urlsplit(candidate).hostname not in {"dai.google.com","sbtnews.maissbt.com","cdn.live.br1.jmvstream.com","rnw-rn.otteravision.com"}:continue
                     out.append(item(name,candidate,kind,attrs.get("group-title",cat),{"poster":attrs.get("tvg-logo",""),"description":attrs.get("description","")}))
                 except Exception:print("WARN collection item skipped")
     elif p.endswith(".json"):
@@ -118,20 +120,51 @@ def manual(kind):
             else:
                 if len(p) not in (1,3):raise ValueError("expected URL or URL | type | category")
                 url=p[0];name="";cat="Filmes" if len(p)==1 else p[1]+" "+p[2]
-                if urllib.parse.urlsplit(url).hostname=="commons.wikimedia.org":continue # handled by cine discovery workflow
-                if not url.startswith("https://"):raise ValueError("title awaits licensed source")
+                if urllib.parse.urlsplit(url).hostname in ("commons.wikimedia.org","archive.org") and urllib.parse.urlsplit(url).path.startswith(("/wiki/Category:","/details/")):continue # collection discovery workflow
             out.extend(expand(name,url,kind,cat))
         except Exception as e:print("WARN",file,"line",n,type(e).__name__,str(e)[:90])
     return out[:MAX_ITEMS]
+def compatible_variant(url):
+    # Select a small AVC rendition from a master playlist before decoding.
+    if not urllib.parse.urlsplit(url).path.lower().endswith(".m3u8"):return url
+    try:
+        body=read(url)
+        lines=body.splitlines();variants=[]
+        for i,line in enumerate(lines[:-1]):
+            if not line.startswith("#EXT-X-STREAM-INF:"):continue
+            m=re.search(r"RESOLUTION=(\d+)x(\d+)",line)
+            if not m:continue
+            w,h=map(int,m.groups())
+            if not (0<w<=640 and 0<h<=360):continue
+            if "CODECS=" in line and "avc1.42" not in line.lower():continue
+            child=lines[i+1].strip()
+            if not child or child.startswith("#"):continue
+            variants.append((w*h,safe(urllib.parse.urljoin(url,child))))
+        if variants:return min(variants)[1]
+    except Exception:pass
+    return url
+
 def probe(row,kind):
     try:
-        url=safe(row.get("url" if kind=="channels" else "url360",""))
-        p=subprocess.run(["ffprobe","-v","error","-rw_timeout","5000000","-analyzeduration","2500000","-probesize","524288","-show_streams","-show_format","-of","json",url],capture_output=True,text=True,timeout=15,check=True)
+        key="url" if kind=="channels" else "url360"
+        url=compatible_variant(safe(row.get(key,"")))
+        p=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","5000000","-analyzeduration","2500000","-probesize","524288","-show_streams","-show_format","-of","json",url],capture_output=True,text=True,timeout=15,check=True)
         d=json.loads(p.stdout);v=next(s for s in d["streams"] if s["codec_type"]=="video");a=next(s for s in d["streams"] if s["codec_type"]=="audio")
         if not (v.get("codec_name")=="h264" and "Baseline" in v.get("profile","") and v.get("width",9999)<=640 and v.get("height",9999)<=360 and v.get("pix_fmt")=="yuv420p" and a.get("codec_name")=="aac"):return None,"not_baseline_360p_aac"
-        q=subprocess.run(["ffmpeg","-nostdin","-v","info","-rw_timeout","5000000","-i",url,"-t","4","-vf","blackdetect=d=2:pix_th=0.10","-af","silencedetect=n=-50dB:d=2","-f","null","-"],capture_output=True,text=True,timeout=18,check=True)
+        q=subprocess.run(["ffmpeg","-nostdin","-v","info","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","5000000","-i",url,"-t","4","-vf","blackdetect=d=2:pix_th=0.10","-af","silencedetect=n=-50dB:d=2","-f","null","-"],capture_output=True,text=True,timeout=18,check=True)
         if "black_start:" in q.stderr or "silence_start:" in q.stderr:return None,"black_or_silent_sample"
-        x=dict(row,validation="runner_probe",width=v["width"],height=v["height"],profile=v["profile"],video_codec="h264",audio_codec="aac",audio_sample_rate=a.get("sample_rate"))
+        w,h=int(v["width"]),int(v["height"])
+        if w<=0 or h<=0 or not 0.2<=w/h<=5:return None,"invalid_aspect_ratio"
+        if not re.search(r"frame=\s*[1-9]\d*",q.stderr):return None,"no_decoded_frames"
+        x=dict(row,validation="runner_probe",width=w,height=h,profile=v["profile"],video_codec="h264",audio_codec="aac",audio_sample_rate=a.get("sample_rate"))
+        if kind=="channels":x["selected_url"]=url
+        else:x[key]=url
+        x["display_aspect_ratio"]=v.get("display_aspect_ratio","")
+        x["audio_language"]=a.get("tags",{}).get("language","und")
+        if kind=="movies" and urllib.parse.urlsplit(url).path.lower().endswith(".mp4"):
+            x["origin_url"]=url
+            x["poster_origin"]=x.get("poster","")
+            x["direct_stream"]=True
         # Archive.org metadata is used only for the actual item, never invented translations.
         if row.get("source")=="archive_org":
             m=re.match(r"https://archive.org/download/([^/]+)/",url)
@@ -149,14 +182,12 @@ def main():
         dest=Path(kind+"_validated.json")
         try:previous=json.loads(dest.read_text())
         except Exception:previous={}
-        rows=json.loads(Path(kind+".json").read_text())["items"]+manual(kind)
+        base_rows=json.loads(Path(kind+".json").read_text())["items"]
+        rows=base_rows+manual(kind) if kind=="channels" else manual(kind)+base_rows
         rows=list({r.get("id"):r for r in rows if r.get("id")}.values())[:MAX_ITEMS]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:results=list(ex.map(lambda x:probe(x,kind),rows))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:results=list(ex.map(lambda x:probe(x,kind),rows))
         fresh={x["id"]:x for x,s in results if x is not None}
         rejected=[{"id":r["id"],"reason":s} for r,(x,s) in zip(rows,results) if x is None]
-        for old in previous.get("items",[]):
-            if old.get("validation") in ("runner_probe","last_known_good") and old.get("id") not in fresh:
-                fresh[old["id"]]=dict(old,validation="last_known_good")
         payload={"schema":1,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"ready" if fresh else "no_compatible_sources","items":sorted(fresh.values(),key=lambda x:(str(x.get("series",x.get("title",""))).casefold(),int(x.get("season") or 0) if str(x.get("season") or 0).isdigit() else 0,int(x.get("episode") or 0) if str(x.get("episode") or 0).isdigit() else 0)),"rejected":rejected}
         temp=dest.with_suffix(".tmp");temp.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n");temp.replace(dest)
         print(kind,"approved or last known good",len(fresh),"rejected",len(rejected))

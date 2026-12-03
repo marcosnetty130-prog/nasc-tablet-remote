@@ -13,7 +13,7 @@ def probe(path):
     assert v["codec_name"]=="h264" and "Baseline" in v["profile"] and v["height"]<=360 and v["width"]<=640 and v["pix_fmt"]=="yuv420p" and a["codec_name"]=="aac" and int(a["sample_rate"]) in (44100,48000)
     return {"audio_sample_rate":int(a["sample_rate"]),"width":v["width"],"height":v["height"],"video_codec":"h264","profile":v["profile"],"audio_codec":"aac","duration":round(float(p["format"]["duration"]),2)}
 def transcode(src,dst):
-    run("ffmpeg","-nostdin","-y","-v","error","-i",str(src),"-t","180","-vf","scale=640:360:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:360:(ow-iw)/2:(oh-ih)/2,fps=25","-c:v","libx264","-profile:v","baseline","-level","3.0","-pix_fmt","yuv420p","-preset","veryfast","-crf","25","-maxrate","260k","-bufsize","520k","-af","loudnorm=I=-19:TP=-3:LRA=7","-c:a","aac","-ar","44100","-ac","2","-b:a","80k","-movflags","+faststart",str(dst),timeout=180)
+    run("ffmpeg","-nostdin","-y","-v","error","-i",str(src),"-t","240","-vf","scale=640:360:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:360:(ow-iw)/2:(oh-ih)/2,fps=25","-c:v","libx264","-profile:v","baseline","-level","3.0","-pix_fmt","yuv420p","-preset","veryfast","-crf","25","-maxrate","260k","-bufsize","520k","-af","loudnorm=I=-19:TP=-3:LRA=7","-c:a","aac","-ar","44100","-ac","2","-b:a","80k","-movflags","+faststart",str(dst),timeout=180)
 def gh(*args):return run("gh",*args)
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def entry(p,meta):
@@ -43,7 +43,7 @@ except Exception:old={}
 try: release=json.loads(gh("release","view",TAG,"--repo",REPO,"--json","assets"))
 except subprocess.CalledProcessError:release=None
 names={x["name"] for x in (release or {}).get("assets",[])}
-if old.get("input_hash")==version and old.get("status")=="ready" and any(x.get("source")=="authorized_youtube" for x in old.get("items",[])) and all(x.get("asset") in names and x.get("poster_asset") in names for x in old["items"]+old.get("movies",[])):
+if old.get("input_hash")==version and old.get("status")=="ready" and sum(x.get("source")=="authorized_youtube" for x in old.get("items",[]))>=3 and all(x.get("asset") in names and x.get("poster_asset") in names for x in old["items"]+old.get("movies",[])):
     print("CACHE_UNCHANGED");raise SystemExit(0)
 if release is None:gh("release","create",TAG,"--repo",REPO,"--title","Everest compatibility cache","--notes","Authorized media and generated compatibility test fixture; not a live streaming service.","--latest=false")
 items=[];movies=[]
@@ -57,7 +57,7 @@ with TemporaryDirectory() as tmp:
         try:
             url="https://www.youtube.com/watch?v="+vid
             meta=json.loads(run("yt-dlp","--ignore-config","--no-playlist","--skip-download","--dump-json",url,timeout=50))
-            if meta.get("duration",99999)>180 or meta.get("is_live"):continue
+            if meta.get("duration",99999)>240 or meta.get("is_live"):continue
             run("yt-dlp","--ignore-config","--no-playlist","--max-filesize","80M","-f","18/best[ext=mp4][height<=360]","-o",str(root/(vid+".source.%(ext)s")),url,timeout=90)
             src=root/(vid+".source.mp4")
             dst=root/(vid+".mp4");transcode(src,dst)
@@ -69,8 +69,8 @@ with TemporaryDirectory() as tmp:
     cfg=json.loads(Path("config.json").read_text(encoding="utf-8"))
     candidates=list(discover(cfg))
     print("REVIEWED_YOUTUBE_CANDIDATES",len(candidates),flush=True)
-    for candidate in candidates[:6]:
-        if len(items)>=4:break
+    for candidate in candidates[:12]:
+        if len(items)>=5:break
         if not candidate.get("youtube_reviewed") or not candidate.get("creator_language_evidence"):continue
         try:
             # Source review records contain an original YouTube ID; verify reviewed license.
@@ -88,7 +88,7 @@ with TemporaryDirectory() as tmp:
             src.write_bytes(req(candidate["source_url"],80*1024*1024)[0])
             meta=json.loads(run("ffprobe","-v","error","-show_format","-of","json",str(src)))
             duration=float(meta["format"]["duration"])
-            if duration<8 or duration>180:continue
+            if duration<8 or duration>240:continue
             dst=root/(vid+".mp4");transcode(src,dst)
             info={"videoId":vid,"title":candidate["title"],"source":"authorized_youtube","media_origin":"reviewed_wikimedia_commons","watch_url":"https://www.youtube.com/watch?v="+vid,"license":candidate["license"],"license_url":candidate["license_url"],"rights_reference":candidate["rights_reference"],"author":candidate["author"],"description":candidate["author"]+" · "+candidate["license"]+" · Conversão 360p","audio_language":candidate["audio_language"],"language_evidence":candidate["language_evidence"],"category":candidate["category"],"thumbnail":""}
             items.append(publish(dst,entry(dst,info)))
@@ -99,11 +99,11 @@ with TemporaryDirectory() as tmp:
     try:
         cine=json.loads(Path("cine_catalog.json").read_text(encoding="utf-8"))
         for candidate in cine.get("items",[]):
-            if len(items)>=4:break
+            if len(items)>=5:break
             vid=candidate.get("youtube_id","")
             if not re.fullmatch(r"[A-Za-z0-9_-]{11}",vid) or not candidate.get("youtube_license_review"):continue
             if candidate.get("source")!="wikimedia_commons" or not candidate.get("creator_language_evidence"):continue
-            if not 8<=candidate.get("duration",0)<=180:continue
+            if not 8<=candidate.get("duration",0)<=240:continue
             if any(x.get("videoId")==vid for x in items):continue
             if not re.fullmatch(r"https://creativecommons\.org/licenses/(?:by|by-sa)/[234]\.0/?",candidate.get("license_url","")):continue
             name=candidate["origin_url"].rsplit("/",1)[-1]
@@ -122,4 +122,5 @@ with TemporaryDirectory() as tmp:
     except Exception as ex:print("CINE_PROVENANCE_UNAVAILABLE",type(ex).__name__,flush=True)
     # The movie catalog is managed separately; no film cache is generated here.
 status="ready" if any(x.get("source")=="authorized_youtube" for x in items) else "partial"
+if status=="ready":items=[x for x in items if x.get("source")=="authorized_youtube"]
 Path("youtube_feed.json").write_text(json.dumps({"schema":1,"status":status,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"input_hash":version,"items":items,"movies":movies},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

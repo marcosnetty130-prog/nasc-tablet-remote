@@ -2,7 +2,8 @@
 https://iptv-org.github.io/iptv/countries/br.m3u
 
 # ========== COLE SUAS FONTES DE TV ABAIXO ==========
-# Uma URL por linha (M3U, M3U8, JSON, RSS).
+# Uma URL pública HTTP(S) por linha (M3U, M3U8, JSON, RSS ou MP4).
+# Sem whitelist de domínio; rede privada, credenciais e formatos incompatíveis são recusados.
 # Exemplo: https://exemplo.invalid/lista.m3u
 # Ou: Nome da fonte | https://exemplo.invalid/lista.m3u
 # Use fontes publicas autorizadas. Nao cole senhas ou tokens.
