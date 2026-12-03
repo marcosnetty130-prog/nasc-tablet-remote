@@ -73,18 +73,15 @@ with TemporaryDirectory() as tmp:
         if len(items)>=4:break
         if not candidate.get("youtube_reviewed") or not candidate.get("creator_language_evidence"):continue
         try:
-            d=api(action="wbgetentities",ids="M"+candidate["source_id"],props="claims")
-            entity=d.get("entities",{}).get("M"+candidate["source_id"],{})
-            claims=entity.get("statements",entity.get("claims",{})).get("P1651",[])
-            ids=[x.get("mainsnak",{}).get("datavalue",{}).get("value","") for x in claims]
-            vid=next((x for x in ids if isinstance(x,str) and re.fullmatch(r"[A-Za-z0-9_-]{11}",x)),None)
-            if vid is None:
-                source=api(action="query",pageids=candidate["source_id"],prop="revisions",rvprop="content",rvslots="main")
-                page=source.get("query",{}).get("pages",[{}])[0]
-                wiki=page.get("revisions",[{}])[0].get("slots",{}).get("main",{}).get("content","")
-                match=re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/|\{\{YouTube\|)([A-Za-z0-9_-]{11})",wiki,re.I)
-                if match:vid=match.group(1)
-            if vid is None:continue
+            # Source review records contain an original YouTube ID; verify reviewed license.
+            source=api(action="query",pageids=candidate["source_id"],prop="revisions",rvprop="content",rvslots="main")
+            page=source.get("query",{}).get("pages",[{}])[0]
+            wiki=page.get("revisions",[{}])[0].get("slots",{}).get("main",{}).get("content","")
+            match=re.search(r"\{\{From YouTube\|(?:1=)?([A-Za-z0-9_-]{11})(?:\||\})",wiki,re.I)
+            if match is None:continue
+            vid=match.group(1)
+            if not re.search(r"\{\{YouTubeReview\|[^}]*\bid="+re.escape(vid)+r"(?:\||\})",wiki,re.I):continue
+            if not re.search(r"\{\{YouTube CC-BY\|",wiki,re.I):continue
             if any(x.get("videoId")==vid for x in items):continue
             # Preserve complete short videos; do not silently truncate episodes.
             src=root/(vid+".webm")
