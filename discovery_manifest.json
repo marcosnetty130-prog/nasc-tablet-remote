@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-12-03T22:04:02.299020+00:00",
+  "counts": {
+    "movies": 390,
+    "series": 520
+  },
+  "scope": "metadata_only_not_verified_playback",
+  "attribution": [
+    "Internet Archive: per-item rights declaration",
+    "TVmaze: CC BY-SA; link to original listing"
+  ]
+}
