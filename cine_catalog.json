@@ -1,7 +1,142 @@
 {
   "schema": 1,
-  "status": "awaiting_provider_sync",
-  "items": [],
+  "status": "ready",
+  "storage": "metadata_only",
   "audio_language": "pt",
-  "storage": "metadata_only"
+  "generated_utc": "2026-12-03T20:38:01.428589+00:00",
+  "items": [
+    {
+      "id": "cine-033fe7b003c800b814c7",
+      "source_id": "123052523",
+      "source_revision": "d654befae6e8d02c9bc90cf5854098cc9ae413eb",
+      "source": "wikimedia_commons",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Oi%2C_Tudo_Bem-_EP_01.webm",
+      "rights_reference": "https://commons.wikimedia.org/wiki/File:Oi%2C_Tudo_Bem-_EP_01.webm",
+      "title": "Oi, Tudo Bem- EP 01",
+      "description": "Esse é um vídeo feito para que eu possa me exercitar como ator durante a quarentena do Covid-19. A idéia é passar para a arte o sentimento vivido por milhares de pessoas durante a quarentena. Se gostarem, fiquem a vontade para compartilhar. Seus likes e coment | Rafa Baronesi · CC BY 3.0",
+      "category": "Séries",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "author": "Rafa Baronesi",
+      "audio_language": "pt-BR",
+      "language_evidence": "Portuguese detected in multiple spoken-audio samples",
+      "episode": 1,
+      "series": "Oi, Tudo Bem",
+      "language_qa": [
+        [
+          "pt",
+          0.982
+        ],
+        [
+          "pt",
+          0.989
+        ],
+        [
+          "pt",
+          0.962
+        ]
+      ],
+      "source_audio_tag": "eng",
+      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033fe7b003c800b814c7-2aa5fbb8ba6c917ebb2acf5b.mp4",
+      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033fe7b003c800b814c7-2aa5fbb8ba6c917ebb2acf5b.jpg",
+      "video_codec": "h264",
+      "profile": "Constrained Baseline",
+      "audio_codec": "aac",
+      "width": 640,
+      "height": 360,
+      "duration": 195.5,
+      "sha256": "2aa5fbb8ba6c917ebb2acf5b0aefb9eaad4f52bd7927d708131ef77a8ed0e3c7",
+      "size_bytes": 6226081,
+      "validation": "runner_probe",
+      "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
+    },
+    {
+      "id": "cine-a520b684decc7d68e257",
+      "source_id": "123052718",
+      "source_revision": "a1e1f301bc5cc3046e1f61031218cf2be14be48d",
+      "source": "wikimedia_commons",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Oi%2C_Tudo_bem-_EP_02.webm",
+      "rights_reference": "https://commons.wikimedia.org/wiki/File:Oi%2C_Tudo_bem-_EP_02.webm",
+      "title": "Oi, Tudo bem- EP 02",
+      "description": "Esse é um vídeo feito para que eu possa me exercitar como ator durante a quarentena do Covid-19. A idéia é passar para a arte o sentimento vivido por milhares de pessoas durante a quarentena. Se gostarem, fiquem a vontade para compartilhar. Seus likes e coment | Rafa Baronesi · CC BY 3.0",
+      "category": "Séries",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "author": "Rafa Baronesi",
+      "audio_language": "pt-BR",
+      "language_evidence": "Portuguese detected in multiple spoken-audio samples",
+      "episode": 2,
+      "series": "Oi, Tudo bem",
+      "language_qa": [
+        [
+          "pt",
+          0.98
+        ],
+        [
+          "pt",
+          0.97
+        ],
+        [
+          "pt",
+          0.989
+        ]
+      ],
+      "source_audio_tag": "eng",
+      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-a520b684decc7d68e257-a56497a558f7f134bb53c90b.mp4",
+      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-a520b684decc7d68e257-a56497a558f7f134bb53c90b.jpg",
+      "video_codec": "h264",
+      "profile": "Constrained Baseline",
+      "audio_codec": "aac",
+      "width": 640,
+      "height": 360,
+      "duration": 195.06,
+      "sha256": "a56497a558f7f134bb53c90bdcaddd11e180e024c84fd3f55c4a12dbc00a31a2",
+      "size_bytes": 6486714,
+      "validation": "runner_probe",
+      "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
+    },
+    {
+      "id": "cine-b156c16a72d43aa0eee0",
+      "source_id": "123053035",
+      "source_revision": "5e65d45e2b09fa9f843d53512c5e1e41c429ed70",
+      "source": "wikimedia_commons",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Rafael_Baronesi_e_Pri_Helena_convidam_para_a_pe%C3%A7a_Nerium_Park.webm",
+      "rights_reference": "https://commons.wikimedia.org/wiki/File:Rafael_Baronesi_e_Pri_Helena_convidam_para_a_pe%C3%A7a_Nerium_Park.webm",
+      "title": "Rafael Baronesi e Pri Helena convidam para a peça Nerium Park",
+      "description": "Oi pessoal, estou em cartaz com a peça Nerium Park no Teatro Dulcina no Rio de Janeiro. A temporada vai até o dia 02/12, de sexta a domingo as 19h. O teatro fica ao lado do metrô da Cinelandi, pertindo do Municipal. Pra quem não tem o costume de frequentar o c | Rafa Baronesi · CC BY 3.0",
+      "category": "Filmes",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "author": "Rafa Baronesi",
+      "audio_language": "pt-BR",
+      "language_evidence": "Portuguese detected in multiple spoken-audio samples",
+      "language_qa": [
+        [
+          "pt",
+          0.992
+        ],
+        [
+          "pt",
+          0.99
+        ],
+        [
+          "pt",
+          0.992
+        ]
+      ],
+      "source_audio_tag": "eng",
+      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-b156c16a72d43aa0eee0-2ea16b547519d6369e5f929c.mp4",
+      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-b156c16a72d43aa0eee0-2ea16b547519d6369e5f929c.jpg",
+      "video_codec": "h264",
+      "profile": "Constrained Baseline",
+      "audio_codec": "aac",
+      "width": 640,
+      "height": 360,
+      "duration": 38.27,
+      "sha256": "2ea16b547519d6369e5f929c81f9dc8eccba39dbe651d9625a44c404a7a6ba9c",
+      "size_bytes": 2223544,
+      "validation": "runner_probe",
+      "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
+    }
+  ]
 }
