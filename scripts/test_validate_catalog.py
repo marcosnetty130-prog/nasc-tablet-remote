@@ -48,5 +48,10 @@ class Test(unittest.TestCase):
   from tv_health_check import bounded
   with patch("tv_health_check.subprocess.run",side_effect=subprocess.TimeoutExpired("probe",3)):
    self.assertEqual(bounded("https://example.org/live.m3u8")["reason"],"timeout_3s")
+ def test_br_import_budget(self):
+  self.assertGreaterEqual(m.MAX_TV_PROBES,500)
+  raw="#EXTM3U\n"+"".join(f"#EXTINF:-1,Canal {i}\nhttps://x.example/{i}.m3u8\n" for i in range(150))
+  with patch.object(socket,"getaddrinfo",return_value=[(2,1,6,"",("8.8.8.8",443))]):
+   self.assertEqual(len(m.playlist_rows(raw,m.BR_PLAYLIST,"channels","Canais")),150)
 unittest.main()
 

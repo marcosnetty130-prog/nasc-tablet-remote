@@ -4,6 +4,8 @@ from pathlib import Path
 MAX_BYTES=512*1024
 MAX_ITEMS=100
 MAX_PROBES=120
+MAX_TV_PROBES=500
+BR_PLAYLIST="https://iptv-org.github.io/iptv/countries/br.m3u"
 SOURCE_AUDIT={}
 # Public HTTP(S) only; no domain or language allowlist. CI runs in an isolated UID
 # with an egress firewall, including redirects and HLS child requests.
@@ -185,7 +187,7 @@ def playlist_rows(body,base,kind,cat):
                 out.append(item(name,candidate,kind,attrs.get("group-title",cat),{"poster":attrs.get("tvg-logo",""),"description":attrs.get("description",""),"tvg_id":attrs.get("tvg-id","")}))
             except Exception:pass
             name="";attrs={}
-    return out[:MAX_ITEMS]
+    return out[:MAX_TV_PROBES if kind=="channels" else MAX_ITEMS]
 
 def manual(kind):
     file="minhas_fontes_tv.txt" if kind=="channels" else "minhas_fontes_cine.txt"
@@ -214,6 +216,8 @@ def manual(kind):
             inputs.append((n,name,url,cat,extra))
         except Exception:audit.append({"line":n,"status":"invalid_format"})
         finally:pending=None
+    if kind=="channels" and not any(x[2]==BR_PLAYLIST for x in inputs):
+        inputs.append((0,"Brasil",BR_PLAYLIST,"Canais",{}))
     # Manual direct sources take priority over the broad default collection.
     inputs.sort(key=lambda x:0 if x[4].get("tvg_id") or urllib.parse.urlsplit(x[2]).path.lower().endswith((".m3u8",".mp4")) else 1)
     unique={};out=[]
@@ -312,7 +316,7 @@ def main():
         unique={}
         for row in rows:
             if row.get("id") and row.get(key):unique.setdefault(row[key],row)
-        rows=list(unique.values())[:MAX_PROBES]
+        rows=list(unique.values())[:MAX_TV_PROBES if kind=="channels" else MAX_PROBES]
         health={}
         if kind=="channels":
             from tv_health_check import bounded
@@ -322,7 +326,7 @@ def main():
             h=health.get(row["id"],{})
             if h.get("status")=="QUARANTINE":return None,h["reason"]
             return probe(row,kind)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:results=list(ex.map(checked,rows))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12 if kind=="channels" else 8) as ex:results=list(ex.map(checked,rows))
         if kind=="channels":
             quarantine=[{"id":r["id"],"title":r.get("title",""),"reason":reason,"status":"QUARANTINE"} for r,(x,reason) in zip(rows,results) if x is None]
             # Source entries remain untouched; no credentials or raw URLs are copied into the report.
