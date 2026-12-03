@@ -1,5 +1,5 @@
 """Persistent validated catalog with a bounded API16 projection."""
-import argparse,json,math,re,urllib.parse
+import argparse,json,math,re,urllib.parse,hashlib
 from pathlib import Path
 MAX_MASTER=2000
 DEVICE_MAX=60
@@ -52,6 +52,30 @@ def project(master,prior):
         if len(encoded(payload(rows+[x],"legacy_device_window")))>DEVICE_BYTES:continue
         rows.append(x)
     return rows
+def append_sanitized(rows,path="generated/cine_sanitized.json",source="minhas_fontes_cine.txt"):
+    # Preserve existing IDs and URLs. Stale or malformed output cannot change the working catalog.
+    try:
+        p=Path(path)
+        if not p.is_file():return rows
+        manifest=load(p)
+        if manifest.get("source_sha256")!=hashlib.sha256(Path(source).read_bytes()).hexdigest():return rows
+        candidate=merge(manifest)
+        known={x["id"]:x for x in rows}
+        by_url={x["origin_url"]:x for x in rows}
+        result=[dict(x) for x in rows]
+        current={x["id"]:x for x in result}
+        for x in candidate:
+            if x.get("stream_type")!="direct":continue
+            existing=known.get(x["id"]) or by_url.get(x["origin_url"])
+            if existing:
+                current[existing["id"]]["priority"]=1
+                continue
+            if len(result)>=MAX_MASTER:break
+            if any(y["id"]==x["id"] or y["origin_url"]==x["origin_url"] for y in result[len(rows):]):continue
+            result.append(dict(x,priority=1))
+        return sorted(result,key=lambda x:0 if x.get("priority") in (1,100) else 1)
+    except (ValueError,OSError,KeyError,TypeError):return rows
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("mode",choices=["prepare","publish"])
@@ -62,8 +86,8 @@ def main():
     # Only independently validated direct media can enter; never convert metadata into playback claims.
     manual["items"]=[dict(x,priority=1,source_input="minhas_fontes_cine.txt") for x in manual["items"] if x.get("source")=="manual_public" or x.get("source")=="archive_org"]
     if a.mode=="prepare":
-        write("cine_catalog.json",payload(merge(manual,master,prior),"discovery_workspace"));return
-    rows=merge(manual,master,prior,load(a.result))
+        write("cine_catalog.json",payload(append_sanitized(merge(manual,master,prior)),"discovery_workspace"));return
+    rows=append_sanitized(merge(manual,master,prior,load(a.result)))
     write("cine_catalog_full.json",payload(rows,"master_validated"))
     p=Path("cine_catalog_playable.jsonl");tmp=p.with_suffix(".incoming")
     with tmp.open("wb") as f:

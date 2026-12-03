@@ -40,5 +40,21 @@ class TestCheckpoint(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    s=p.load(d+"/none.json")
    with self.assertRaises(ValueError):p.advance(s,"classic_tv",list(range(25)),1)
+class TestSanitizedMerge(unittest.TestCase):
+ def test_append_and_stale(self):
+  import hashlib,tempfile
+  from pathlib import Path
+  from cine_catalog_store import append_sanitized
+  with tempfile.TemporaryDirectory() as d:
+   source=Path(d)/"sources.txt";source.write_text("example")
+   path=Path(d)/"sanitized.json";rows=merge({"items":[film(1)]})
+   x=dict(film(2),stream_type="direct")
+   path.write_text(json.dumps({"schema":1,"source_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),"items":[x]}))
+   result=append_sanitized(rows,path,source)
+   self.assertEqual([i["id"] for i in result],["test-2","test-1"])
+   self.assertEqual(result[1],rows[0])
+   source.write_text("changed")
+   self.assertEqual(append_sanitized(rows,path,source),rows)
 if __name__=="__main__":unittest.main()
+
 

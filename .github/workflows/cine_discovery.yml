@@ -9,6 +9,7 @@ on:
       - 'minhas_fontes_cine.txt'
       - 'scripts/discover_cine_pt.py'
       - 'scripts/cine_catalog_store.py'
+      - 'generated/cine_sanitized.json'
       - 'scripts/cine_pagination.py'
       - 'scripts/test_cine_catalog_store.py'
       - 'scripts/discover_increment.py'
