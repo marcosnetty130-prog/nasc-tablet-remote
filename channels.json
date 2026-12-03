@@ -8,6 +8,41 @@
       "url": "https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8",
       "source": "public broadcaster stream",
       "validation": "prior device sample"
+    },
+    {
+      "id": "tv_senado",
+      "title": "TV Senado",
+      "url": "https://tv.senado.leg.br/hls/tv-senado.m3u8",
+      "category": "Legislativo",
+      "source": "public broadcaster stream"
+    },
+    {
+      "id": "tv_camara_senado",
+      "title": "TV Senado (Câmara)",
+      "url": "https://stream3.camara.gov.br/tvsenado/manifest.m3u8",
+      "category": "Legislativo",
+      "source": "public broadcaster stream"
+    },
+    {
+      "id": "tv_camara",
+      "title": "TV Câmara",
+      "url": "https://stream3.camara.gov.br/tv1/manifest.m3u8",
+      "category": "Legislativo",
+      "source": "public broadcaster stream"
+    },
+    {
+      "id": "dw_en",
+      "title": "DW News",
+      "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
+      "category": "Notícias",
+      "source": "public broadcaster stream"
+    },
+    {
+      "id": "tvbrasil_ebc",
+      "title": "TV Brasil",
+      "url": "https://tvbrasil-stream.ebc.com.br/index.m3u8",
+      "category": "TV Aberta",
+      "source": "public broadcaster stream"
     }
   ]
 }

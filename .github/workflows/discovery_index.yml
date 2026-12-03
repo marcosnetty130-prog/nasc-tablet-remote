@@ -1,0 +1,38 @@
+name: Everest discovery metadata index
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 3 * * *'
+  push:
+    paths:
+      - 'scripts/build_discovery_index.py'
+      - '.github/workflows/discovery_index.yml'
+permissions:
+  contents: write
+concurrency:
+  group: everest-discovery-index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/build_discovery_index.py
+      - name: Publish metadata only
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/everest-index
+          cp discovery_movies.jsonl discovery_series.jsonl discovery_manifest.json /tmp/everest-index/
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/everest-index/* .
+            git add discovery_movies.jsonl discovery_series.jsonl discovery_manifest.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Refresh open discovery metadata"
+            git push && exit 0
+          done
+          exit 1

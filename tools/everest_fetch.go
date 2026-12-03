@@ -33,8 +33,9 @@ func fetch()error{
  mode,ca,dst:=os.Args[1],os.Args[2],os.Args[3]
  if mode=="serve"{return serve(ca,dst)}
  var src string;var max int64=262144
- switch mode{case "youtube":src=base+"youtube_feed.json";case "channels":src=base+"channels_validated.json";case "movies":src=base+"cine_catalog.json";default:if !asset.MatchString(mode){return errors.New("invalid mode")};src=rel+mode;max=8*1024*1024}
- if mode=="movies"||mode=="channels"||mode=="youtube"{src+="?refresh="+strconv.FormatInt(time.Now().Unix()/60,10)}
+ if regexp.MustCompile("^episodes-[0-9]{1,8}$").MatchString(mode){src="https://api.tvmaze.com/shows/"+strings.TrimPrefix(mode,"episodes-")+"/episodes";max=2*1024*1024}
+ if src==""{switch mode{case "youtube":src=base+"youtube_feed.json";case "channels":src=base+"channels_validated.json";case "movies":src=base+"cine_catalog.json";case "index_movies":src=base+"discovery_movies.jsonl";max=2*1024*1024;case "index_series":src=base+"discovery_series.jsonl";max=2*1024*1024;default:if !asset.MatchString(mode){return errors.New("invalid mode")};src=rel+mode;max=8*1024*1024}}
+ if mode=="movies"||mode=="channels"||mode=="youtube"||mode=="index_movies"||mode=="index_series"{src+="?refresh="+strconv.FormatInt(time.Now().Unix()/60,10)}
  c,err:=client(ca);if err!=nil{return err}
  req,err:=http.NewRequestWithContext(context.Background(),"GET",src,nil);if err!=nil{return err};req.Header.Set("User-Agent","NASC-Everest-Bridge/2");req.Header.Set("Cache-Control","no-cache");req.Header.Set("Pragma","no-cache")
  resp,err:=c.Do(req);if err!=nil{if ue,ok:=err.(*url.Error);ok{return fmt.Errorf("HTTPS request failed: %v",ue.Err)};return errors.New("HTTPS request failed")};defer resp.Body.Close();if resp.StatusCode!=200{return fmt.Errorf("HTTP_%d",resp.StatusCode)}
