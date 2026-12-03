@@ -21,7 +21,7 @@ concurrency:
 jobs:
   cache:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     env:
       GH_TOKEN: ${{ github.token }}
     steps:

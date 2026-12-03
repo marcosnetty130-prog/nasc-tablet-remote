@@ -35,23 +35,32 @@ def publish(p,e):
     if p!=target:p.rename(target)
     gh("release","upload",TAG,str(target),"--clobber","--repo",REPO)
     return e
+TARGET=30
+MAX_NEW_PER_RUN=5
+MAX_CACHE_BYTES=120*1024*1024
 authorized=json.loads(Path("authorized_youtube.json").read_text())["items"]
 # Keep an unchanged cache; re-check asset names without re-encoding every 15 minutes.
-version=hashlib.sha256(Path("authorized_youtube.json").read_bytes()+Path("minhas_fontes_cine.txt").read_bytes()+Path("cine_catalog.json").read_bytes()+Path("scripts/discover_cine_pt.py").read_bytes()+Path(__file__).read_bytes()).hexdigest()
+version=hashlib.sha256(Path("authorized_youtube.json").read_bytes()+Path("minhas_fontes_cine.txt").read_bytes()+Path("cine_catalog.json").read_bytes()+Path("scripts/discover_youtube_reviewed.py").read_bytes()+Path(__file__).read_bytes()).hexdigest()
 try: old=json.loads(Path("youtube_feed.json").read_text())
 except Exception:old={}
 try: release=json.loads(gh("release","view",TAG,"--repo",REPO,"--json","assets"))
 except subprocess.CalledProcessError:release=None
 names={x["name"] for x in (release or {}).get("assets",[])}
-if old.get("input_hash")==version and old.get("status")=="ready" and sum(x.get("source")=="authorized_youtube" for x in old.get("items",[]))>=3 and all(x.get("asset") in names and x.get("poster_asset") in names for x in old["items"]+old.get("movies",[])):
+if old.get("input_hash")==version and old.get("status")=="ready" and sum(x.get("source")=="authorized_youtube" for x in old.get("items",[]))>=TARGET and all(x.get("asset") in names and x.get("poster_asset") in names for x in old["items"]+old.get("movies",[])):
     print("CACHE_UNCHANGED");raise SystemExit(0)
 if release is None:gh("release","create",TAG,"--repo",REPO,"--title","Everest compatibility cache","--notes","Authorized media and generated compatibility test fixture; not a live streaming service.","--latest=false")
-items=[];movies=[]
+items=[x for x in old.get("items",[]) if x.get("source")=="authorized_youtube" and x.get("asset") in names and x.get("poster_asset") in names and x.get("rights_reference") and 0<x.get("size_bytes",0)<=8*1024*1024][:TARGET];movies=[]
+initial_count=len(items)
+def full():
+    real=[x for x in items if x.get("source")=="authorized_youtube"]
+    return len(real)>=TARGET or len(real)-initial_count>=MAX_NEW_PER_RUN or sum(x.get("size_bytes",0) for x in real)>=MAX_CACHE_BYTES-8*1024*1024
 with TemporaryDirectory() as tmp:
     root=Path(tmp);fixture=root/"fixture.mp4"
     run("ffmpeg","-nostdin","-y","-v","error","-f","lavfi","-i","testsrc2=size=640x360:rate=25","-f","lavfi","-i","sine=frequency=350:sample_rate=48000","-t","15","-af","volume=0.06","-c:v","libx264","-profile:v","baseline","-level","3.0","-pix_fmt","yuv420p","-preset","veryfast","-c:a","aac","-ar","48000","-ac","2","-b:a","80k","-movflags","+faststart",str(fixture))
     items.append(publish(fixture,entry(fixture,{"videoId":"nasc_test_fixture","title":"Teste técnico Everest (15 segundos)","source":"generated_fixture","license":"CC0","thumbnail":""})))
-    for item in authorized[:3]:
+    for item in authorized:
+        if full():break
+        if any(x.get("videoId")==item.get("videoId") for x in items):continue
         vid=item.get("videoId","")
         if not re.fullmatch(r"[A-Za-z0-9_-]{11}",vid) or item.get("redistribution_authorized") is not True or not item.get("license") or not item.get("rights_reference"):continue
         try:
@@ -69,8 +78,8 @@ with TemporaryDirectory() as tmp:
     cfg=json.loads(Path("config.json").read_text(encoding="utf-8"))
     candidates=list(discover(cfg))
     print("REVIEWED_YOUTUBE_CANDIDATES",len(candidates),flush=True)
-    for candidate in candidates[:12]:
-        if len(items)>=5:break
+    for candidate in candidates[:60]:
+        if full():break
         if not candidate.get("youtube_reviewed") or not candidate.get("creator_language_evidence"):continue
         try:
             # Source review records contain an original YouTube ID; verify reviewed license.
@@ -99,7 +108,7 @@ with TemporaryDirectory() as tmp:
     try:
         cine=json.loads(Path("cine_catalog.json").read_text(encoding="utf-8"))
         for candidate in cine.get("items",[]):
-            if len(items)>=5:break
+            if full():break
             vid=candidate.get("youtube_id","")
             if not re.fullmatch(r"[A-Za-z0-9_-]{11}",vid) or not candidate.get("youtube_license_review"):continue
             if candidate.get("source")!="wikimedia_commons" or not candidate.get("creator_language_evidence"):continue
@@ -123,4 +132,4 @@ with TemporaryDirectory() as tmp:
     # The movie catalog is managed separately; no film cache is generated here.
 status="ready" if any(x.get("source")=="authorized_youtube" for x in items) else "partial"
 if status=="ready":items=[x for x in items if x.get("source")=="authorized_youtube"]
-Path("youtube_feed.json").write_text(json.dumps({"schema":1,"status":status,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"input_hash":version,"items":items,"movies":movies},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+Path("youtube_feed.json").write_text(json.dumps({"schema":1,"status":status,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"input_hash":version,"items":items[:TARGET],"movies":movies,"target":TARGET,"live_search":False},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
