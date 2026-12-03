@@ -1,6 +1,25 @@
 {
   "schema": 1,
-  "status": "not_run",
-  "items": [],
-  "note": "Pending workflow probe; no direct media URLs or bridge configured."
+  "status": "ready",
+  "generated_utc": "2026-12-03T19:15:30.113467+00:00",
+  "input_hash": "af774776789eb3f5ccc394d0a8a4658303c50e084d149904abb210651af34211",
+  "items": [
+    {
+      "videoId": "nasc_test_fixture",
+      "title": "Teste técnico Everest (15 segundos)",
+      "source": "generated_fixture",
+      "license": "CC0",
+      "thumbnail": "",
+      "width": 640,
+      "height": 360,
+      "video_codec": "h264",
+      "profile": "Constrained Baseline",
+      "audio_codec": "aac",
+      "duration": 15.0,
+      "sha256": "c1157f5aad6c879973d8753b6e267cc2dc151bd46693e56042acfd9ad0bdeacf",
+      "size_bytes": 1755956,
+      "asset": "nasc-c1157f5aad6c879973d8753b.mp4",
+      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-c1157f5aad6c879973d8753b.mp4"
+    }
+  ]
 }
