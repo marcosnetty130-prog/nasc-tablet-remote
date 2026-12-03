@@ -1,8 +1,28 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T21:36:40.662358+00:00",
+  "generated_utc": "2026-12-03T21:49:15.073062+00:00",
   "status": "ready",
   "items": [
+    {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "title": "ElyTV (360p)",
+      "category": "entertainment",
+      "source": "manual_public",
+      "description": "",
+      "poster": "https://i.imgur.com/1eHNe91.png",
+      "url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+      "tvg_id": "ElyTV.br@SD",
+      "validation": "runner_probe",
+      "width": 320,
+      "height": 240,
+      "profile": "Constrained Baseline",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "44100",
+      "selected_url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+      "display_aspect_ratio": "4:3",
+      "audio_language": "und"
+    },
     {
       "id": "sbt_news",
       "title": "SBT News",
@@ -16,7 +36,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/54d82ffe-725c-4d09-9501-899160f73b92:ATL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/ac0e458a-9b1a-4d9e-b9b3-77882dcbb49d:TUL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
     }
@@ -247,16 +267,264 @@
       "reason": "CalledProcessError"
     },
     {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "reason": "not_baseline_360p_aac"
-    },
-    {
       "id": "custom_2c23308faf76abce07a5",
       "reason": "not_baseline_360p_aac"
     },
     {
       "id": "custom_802fafd2af212d4dc5f5",
       "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_c8c6441900987a714f50",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_4c910fe544708aecf5a1",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_21e7fcd262db4dc70f1b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_d3884e33377c97f0c745",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e4dcbbe79525b480484f",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_e249feba38e284583221",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_dce383a5567842897e2b",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_c5058e463a3f2db28766",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_8cc37494267890d747b6",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_12817064bb9bd5b35661",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_105f0789d8aff291aa39",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_549322ec0f9767e09554",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_6be843d16e1c2f96a543",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_3a36cf05bdfd156cd9a9",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_556030d1c1d48c0c76ae",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_15d10fc7ca212d736835",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_48e1ff2c11875f93cfd7",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_5696e010fb7a16eb3601",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e2830bb45d7a92b42dac",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_70567c9279af683d5473",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_52ac618aeaf94c1e78ff",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_850a4e03d4e7c7304b92",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_ca06b9a2cf7ca1132775",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_6ae65b51180be295b501",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2d47bdf21b3bde05294b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_8928f13f6e491817683d",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_fec1fd856880bdd0e3ba",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_99606a23b67c122be43f",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_4011463ab4653fe83cf7",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_50bca35344e9aeffbeaa",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_122f2474672fa65fda9b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2c53b607e4239c51e256",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_200d7a95eb7acfb18a49",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2dc532908fba5a3a0342",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_9a68a4d0c3241f71bf53",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_ef9acd7964f9d9f2428f",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_fe89b9fc771f32a2e7e1",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_8076b6649f8b4ee7d66c",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_7a5a1dad511142dfb045",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e22123327d19dcaf760c",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_1e5f7041e17dba33f2ca",
+      "reason": "not_baseline_360p_aac"
     }
-  ]
+  ],
+  "source_audit": [
+    {
+      "line": 2,
+      "status": "discovered",
+      "discovered": 100
+    },
+    {
+      "line": 13,
+      "status": "gaierror",
+      "discovered": 0
+    },
+    {
+      "line": 15,
+      "status": "gaierror",
+      "discovered": 0
+    },
+    {
+      "line": 17,
+      "status": "gaierror",
+      "discovered": 0
+    },
+    {
+      "line": 19,
+      "status": "gaierror",
+      "discovered": 0
+    },
+    {
+      "line": 21,
+      "status": "gaierror",
+      "discovered": 0
+    },
+    {
+      "line": 24,
+      "status": "duplicate_url",
+      "original_line": 17
+    },
+    {
+      "line": 26,
+      "status": "duplicate_url",
+      "original_line": 13
+    },
+    {
+      "line": 28,
+      "status": "duplicate_url",
+      "original_line": 15
+    },
+    {
+      "line": 30,
+      "status": "duplicate_url",
+      "original_line": 19
+    },
+    {
+      "line": 32,
+      "status": "duplicate_url",
+      "original_line": 21
+    },
+    {
+      "line": 35,
+      "status": "duplicate_url",
+      "original_line": 17
+    },
+    {
+      "line": 37,
+      "status": "duplicate_url",
+      "original_line": 13
+    },
+    {
+      "line": 39,
+      "status": "duplicate_url",
+      "original_line": 15
+    },
+    {
+      "line": 41,
+      "status": "duplicate_url",
+      "original_line": 19
+    },
+    {
+      "line": 44,
+      "status": "duplicate_url",
+      "original_line": 15
+    },
+    {
+      "line": 46,
+      "status": "duplicate_url",
+      "original_line": 13
+    }
+  ],
+  "probe_count": 101
 }
