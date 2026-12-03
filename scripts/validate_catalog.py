@@ -270,6 +270,10 @@ def probe(row,kind):
         url=compatible_variant(safe(row.get(key,"")))
         p=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","5000000","-analyzeduration","2500000","-probesize","524288","-show_streams","-show_format","-of","json",url],capture_output=True,text=True,timeout=15,check=True)
         d=json.loads(p.stdout);v=next(s for s in d["streams"] if s["codec_type"]=="video");a=next(s for s in d["streams"] if s["codec_type"]=="audio")
+        if kind=="movies":
+            duration=float(d.get("format",{}).get("duration",0))
+            if not __import__("math").isfinite(duration) or duration<(900 if row.get("category")=="Séries" else 2700):return None,"duration_below_cinema_minimum"
+            if row.get("category")=="Séries" and not (row.get("series") and isinstance(row.get("season"),int) and isinstance(row.get("episode"),int) and row["episode"]>0):return None,"episode_hierarchy_missing"
         if not (v.get("codec_name")=="h264" and "Baseline" in v.get("profile","") and v.get("width",9999)<=640 and v.get("height",9999)<=360 and v.get("pix_fmt")=="yuv420p" and a.get("codec_name")=="aac"):return None,"not_baseline_360p_aac"
         q=subprocess.run(["ffmpeg","-nostdin","-v","info","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","5000000","-i",url,"-t","4","-vf","blackdetect=d=2:pix_th=0.10","-af","silencedetect=n=-50dB:d=2","-f","null","-"],capture_output=True,text=True,timeout=18,check=True)
         if "black_start:" in q.stderr or "silence_start:" in q.stderr:return None,"black_or_silent_sample"
@@ -278,7 +282,7 @@ def probe(row,kind):
         if not re.search(r"frame=\s*[1-9]\d*",q.stderr):return None,"no_decoded_frames"
         x=dict(row,validation="runner_probe",width=w,height=h,profile=v["profile"],video_codec="h264",audio_codec="aac",audio_sample_rate=a.get("sample_rate"))
         if kind=="channels":x["selected_url"]=url
-        else:x[key]=url
+        else:x[key]=url;x["duration"]=duration
         x["display_aspect_ratio"]=v.get("display_aspect_ratio","")
         x["audio_language"]=a.get("tags",{}).get("language","und")
         if kind=="movies" and urllib.parse.urlsplit(url).path.lower().endswith(".mp4"):

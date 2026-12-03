@@ -29,8 +29,6 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-      - name: Install local language detector
-        run: python -m pip install --disable-pip-version-check 'faster-whisper==1.1.1'
       - run: python scripts/discover_cine_pt.py
       - name: Publish Portuguese catalog with bounded merge
         run: |
@@ -46,8 +44,10 @@ jobs:
           p=Path("cine_catalog.json")
           old=json.loads(p.read_text())
           new=json.loads(Path("/tmp/cine-result.json").read_text())
-          merged={i["id"]:i for i in old["items"] if i.get("audio_language") in ("pt","pt-BR")}
-          merged.update({i["id"]:i for i in new["items"]})
+          def qualified(i):
+              return float(i.get("duration",0) or 0)>=(900 if i.get("category")=="Séries" else 2700) and (i.get("category")!="Séries" or bool(i.get("series")) and isinstance(i.get("season"),int) and isinstance(i.get("episode"),int) and i["episode"]>0) and i.get("validation")=="runner_probe"
+          merged={i["id"]:i for i in old["items"] if qualified(i)}
+          merged.update({i["id"]:i for i in new["items"] if qualified(i)})
           new["items"]=list(merged.values())[:60]
           if new["items"]:new["status"]="ready"
           p.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n")
