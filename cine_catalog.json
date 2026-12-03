@@ -3,7 +3,7 @@
   "status": "ready",
   "storage": "metadata_only",
   "audio_language": "pt",
-  "generated_utc": "2026-12-03T20:39:41.522664+00:00",
+  "generated_utc": "2026-12-03T20:44:02.158798+00:00",
   "items": [
     {
       "id": "cine-033fe7b003c800b814c7",
@@ -111,6 +111,54 @@
       "duration": 38.27,
       "sha256": "642bf0301ec3b8a754d28047eecf89d5124411c5218540444197def130d883d1",
       "size_bytes": 2224159,
+      "validation": "runner_probe",
+      "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
+    },
+    {
+      "id": "cine-033d26dac14f05a5e9a0",
+      "source_id": "113621576",
+      "source_revision": "df696c5591c031d9254c6b83475ed9f0164b7044",
+      "source": "wikimedia_commons",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Cerim%C3%B4nia_no_Planalto_comemora_o_Dia_Internacional_da_Mulher.webm",
+      "rights_reference": "https://commons.wikimedia.org/wiki/File:Cerim%C3%B4nia_no_Planalto_comemora_o_Dia_Internacional_da_Mulher.webm",
+      "title": "Cerimônia no Planalto comemora o Dia Internacional da Mulher",
+      "description": "06.03.2020 - A primeira-dama Michelle Bolsonaro participou nesta sexta-feira (6) de cerimônia no Palácio do Planalto para lembrar o Dia Internacional da Mulher, celebrado no próximo domingo, 8 de março. | TV BrasilGov · CC BY 3.0",
+      "category": "Filmes",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "author": "TV BrasilGov",
+      "audio_language": "pt-BR",
+      "language_evidence": "Portuguese detected in multiple spoken-audio samples",
+      "source_language_category": [
+        "Category:Videos in Brazilian Portuguese"
+      ],
+      "creator_language_evidence": false,
+      "youtube_reviewed": true,
+      "language_qa": [
+        [
+          "pt",
+          0.981
+        ],
+        [
+          "pt",
+          0.967
+        ],
+        [
+          "pt",
+          0.976
+        ]
+      ],
+      "source_audio_tag": "eng",
+      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033d26dac14f05a5e9a0-603f456b52147705eba083f8.mp4",
+      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033d26dac14f05a5e9a0-603f456b52147705eba083f8.jpg",
+      "video_codec": "h264",
+      "profile": "Constrained Baseline",
+      "audio_codec": "aac",
+      "width": 640,
+      "height": 360,
+      "duration": 107.63,
+      "sha256": "603f456b52147705eba083f898528b4a1066ab101af9f4548612fc2e208033b4",
+      "size_bytes": 5879303,
       "validation": "runner_probe",
       "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
     }
