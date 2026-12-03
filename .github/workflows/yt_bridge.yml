@@ -8,10 +8,11 @@ on:
       - '.github/workflows/yt_bridge.yml'
       - 'scripts/build_youtube_cache.py'
       - 'authorized_youtube.json'
+      - 'movies.json'
 permissions:
   contents: write
 concurrency:
-  group: everest-catalog-publish
+  group: everest-media-cache
   cancel-in-progress: false
 jobs:
   cache:
@@ -43,9 +44,9 @@ jobs:
           import json, subprocess, re, os
           feed=json.load(open("youtube_feed.json"))
           if feed.get("status")=="ready":
-              keep={x["asset"] for x in feed["items"]}
+              keep={v for x in feed["items"]+feed.get("movies",[]) for v in (x.get("asset"),x.get("poster_asset")) if v}
               release=json.loads(subprocess.check_output(["gh","release","view","yt-cache-latest","--json","assets"],text=True))
               for a in release["assets"]:
                   n=a["name"]
-                  if re.fullmatch(r"nasc-[a-f0-9]{24}\.mp4",n) and n not in keep:
+                  if re.fullmatch(r"nasc-[a-f0-9]{24}\.(mp4|jpg)",n) and n not in keep:
                       subprocess.run(["gh","release","delete-asset","yt-cache-latest",n,"--yes"],check=True)
