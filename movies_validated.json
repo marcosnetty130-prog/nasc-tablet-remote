@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T19:55:09.468Z",
+  "generated_utc": "2026-12-03T20:36:46.899602+00:00",
   "status": "ready",
   "items": [
     {
@@ -31,33 +31,6 @@
       "validation": "last_known_good"
     },
     {
-      "id": "everest_news_parade_of_1945",
-      "title": "News Parade of 1945",
-      "source": "authorized_archive",
-      "license": "Public Domain",
-      "rights_reference": "https://archive.org/details/news_parade_of_1945",
-      "category": "Documentários",
-      "description": "0557   PA8076   News Parade of 1945   35mm nitrate",
-      "width": 640,
-      "height": 360,
-      "video_codec": "h264",
-      "profile": "Constrained Baseline",
-      "audio_codec": "aac",
-      "audio_sample_rate": 44100,
-      "duration": 164.2,
-      "sha256": "5f80b3ca7260c9e34bca743c568fa210980a957c0a9449b005f1c699903656e2",
-      "size_bytes": 7086434,
-      "asset": "nasc-5f80b3ca7260c9e34bca743c.mp4",
-      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-5f80b3ca7260c9e34bca743c.mp4",
-      "poster_asset": "nasc-5f80b3ca7260c9e34bca743c.jpg",
-      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-5f80b3ca7260c9e34bca743c.jpg",
-      "poster_sha256": "70f5f9bf112f21b22c54b15296ef48fb4dc5628913b5444daa291026cd4bf902",
-      "poster_size_bytes": 7957,
-      "qa": "public_asset_hash_audio_video_poster",
-      "url360": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-5f80b3ca7260c9e34bca743c.mp4",
-      "validation": "last_known_good"
-    },
-    {
       "id": "everest_gilbert_slot_racers",
       "title": "Gilbert Slot Car Racers Commercial",
       "source": "authorized_archive",
@@ -83,12 +56,39 @@
       "qa": "public_asset_hash_audio_video_poster",
       "url360": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-82b2c1d165442545107d1215.mp4",
       "validation": "last_known_good"
+    },
+    {
+      "id": "everest_news_parade_of_1945",
+      "title": "News Parade of 1945",
+      "source": "authorized_archive",
+      "license": "Public Domain",
+      "rights_reference": "https://archive.org/details/news_parade_of_1945",
+      "category": "Documentários",
+      "description": "0557   PA8076   News Parade of 1945   35mm nitrate",
+      "width": 640,
+      "height": 360,
+      "video_codec": "h264",
+      "profile": "Constrained Baseline",
+      "audio_codec": "aac",
+      "audio_sample_rate": 44100,
+      "duration": 164.2,
+      "sha256": "5f80b3ca7260c9e34bca743c568fa210980a957c0a9449b005f1c699903656e2",
+      "size_bytes": 7086434,
+      "asset": "nasc-5f80b3ca7260c9e34bca743c.mp4",
+      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-5f80b3ca7260c9e34bca743c.mp4",
+      "poster_asset": "nasc-5f80b3ca7260c9e34bca743c.jpg",
+      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-5f80b3ca7260c9e34bca743c.jpg",
+      "poster_sha256": "70f5f9bf112f21b22c54b15296ef48fb4dc5628913b5444daa291026cd4bf902",
+      "poster_size_bytes": 7957,
+      "qa": "public_asset_hash_audio_video_poster",
+      "url360": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-5f80b3ca7260c9e34bca743c.mp4",
+      "validation": "last_known_good"
     }
   ],
   "rejected": [
     {
       "id": "everest_safety_in_offices",
-      "reason": "CalledProcessError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_basic_typing_1",
@@ -100,7 +100,7 @@
     },
     {
       "id": "everest_forty_years_of_human_service",
-      "reason": "CalledProcessError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_safety_harm_hides",
@@ -111,7 +111,19 @@
       "reason": "not_baseline_360p_aac"
     },
     {
+      "id": "everest_news_parade_of_1945",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "everest_folgers_11",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
       "id": "everest_BoulderD1931",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "everest_gilbert_slot_racers",
       "reason": "not_baseline_360p_aac"
     },
     {

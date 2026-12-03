@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T19:52:01.506912+00:00",
+  "generated_utc": "2026-12-03T20:36:41.807449+00:00",
   "status": "ready",
   "items": [
     {
@@ -16,7 +16,60 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000"
+    },
+    {
+      "id": "custom_7a7a6d5684e6cdbac914",
+      "title": "SBT News (720p)",
+      "category": "Canais",
+      "source": "manual_public",
+      "description": "",
+      "poster": "https://upload.wikimedia.org/wikipedia/commons/4/42/SBT_News_2025.svg",
+      "url": "https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8",
+      "validation": "runner_probe",
+      "width": 320,
+      "height": 180,
+      "profile": "Constrained Baseline",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "48000"
     }
   ],
-  "rejected": []
+  "rejected": [
+    {
+      "id": "custom_e95bbb2ba9c6149364dd",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_21d544b185a8f9b021e2",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_729c16cdb5653e846c14",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_ff41194afbef87f2fc5e",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_49cbfdf69c75279e40c3",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_27675dcd97034e3a4733",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_11dbffabbd31e21f8ce6",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b0f7e2d15d85a844a3fa",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b1be09782953a3ba38ac",
+      "reason": "not_baseline_360p_aac"
+    }
+  ]
 }
