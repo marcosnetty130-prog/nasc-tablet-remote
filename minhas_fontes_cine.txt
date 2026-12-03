@@ -1,0 +1,4 @@
+# Titulo ou URL | Tipo (filme/serie) | Categoria
+# https://exemplo.invalid/filme.mp4 | filme | Documentários
+# https://exemplo.invalid/colecao.json | serie | Séries
+# Titulos sem URL ficam pendentes de fonte licenciada. Nao inclua tokens ou senhas.
