@@ -1,8 +1,28 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T22:16:28.676824+00:00",
+  "generated_utc": "2026-12-03T22:29:02.557034+00:00",
   "status": "ready",
   "items": [
+    {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "title": "ElyTV (360p)",
+      "category": "entertainment",
+      "source": "manual_public",
+      "description": "",
+      "poster": "https://i.imgur.com/1eHNe91.png",
+      "url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+      "tvg_id": "ElyTV.br@SD",
+      "validation": "runner_probe",
+      "width": 360,
+      "height": 360,
+      "profile": "Constrained Baseline",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "44100",
+      "selected_url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+      "display_aspect_ratio": "1:1",
+      "audio_language": "und"
+    },
     {
       "id": "sbt_news",
       "title": "SBT News",
@@ -16,7 +36,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/116e10e1-921b-470d-be87-710ad364afa7:ATL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/2b9cf048-6aa6-45c5-ba6b-d98b863c0c71:ATL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
     }
@@ -24,11 +44,11 @@
   "rejected": [
     {
       "id": "tv_senado",
-      "reason": "gaierror"
+      "reason": "dns_resolution_failed"
     },
     {
       "id": "tv_camara_senado",
-      "reason": "CalledProcessError"
+      "reason": "http_404"
     },
     {
       "id": "tv_camara",
@@ -52,7 +72,7 @@
     },
     {
       "id": "custom_d3d512286dcc031d04fc",
-      "reason": "CalledProcessError"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_2753c87b53e5faea97d8",
@@ -72,7 +92,7 @@
     },
     {
       "id": "custom_8aac758eac26d0a82d5d",
-      "reason": "CalledProcessError"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_93c75da1e37ab9d9c9a5",
@@ -88,15 +108,15 @@
     },
     {
       "id": "custom_df0ca81759ddd2f13b14",
-      "reason": "CalledProcessError"
+      "reason": "http_403"
     },
     {
       "id": "custom_1a5292a9e83ebc337b0a",
-      "reason": "CalledProcessError"
+      "reason": "http_403"
     },
     {
       "id": "custom_9074659e5ea4997e8482",
-      "reason": "CalledProcessError"
+      "reason": "http_403"
     },
     {
       "id": "custom_5f840e6560f408a914f1",
@@ -108,7 +128,7 @@
     },
     {
       "id": "custom_ab79a35921c4811058e7",
-      "reason": "CalledProcessError"
+      "reason": "http_403"
     },
     {
       "id": "custom_0626466bce3502dd112e",
@@ -116,7 +136,7 @@
     },
     {
       "id": "custom_37a7aed7c676d34e58f0",
-      "reason": "CalledProcessError"
+      "reason": "http_404"
     },
     {
       "id": "custom_7aa1e71b504e40876290",
@@ -124,7 +144,7 @@
     },
     {
       "id": "custom_21d544b185a8f9b021e2",
-      "reason": "CalledProcessError"
+      "reason": "http_404"
     },
     {
       "id": "custom_28e419ec7e2181fa439a",
@@ -140,11 +160,11 @@
     },
     {
       "id": "custom_088a497f27b728aa3c54",
-      "reason": "CalledProcessError"
+      "reason": "network_error"
     },
     {
       "id": "custom_8db3b56356e4fe30144f",
-      "reason": "CalledProcessError"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_68925252a915dfcb2415",
@@ -156,23 +176,23 @@
     },
     {
       "id": "custom_43f5419fd8696c3bb246",
-      "reason": "CalledProcessError"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_4cbb5b5b9fc2a6f982ea",
-      "reason": "CalledProcessError"
+      "reason": "http_400"
     },
     {
       "id": "custom_e5eebd6a25b149b87901",
-      "reason": "not_baseline_360p_aac"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_673ffab3c8f6393bc995",
-      "reason": "CalledProcessError"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_06cb59ea523d74a0a613",
-      "reason": "CalledProcessError"
+      "reason": "http_403"
     },
     {
       "id": "custom_c080e6f47119d33191ac",
@@ -180,7 +200,7 @@
     },
     {
       "id": "custom_e03669e6cb26b32ef37f",
-      "reason": "not_baseline_360p_aac"
+      "reason": "invalid_m3u_header"
     },
     {
       "id": "custom_ff6f64e379cc9d1c5009",
@@ -192,7 +212,7 @@
     },
     {
       "id": "custom_c077066defefe3c3f797",
-      "reason": "CalledProcessError"
+      "reason": "invalid_m3u_header"
     },
     {
       "id": "custom_92146c9948770127a112",
@@ -208,7 +228,7 @@
     },
     {
       "id": "custom_cb9a0e6acda562063f93",
-      "reason": "CalledProcessError"
+      "reason": "network_error"
     },
     {
       "id": "custom_deba9580c76b1125473a",
@@ -240,7 +260,7 @@
     },
     {
       "id": "custom_95ff7d93374d757ec46b",
-      "reason": "CalledProcessError"
+      "reason": "http_403"
     },
     {
       "id": "custom_e4d9e8c292cc41402825",
@@ -264,11 +284,7 @@
     },
     {
       "id": "custom_f26c3ac543abce065f3f",
-      "reason": "CalledProcessError"
-    },
-    {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "reason": "not_baseline_360p_aac"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_2c23308faf76abce07a5",
@@ -296,23 +312,23 @@
     },
     {
       "id": "custom_e4dcbbe79525b480484f",
-      "reason": "CalledProcessError"
+      "reason": "http_404"
     },
     {
       "id": "custom_e249feba38e284583221",
-      "reason": "CalledProcessError"
+      "reason": "network_error"
     },
     {
       "id": "custom_dce383a5567842897e2b",
-      "reason": "CalledProcessError"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_c5058e463a3f2db28766",
-      "reason": "CalledProcessError"
+      "reason": "http_404"
     },
     {
       "id": "custom_8cc37494267890d747b6",
-      "reason": "CalledProcessError"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_12817064bb9bd5b35661",
@@ -324,11 +340,11 @@
     },
     {
       "id": "custom_549322ec0f9767e09554",
-      "reason": "CalledProcessError"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_6be843d16e1c2f96a543",
-      "reason": "CalledProcessError"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_3a36cf05bdfd156cd9a9",
@@ -360,7 +376,7 @@
     },
     {
       "id": "custom_52ac618aeaf94c1e78ff",
-      "reason": "CalledProcessError"
+      "reason": "network_error"
     },
     {
       "id": "custom_850a4e03d4e7c7304b92",
@@ -392,11 +408,11 @@
     },
     {
       "id": "custom_4011463ab4653fe83cf7",
-      "reason": "CalledProcessError"
+      "reason": "invalid_m3u_header"
     },
     {
       "id": "custom_50bca35344e9aeffbeaa",
-      "reason": "CalledProcessError"
+      "reason": "http_403"
     },
     {
       "id": "custom_122f2474672fa65fda9b",

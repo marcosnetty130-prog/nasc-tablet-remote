@@ -1,0 +1,655 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-12-03T22:29:02.556693+00:00",
+  "items": [
+    {
+      "id": "tv_senado",
+      "title": "TV Senado",
+      "reason": "dns_resolution_failed",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "tv_camara_senado",
+      "title": "TV Senado (Câmara)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "tv_camara",
+      "title": "TV Câmara",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "dw_en",
+      "title": "DW News",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "tvbrasil_ebc",
+      "title": "TV Brasil",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8ba09786771f6cea10cf",
+      "title": "Adesso TV (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5b2bf8255ca98e3c24af",
+      "title": "Adrenalina Pura TV Brazil",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d3d512286dcc031d04fc",
+      "title": "AgroMais (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2753c87b53e5faea97d8",
+      "title": "Amazon Sat (1080p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_be9efc69d6fd9bcd5d36",
+      "title": "Angel TV Portuguese (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_118dd281fa2f9a9ca893",
+      "title": "Araruna TV (614p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e95bbb2ba9c6149364dd",
+      "title": "Aratu On (1080p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8aac758eac26d0a82d5d",
+      "title": "Arte 1 (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_93c75da1e37ab9d9c9a5",
+      "title": "Avatar: A lenda de Aang",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f6bb9b92ec9a87ef48f3",
+      "title": "AWTV (1080p) [Geo-blocked]",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4ee7dd581ecc77b1939f",
+      "title": "AXN (Brazil) (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_df0ca81759ddd2f13b14",
+      "title": "Band (720p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1a5292a9e83ebc337b0a",
+      "title": "Band Sports (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9074659e5ea4997e8482",
+      "title": "BandNews (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5f840e6560f408a914f1",
+      "title": "Bem Mais TV (1080p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c23ec785498c2334bf1c",
+      "title": "BET Pluto TV BR",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ab79a35921c4811058e7",
+      "title": "Blitstv",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0626466bce3502dd112e",
+      "title": "BM&C News (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_37a7aed7c676d34e58f0",
+      "title": "Boas Novas (1080p)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7aa1e71b504e40876290",
+      "title": "Bob Esponja Calca Quadrada (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_21d544b185a8f9b021e2",
+      "title": "BR8 TV",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_28e419ec7e2181fa439a",
+      "title": "Canal 25 Jundiai (404p) [Not 24/7]",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_97494615aecb2a2c838e",
+      "title": "Canal 38 (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1fdc45b91073f306a4d7",
+      "title": "Canal do Boi (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_088a497f27b728aa3c54",
+      "title": "Canal do Criador (1080p)",
+      "reason": "network_error",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8db3b56356e4fe30144f",
+      "title": "Canal Educacao (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_68925252a915dfcb2415",
+      "title": "Canal FDR (1080p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1a5b35b52f33ef18ff72",
+      "title": "Canal Futura (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_43f5419fd8696c3bb246",
+      "title": "Canal Gov (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4cbb5b5b9fc2a6f982ea",
+      "title": "Canal Libras (720p)",
+      "reason": "http_400",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e5eebd6a25b149b87901",
+      "title": "Canal Metropolitano de Noticias",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_673ffab3c8f6393bc995",
+      "title": "Canal Ricos (480p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_06cb59ea523d74a0a613",
+      "title": "Canal Saude",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c080e6f47119d33191ac",
+      "title": "Canal UOL (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e03669e6cb26b32ef37f",
+      "title": "Cartoon Network Latin America Brazil",
+      "reason": "invalid_m3u_header",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ff6f64e379cc9d1c5009",
+      "title": "Chroma TV (480p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_293f9d6938d54a1afd9e",
+      "title": "Cine Terror BR",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c077066defefe3c3f797",
+      "title": "Cinturao Verde",
+      "reason": "invalid_m3u_header",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_92146c9948770127a112",
+      "title": "Classique TV (360p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_234129f5fff04bf06a1e",
+      "title": "CNN Brasil (1080p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ee55f1810a4b9a81840f",
+      "title": "COM Brasil (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_cb9a0e6acda562063f93",
+      "title": "Combate (720p)",
+      "reason": "network_error",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_deba9580c76b1125473a",
+      "title": "Comedy Central Brasil (480p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0ca2de5b604c16e197bd",
+      "title": "Comedy Central Pluto TV BR",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4e2e69d5264beb857df5",
+      "title": "Comedy Central South Park",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6522c41891583f276383",
+      "title": "Conecta Mais TV (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1acc2615c69fbee5676e",
+      "title": "ConecTV Brasil (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c2bc23e6ad4d0929f06b",
+      "title": "Conexao TV (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7677ae2c4aae76775561",
+      "title": "CSI: Miami BR",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_95ff7d93374d757ec46b",
+      "title": "Cultura Para (720p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e4d9e8c292cc41402825",
+      "title": "Demais TV (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fe1ca920197fbb10485a",
+      "title": "Despertar TV (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_89863d95cc191b7d00f9",
+      "title": "Detetives Medicos",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7fe07ddf3846d20fb99d",
+      "title": "Diff'rent Strokes Arnold",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_626eef4b334f1ae79997",
+      "title": "DumDum (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f26c3ac543abce065f3f",
+      "title": "Elemental Channel (1080p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2c23308faf76abce07a5",
+      "title": "EUTV (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_802fafd2af212d4dc5f5",
+      "title": "FailArmy Brazil",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c8c6441900987a714f50",
+      "title": "Fala Litoral (480p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4c910fe544708aecf5a1",
+      "title": "FIFA+ Portuguese (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_21e7fcd262db4dc70f1b",
+      "title": "Filmes Suspense",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d3884e33377c97f0c745",
+      "title": "Fonte TV",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e4dcbbe79525b480484f",
+      "title": "Fora Tedio TV (720p)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e249feba38e284583221",
+      "title": "Ghost TV (712p) [Not 24/7]",
+      "reason": "network_error",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_dce383a5567842897e2b",
+      "title": "Gloob (576p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c5058e463a3f2db28766",
+      "title": "Gloob Web [Not 24/7]",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8cc37494267890d747b6",
+      "title": "GNT (1080p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_12817064bb9bd5b35661",
+      "title": "Gospel Cartoon (360p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_105f0789d8aff291aa39",
+      "title": "Gospel Movie TV (360p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_549322ec0f9767e09554",
+      "title": "History 2 Latin America Brazil (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6be843d16e1c2f96a543",
+      "title": "History (Brazil) (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3a36cf05bdfd156cd9a9",
+      "title": "iCarly",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_556030d1c1d48c0c76ae",
+      "title": "ISTV (Brazil) (720p) [Not 24/7]",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_15d10fc7ca212d736835",
+      "title": "J3NEWS TV",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_48e1ff2c11875f93cfd7",
+      "title": "Jornada nas Estrelas: A Nova Geracao",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5696e010fb7a16eb3601",
+      "title": "Jornada nas Estrelas: Deep Space Nine",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e2830bb45d7a92b42dac",
+      "title": "Jornada nas Estrelas: Voyager",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_70567c9279af683d5473",
+      "title": "Kenan & Kel BR",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_52ac618aeaf94c1e78ff",
+      "title": "KpopTV Play (576p)",
+      "reason": "network_error",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_850a4e03d4e7c7304b92",
+      "title": "Kuriakos Kids (1080p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ca06b9a2cf7ca1132775",
+      "title": "L!ke (1080p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6ae65b51180be295b501",
+      "title": "Lamore Rock Show WebTV (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2d47bdf21b3bde05294b",
+      "title": "Lifetime Latin America Brazil (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8928f13f6e491817683d",
+      "title": "Loading (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fec1fd856880bdd0e3ba",
+      "title": "MacGyver",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_99606a23b67c122be43f",
+      "title": "MasterChef",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4011463ab4653fe83cf7",
+      "title": "MBC Brasil TV",
+      "reason": "invalid_m3u_header",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_50bca35344e9aeffbeaa",
+      "title": "MKK Web TV (720p) [Not 24/7]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_122f2474672fa65fda9b",
+      "title": "MTV Are you the One?",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2c53b607e4239c51e256",
+      "title": "MTV Biggest Pop BR (1080p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_200d7a95eb7acfb18a49",
+      "title": "MTV Catfish BR (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2dc532908fba5a3a0342",
+      "title": "MTV Classic BR (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9a68a4d0c3241f71bf53",
+      "title": "MTV Com o Ex",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ef9acd7964f9d9f2428f",
+      "title": "MTV Dating",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fe89b9fc771f32a2e7e1",
+      "title": "MTV Drag",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8076b6649f8b4ee7d66c",
+      "title": "MTV Jovens e Maes (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7a5a1dad511142dfb045",
+      "title": "MTV Pluto TV BR",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e22123327d19dcaf760c",
+      "title": "MTV Reality (720p)",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1e5f7041e17dba33f2ca",
+      "title": "MTV Rocks",
+      "reason": "not_baseline_360p_aac",
+      "status": "QUARANTINE"
+    },
+    {
+      "source_line": 13,
+      "status": "QUARANTINE",
+      "reason": "gaierror"
+    },
+    {
+      "source_line": 15,
+      "status": "QUARANTINE",
+      "reason": "gaierror"
+    },
+    {
+      "source_line": 17,
+      "status": "QUARANTINE",
+      "reason": "gaierror"
+    },
+    {
+      "source_line": 19,
+      "status": "QUARANTINE",
+      "reason": "gaierror"
+    },
+    {
+      "source_line": 21,
+      "status": "QUARANTINE",
+      "reason": "gaierror"
+    }
+  ]
+}
