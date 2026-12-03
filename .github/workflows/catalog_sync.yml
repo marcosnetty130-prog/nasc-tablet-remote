@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/catalog_sync.yml'
       - 'scripts/validate_catalog.py'
+      - 'scripts/test_validate_catalog.py'
       - 'channels.json'
       - 'movies.json'
       - 'minhas_fontes_tv.txt'
@@ -19,7 +20,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:

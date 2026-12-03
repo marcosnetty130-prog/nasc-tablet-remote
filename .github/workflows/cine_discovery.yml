@@ -8,6 +8,7 @@ on:
       - 'config.json'
       - 'minhas_fontes_cine.txt'
       - 'scripts/discover_cine_pt.py'
+      - 'scripts/validate_catalog.py'
       - '.github/workflows/cine_discovery.yml'
 permissions:
   contents: write

@@ -64,7 +64,7 @@ def discover(cfg):
             roots.append(urllib.parse.unquote(u.path.split("Category:",1)[1]).replace("_"," "))
         elif u.scheme=="https" and u.hostname=="archive.org" and re.fullmatch(r"/details/[A-Za-z0-9_.-]+",u.path) and not u.query and not u.fragment:
             archive_roots.append(u.path.rsplit("/",1)[1])
-        else:print("WARN_ROOT unsupported or unreviewed collection",flush=True)
+        else:print("SOURCE_HANDOFF manual catalog adapter",flush=True)
     for src in cfg["sources"]:
         if not src.get("active") or src["type"]!="category_api":continue
         for category in list(dict.fromkeys(roots or src.get("categories",[])))[:8]:

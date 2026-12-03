@@ -23,4 +23,21 @@ class Test(unittest.TestCase):
   raw='#EXTM3U\n#EXT-X-STREAM-INF:RESOLUTION=1280x720,CODECS="avc1.640028"\nhi.m3u8\n#EXT-X-STREAM-INF:RESOLUTION=640x360,CODECS="avc1.42E01E"\nlo.m3u8\n'
   with patch.object(m,"read",return_value=raw),patch.object(socket,"getaddrinfo",return_value=[(2,1,6,"",("8.8.8.8",443))]):
    self.assertEqual(m.compatible_variant("https://x.example/master.m3u8"),"https://x.example/lo.m3u8")
+ def test_inline_extinf(self):
+  title,attrs=m.extinf('#EXTINF:-1 tvg-id="TVBrasil.br" tvg-name="TV Brasil" group-title="Gerais,Brasil",TV Brasil')
+  self.assertEqual(title,"TV Brasil");self.assertEqual(attrs["group-title"],"Gerais,Brasil")
+ def test_playlist_metadata(self):
+  with patch.object(socket,"getaddrinfo",return_value=[(2,1,6,"",("8.8.8.8",443))]):
+   rows=m.playlist_rows('#EXTM3U\n#EXTINF:-1 tvg-name="Canal A" tvg-logo="https://x.example/a.jpg",Canal A\nhttps://x.example/a.m3u8\n',"https://x.example/list.m3u","channels","Canais")
+   self.assertEqual(rows[0]["title"],"Canal A");self.assertEqual(rows[0]["poster"],"https://x.example/a.jpg")
+ def test_archive_query(self):
+  calls=[]
+  def response(url):
+   calls.append(url)
+   if "/advancedsearch.php?" in url:return '{"response":{"docs":[{"identifier":"open-test","title":"Open film"}]}}'
+   return '{"metadata":{"title":"Open film","licenseurl":"https://creativecommons.org/publicdomain/mark/1.0/"},"files":[{"name":"small.mp4","size":"2000","height":"360"}]}'
+  with patch.object(m,"read",side_effect=response),patch.object(socket,"getaddrinfo",return_value=[(2,1,6,"",("8.8.8.8",443))]):
+   rows=m.archive_rows("https://archive.org/advanced_search.php?q=subject%3Afilm")
+   self.assertEqual(len(rows),1);self.assertTrue(rows[0]["url360"].endswith("small.mp4"));self.assertIn("output=json",calls[0])
 unittest.main()
+

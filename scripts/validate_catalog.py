@@ -2,7 +2,9 @@
 import concurrent.futures,datetime,json,re,subprocess,urllib.request,urllib.parse,ipaddress,socket,xml.etree.ElementTree as ET,shutil
 from pathlib import Path
 MAX_BYTES=512*1024
-MAX_ITEMS=60
+MAX_ITEMS=100
+MAX_PROBES=120
+SOURCE_AUDIT={}
 # Public HTTP(S) only; no domain or language allowlist. CI runs in an isolated UID
 # with an egress firewall, including redirects and HLS child requests.
 def safe(url):
@@ -27,7 +29,7 @@ def read(url):
         return b.decode("utf-8-sig")
 def category(c,kind):
     c=c.strip().lower()
-    if kind=="channels":return "Canais"
+    if kind=="channels":return c[:60] if c else "Canais"
     if "infant" in c or "desenho" in c:return "Infantil"
     if "document" in c:return "Documentários"
     if "lanç" in c or "lanc" in c:return "Lançamentos"
@@ -37,8 +39,9 @@ def item(title,url,kind,cat="",extra=None):
     safe(url)
     d={"id":"custom_"+hashlib.sha256(url.encode()).hexdigest()[:20],"title":title.strip()[:150] or urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit("/",1)[-1]),"category":category(cat,kind),"source":"manual_public","description":"","poster":"","url" if kind=="channels" else "url360":url}
     if extra:
-        for k in ("series","season","episode","description","poster","license","rights_reference"):
+        for k in ("series","season","episode","description","poster","license","rights_reference","tvg_id"):
             if k in extra:d[k]=extra[k]
+    if kind=="channels" and extra and extra.get("tvg_id"):d["tvg_id"]=str(extra["tvg_id"])[:120]
     if kind=="movies":
         m=re.search(r"(?i)\b[ST](\d{1,2})\s*E(\d{1,3})\b|\b(\d{1,2})x(\d{1,3})\b|\btemporada\s*(\d{1,2})\s*[-: ]*epis[oó]dio\s*(\d{1,3})\b",d["title"])
         if m:
@@ -71,59 +74,176 @@ def json_rows(data,ctx=None,depth=0):
                     if key=="episodes" and isinstance(child,dict):info["episode"]=child.get("episode",child.get("number",child.get("episode_number")))
                     yield from json_rows(child,info,depth+1)
         if data.get("url") or data.get("url360"):yield dict(ctx,**{k:v for k,v in data.items() if k not in ctx})
-def expand(title,url,kind,cat):
-    safe(url);p=urllib.parse.urlsplit(url).path.lower()
-    if not p.endswith((".m3u",".m3u8",".json",".rss",".xml")):return [item(title,url,kind,cat)]
-    body=read(url)
-    if "#EXT-X-" in body: # HLS is one stream, not a channel list
-        return [item(title,url,kind,cat)]
-    out=[]
-    if p.endswith((".m3u",".m3u8")):
-        name=title;attrs={}
-        for line in body.splitlines():
-            line=line.strip()
-            if line.startswith("#EXTINF:"):
-                name=line.rsplit(",",1)[-1].strip()
-                attrs=dict(re.findall(r'([\w-]+)="([^"]*)"',line))
-                name=attrs.get("tvg-name") or name
-            elif line and not line.startswith("#"):
-                try:
-                    candidate=urllib.parse.urljoin(url,line)
-                    out.append(item(name,candidate,kind,attrs.get("group-title",cat),{"poster":attrs.get("tvg-logo",""),"description":attrs.get("description","")}))
-                except Exception:print("WARN collection item skipped")
-    elif p.endswith(".json"):
-        data=json.loads(body);rows=list(json_rows(data))[:MAX_ITEMS]
-        for x in rows[:MAX_ITEMS]:
-            if not isinstance(x,dict):continue
-            try:out.append(item(str(x.get("title",x.get("name",""))),urllib.parse.urljoin(url,x.get("url",x.get("url360",""))),kind,str(x.get("category",cat)),x))
-            except Exception:print("WARN JSON item skipped")
+def extinf(line):
+    attrs=dict(re.findall(r'([\w-]+)="([^"]*)"',line))
+    # Separator is the first comma outside double quotes, not a comma in group-title.
+    quoted=False;name=""
+    for i,ch in enumerate(line):
+        if ch=='"':quoted=not quoted
+        elif ch==',' and not quoted:name=line[i+1:].strip();break
+    return attrs.get("tvg-name") or name,attrs
+
+def archive_rows(url):
+    # Open collections/search results are metadata; obtain actual public media
+    # from their item records and keep the declared reuse licence.
+    u=urllib.parse.urlsplit(url)
+    if u.hostname!="archive.org":return None
+    if u.path not in ("/advancedsearch.php","/advanced_search.php") and not u.path.startswith("/details/"):return None
+    if u.path.startswith("/details/"):
+        ident=u.path.split("/")[2]
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{1,160}",ident):return []
+        query="collection:"+ident
     else:
-        # Reject DTD/entity input before XML parse.
+        query=urllib.parse.parse_qs(u.query).get("q",[""])[0][:300]
+        if not query:return []
+    query="("+query+") AND mediatype:movies AND (licenseurl:*creativecommons.org/publicdomain/* OR licenseurl:*creativecommons.org/licenses/by/* OR licenseurl:*creativecommons.org/licenses/by-sa/*)"
+    params=urllib.parse.urlencode({"q":query,"fl[]":["identifier","title"],"rows":24,"page":1,"output":"json"},doseq=True)
+    data=json.loads(read("https://archive.org/advancedsearch.php?"+params))
+    out=[]
+    for doc in data.get("response",{}).get("docs",[])[:24]:
+        ident=str(doc.get("identifier",""))
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{1,160}",ident):continue
+        try:
+            meta=json.loads(read("https://archive.org/metadata/"+ident));m=meta.get("metadata",{})
+            lic=str(m.get("licenseurl","")).replace("http:","https:",1)
+            if not re.fullmatch(r"https://creativecommons\.org/(?:licenses/(?:by|by-sa)/[234]\.0|publicdomain/(?:zero|mark)/1\.0)/?",lic):continue
+            files=[f for f in meta.get("files",[]) if str(f.get("name","")).lower().endswith(".mp4") and str(f.get("size","")).isdigit() and int(f["size"])>0]
+            if not files:continue
+            def score(f):
+                try:h=int(f.get("height") or 9999)
+                except (TypeError,ValueError):h=9999
+                return (0 if h<=360 else 1,int(f["size"]))
+            f=min(files,key=score)
+            path="https://archive.org/download/"+urllib.parse.quote(ident,safe="")+"/"+urllib.parse.quote(f["name"],safe="")
+            description=re.sub(r"<[^>]*>"," ",str(m.get("description","")))[:450]
+            row=item(str(m.get("title",doc.get("title",ident))),path,"movies","Filmes",{"license":lic,"rights_reference":"https://archive.org/details/"+ident,"poster":"https://archive.org/services/img/"+ident,"description":description})
+            row["source"]="archive_org";out.append(row)
+        except Exception:continue
+    return out
+
+def expand(title,url,kind,cat,extra=None):
+    safe(url);p=urllib.parse.urlsplit(url).path.lower()
+    if kind=="movies":
+        rows=archive_rows(url)
+        if rows is not None:return rows
+    if p.endswith((".mp4",".m4v",".ts")):return [item(title,url,kind,cat,extra)]
+    if p.endswith((".m3u8",".m3u")):
+        body=read(url)
+        if "#EXT-X-" in body:return [item(title,url,kind,cat,extra)]
+        if not body.lstrip().startswith("#EXTM3U"):raise ValueError("not a playlist")
+        return playlist_rows(body,url,kind,cat)
+    # API or feed endpoints do not have to end in .json. Parse only explicit
+    # public media fields, not arbitrary links or iframe/player internals.
+    body=read(url);stripped=body.lstrip()
+    out=[]
+    if stripped.startswith(("{","[")):
+        data=json.loads(body)
+        for x in json_rows(data):
+            try:
+                candidate=urllib.parse.urljoin(url,x.get("url360") or x.get("url") or "")
+                if not urllib.parse.urlsplit(candidate).path.lower().endswith((".mp4",".m4v",".m3u8",".ts")):continue
+                out.append(item(str(x.get("title",x.get("name",""))),candidate,kind,str(x.get("category",cat)),x))
+            except Exception:continue
+    elif stripped.startswith("#EXTM3U"):return playlist_rows(body,url,kind,cat)
+    elif stripped.startswith("<?xml") or stripped.startswith("<rss"):
         if "<!DOCTYPE" in body.upper() or "<!ENTITY" in body.upper():raise ValueError("XML declaration rejected")
-        for x in ET.fromstring(body).findall(".//item")[:MAX_ITEMS]:
-            en=x.find("enclosure");u=en.get("url","") if en is not None else x.findtext("link","")
+        for x in ET.fromstring(body).findall(".//item"):
+            en=x.find("enclosure");u=en.get("url","") if en is not None else ""
+            if not u:continue
             try:out.append(item(x.findtext("title",""),urllib.parse.urljoin(url,u),kind,cat,{"description":x.findtext("description","")[:300]}))
-            except Exception:print("WARN RSS item skipped")
+            except Exception:continue
+    else:
+        # Standard HTML media elements only, no torrent or embed resolution.
+        from html.parser import HTMLParser
+        class Media(HTMLParser):
+            def __init__(self):super().__init__();self.depth=0;self.urls=[];self.poster=""
+            def handle_starttag(self,tag,attrs):
+                d=dict(attrs)
+                if tag=="video":
+                    self.depth+=1;self.poster=d.get("poster","")
+                    if d.get("src"):self.urls.append((d["src"],self.poster))
+                if tag=="source" and self.depth and d.get("src"):self.urls.append((d["src"],self.poster))
+            def handle_endtag(self,tag):
+                if tag=="video":self.depth=max(0,self.depth-1)
+        parser=Media();parser.feed(body)
+        for u,poster in parser.urls[:MAX_ITEMS]:
+            try:
+                candidate=urllib.parse.urljoin(url,u)
+                if urllib.parse.urlsplit(candidate).path.lower().endswith((".mp4",".m4v",".m3u8",".ts")):
+                    out.append(item(title,candidate,kind,cat,{"poster":urllib.parse.urljoin(url,poster) if poster else ""}))
+            except Exception:continue
     return out[:MAX_ITEMS]
+
+def playlist_rows(body,base,kind,cat):
+    out=[];name="";attrs={}
+    for line in body.splitlines():
+        line=line.strip()
+        if line.startswith("#EXTINF:"):name,attrs=extinf(line)
+        elif line and not line.startswith("#"):
+            try:
+                candidate=urllib.parse.urljoin(base,line)
+                out.append(item(name,candidate,kind,attrs.get("group-title",cat),{"poster":attrs.get("tvg-logo",""),"description":attrs.get("description",""),"tvg_id":attrs.get("tvg-id","")}))
+            except Exception:pass
+            name="";attrs={}
+    return out[:MAX_ITEMS]
+
 def manual(kind):
     file="minhas_fontes_tv.txt" if kind=="channels" else "minhas_fontes_cine.txt"
-    out=[]
-    for n,line in enumerate(Path(file).read_text(encoding="utf-8-sig").splitlines()[:100],1):
-        if not line.strip() or line.lstrip().startswith("#"):continue
+    inputs=[];pending=None;audit=[]
+    for n,line in enumerate(Path(file).read_text(encoding="utf-8-sig").splitlines(),1):
+        line=line.strip()
+        if line.startswith("#EXTINF:"):
+            pending=extinf(line);continue
+        if not line or line.startswith("#"):continue
+        p=[x.strip() for x in line.split("|")]
+        name="";extra={};cat="Canais" if kind=="channels" else "Filmes"
         try:
-            p=[x.strip() for x in line.split("|")]
             if kind=="channels":
-                if len(p)==1:name,url="",p[0]
+                if len(p)==1:url=p[0]
                 elif len(p)==2:name,url=p
-                else:raise ValueError("expected URL or name | URL")
-                cat="Canais"
+                else:raise ValueError("invalid line format")
+                if pending:
+                    pname,attrs=pending;name=name or pname;cat=attrs.get("group-title",cat)
+                    extra={"poster":attrs.get("tvg-logo",""),"tvg_id":attrs.get("tvg-id",""),"description":attrs.get("description","")}
             else:
-                if len(p) not in (1,3):raise ValueError("expected URL or URL | type | category")
-                url=p[0];name="";cat="Filmes" if len(p)==1 else p[1]+" "+p[2]
-                if urllib.parse.urlsplit(url).hostname in ("commons.wikimedia.org","archive.org") and urllib.parse.urlsplit(url).path.startswith(("/wiki/Category:","/details/")):continue # collection discovery workflow
-            out.extend(expand(name,url,kind,cat))
-        except Exception as e:print("WARN",file,"line",n,type(e).__name__,str(e)[:90])
-    return out[:MAX_ITEMS]
+                if len(p) not in (1,3):raise ValueError("invalid line format")
+                url=p[0]
+                if len(p)==3:cat=p[1]+" "+p[2]
+                if urllib.parse.urlsplit(url).hostname=="commons.wikimedia.org" and urllib.parse.urlsplit(url).path.startswith("/wiki/Category:"):
+                    audit.append({"line":n,"status":"collection_discovery"});continue
+            inputs.append((n,name,url,cat,extra))
+        except Exception:audit.append({"line":n,"status":"invalid_format"})
+        finally:pending=None
+    # Manual direct sources take priority over the broad default collection.
+    inputs.sort(key=lambda x:0 if x[4].get("tvg_id") or urllib.parse.urlsplit(x[2]).path.lower().endswith((".m3u8",".mp4")) else 1)
+    unique={};out=[]
+    def work(entry):
+        n,name,url,cat,extra=entry
+        try:
+            u=urllib.parse.urlsplit(url)
+            # Metadata APIs are not playback URLs; public catalog records may
+            # be queried, but private credentials and unverified torrent/embed
+            # resolution are not part of this streaming adapter.
+            if kind=="movies" and any(t in cat.casefold() for t in ("torrent","embed","yts","thetvdb","descoberta","tendências","top avaliad","em cartaz","séries em emissão","séries top")) and not u.path.lower().endswith((".mp4",".m3u8")):
+                return [],"metadata_or_no_direct_media"
+            rows=expand(name,url,kind,cat,extra)
+            return rows,"discovered" if rows else "no_direct_media"
+        except Exception as exc:
+            return [],("http_"+str(exc.code) if isinstance(exc,urllib.error.HTTPError) else type(exc).__name__)
+    # Repeated URLs are fetched once, not relabeled as distinct channels.
+    for entry in inputs:
+        n,name,url,cat,extra=entry
+        if url in unique:
+            audit.append({"line":n,"status":"duplicate_url","original_line":unique[url]});continue
+        unique[url]=n
+    selected=[e for e in inputs if unique[e[2]]==e[0]]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        for entry,(rows,status) in zip(selected,pool.map(work,selected)):
+            audit.append({"line":entry[0],"status":status,"discovered":len(rows)})
+            out.extend(rows)
+    SOURCE_AUDIT[kind]=sorted(audit,key=lambda x:x["line"])
+    return out
+
 def compatible_variant(url):
     # Select a small AVC rendition from a master playlist before decoding.
     if not urllib.parse.urlsplit(url).path.lower().endswith(".m3u8"):return url
@@ -183,12 +303,18 @@ def main():
         try:previous=json.loads(dest.read_text())
         except Exception:previous={}
         base_rows=json.loads(Path(kind+".json").read_text())["items"]
-        rows=base_rows+manual(kind) if kind=="channels" else manual(kind)+base_rows
-        rows=list({r.get("id"):r for r in rows if r.get("id")}.values())[:MAX_ITEMS]
+        rows=base_rows+manual(kind)
+        key="url" if kind=="channels" else "url360"
+        unique={}
+        for row in rows:
+            if row.get("id") and row.get(key):unique.setdefault(row[key],row)
+        rows=list(unique.values())[:MAX_PROBES]
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:results=list(ex.map(lambda x:probe(x,kind),rows))
         fresh={x["id"]:x for x,s in results if x is not None}
+        # The tablet accepts at most 100 channel rows and 60 movie rows.
+        fresh=dict(list(fresh.items())[:(100 if kind=="channels" else 60)])
         rejected=[{"id":r["id"],"reason":s} for r,(x,s) in zip(rows,results) if x is None]
-        payload={"schema":1,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"ready" if fresh else "no_compatible_sources","items":sorted(fresh.values(),key=lambda x:(str(x.get("series",x.get("title",""))).casefold(),int(x.get("season") or 0) if str(x.get("season") or 0).isdigit() else 0,int(x.get("episode") or 0) if str(x.get("episode") or 0).isdigit() else 0)),"rejected":rejected}
+        payload={"schema":1,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"ready" if fresh else "no_compatible_sources","items":sorted(fresh.values(),key=lambda x:(str(x.get("series",x.get("title",""))).casefold(),int(x.get("season") or 0) if str(x.get("season") or 0).isdigit() else 0,int(x.get("episode") or 0) if str(x.get("episode") or 0).isdigit() else 0)),"rejected":rejected,"source_audit":SOURCE_AUDIT.get(kind,[]),"probe_count":len(rows)}
         temp=dest.with_suffix(".tmp");temp.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n");temp.replace(dest)
         print(kind,"approved or last known good",len(fresh),"rejected",len(rejected))
 if __name__=="__main__":main()
