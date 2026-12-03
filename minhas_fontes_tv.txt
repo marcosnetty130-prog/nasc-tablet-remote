@@ -1,0 +1,4 @@
+# Nome do Canal | URL HTTPS publica autorizada
+# SBT News | https://exemplo.invalid/canal.m3u8
+# Minha lista | https://exemplo.invalid/lista.m3u
+# Nao inclua senhas, tokens, URLs privadas ou links sem permissao de uso.
