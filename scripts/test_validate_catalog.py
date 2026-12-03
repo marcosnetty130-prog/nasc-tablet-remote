@@ -39,5 +39,14 @@ class Test(unittest.TestCase):
   with patch.object(m,"read",side_effect=response),patch.object(socket,"getaddrinfo",return_value=[(2,1,6,"",("8.8.8.8",443))]):
    rows=m.archive_rows("https://archive.org/advanced_search.php?q=subject%3Afilm")
    self.assertEqual(len(rows),1);self.assertTrue(rows[0]["url360"].endswith("small.mp4"));self.assertIn("output=json",calls[0])
+ def test_health_dns(self):
+  from tv_health_check import check
+  with patch("validate_catalog.safe",side_effect=socket.gaierror(-2,"DNS")):
+   self.assertEqual(check("https://example.org/live.m3u8")["reason"],"dns_resolution_failed")
+ def test_health_timeout(self):
+  import subprocess
+  from tv_health_check import bounded
+  with patch("tv_health_check.subprocess.run",side_effect=subprocess.TimeoutExpired("probe",3)):
+   self.assertEqual(bounded("https://example.org/live.m3u8")["reason"],"timeout_3s")
 unittest.main()
 

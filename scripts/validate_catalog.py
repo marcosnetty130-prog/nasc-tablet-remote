@@ -313,7 +313,21 @@ def main():
         for row in rows:
             if row.get("id") and row.get(key):unique.setdefault(row[key],row)
         rows=list(unique.values())[:MAX_PROBES]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:results=list(ex.map(lambda x:probe(x,kind),rows))
+        health={}
+        if kind=="channels":
+            from tv_health_check import bounded
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+                health=dict(zip([r["id"] for r in rows],ex.map(bounded,[r["url"] for r in rows])))
+        def checked(row):
+            h=health.get(row["id"],{})
+            if h.get("status")=="QUARANTINE":return None,h["reason"]
+            return probe(row,kind)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:results=list(ex.map(checked,rows))
+        if kind=="channels":
+            quarantine=[{"id":r["id"],"title":r.get("title",""),"reason":reason,"status":"QUARANTINE"} for r,(x,reason) in zip(rows,results) if x is None]
+            # Source entries remain untouched; no credentials or raw URLs are copied into the report.
+            quarantine.extend({"source_line":a["line"],"status":"QUARANTINE","reason":a["status"]} for a in SOURCE_AUDIT.get(kind,[]) if a["status"] not in ("discovered","duplicate_url"))
+            Path("quarantine.json").write_text(json.dumps({"schema":1,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":quarantine},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         fresh={x["id"]:x for x,s in results if x is not None}
         # The tablet accepts at most 100 channel rows and 60 movie rows.
         fresh=dict(list(fresh.items())[:(100 if kind=="channels" else 60)])

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "brand": "Streaming Nexus",
+  "page_size": 10,
+  "provider": "verified_cache",
+  "live_search_enabled": false,
+  "feed_endpoint": "/remote/yt/feed",
+  "search_endpoint": "/remote/yt/search",
+  "live_search_provider": "youtube_data_api_v3",
+  "api_key_env": "YOUTUBE_API_KEY",
+  "api_key_storage": "private_runtime_only",
+  "native_playback": "verified_authorized_streams_only",
+  "note": "Live search requires configured credentials and a supported playback method. No key in public config."
+}

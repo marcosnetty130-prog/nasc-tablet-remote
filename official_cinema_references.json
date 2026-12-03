@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "brand": "Streaming Nexus",
+  "scope": "official viewing references; not native playback",
+  "items": [
+    {
+      "title": "Sai da Frente",
+      "category": "Mazzaropi",
+      "reference": "https://www.museumazzaropi.org.br/seis-filmes-de-mazzaropi-estao-disponiveis-online-gratuitamente-gracas-a-parceria-com-a-cinemateca-brasileira/",
+      "playback": "official_page_only"
+    },
+    {
+      "title": "Candinho",
+      "category": "Mazzaropi",
+      "reference": "https://www.museumazzaropi.org.br/seis-filmes-de-mazzaropi-estao-disponiveis-online-gratuitamente-gracas-a-parceria-com-a-cinemateca-brasileira/",
+      "playback": "official_page_only"
+    },
+    {
+      "title": "Zé do Periquito",
+      "category": "Mazzaropi",
+      "reference": "https://www.museumazzaropi.org.br/seis-filmes-de-mazzaropi-estao-disponiveis-online-gratuitamente-gracas-a-parceria-com-a-cinemateca-brasileira/",
+      "playback": "official_page_only"
+    },
+    {
+      "title": "O Lamparina",
+      "category": "Mazzaropi",
+      "reference": "https://www.museumazzaropi.org.br/seis-filmes-de-mazzaropi-estao-disponiveis-online-gratuitamente-gracas-a-parceria-com-a-cinemateca-brasileira/",
+      "playback": "official_page_only"
+    },
+    {
+      "title": "O Puritano da Rua Augusta",
+      "category": "Mazzaropi",
+      "reference": "https://www.museumazzaropi.org.br/seis-filmes-de-mazzaropi-estao-disponiveis-online-gratuitamente-gracas-a-parceria-com-a-cinemateca-brasileira/",
+      "playback": "official_page_only"
+    },
+    {
+      "title": "O Corintiano",
+      "category": "Mazzaropi",
+      "reference": "https://www.museumazzaropi.org.br/seis-filmes-de-mazzaropi-estao-disponiveis-online-gratuitamente-gracas-a-parceria-com-a-cinemateca-brasileira/",
+      "playback": "official_page_only"
+    },
+    {
+      "title": "Betão Ronca Ferro",
+      "category": "Mazzaropi",
+      "reference": "https://www.youtube.com/watch?v=mLczK9zHgVw",
+      "playback": "official_page_only"
+    }
+  ]
+}
