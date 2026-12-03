@@ -1,12 +1,22 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T19:04:36.837942+00:00",
-  "status": "no_compatible_sources",
-  "items": [],
-  "rejected": [
+  "generated_utc": "2026-12-03T19:18:49.523230+00:00",
+  "status": "ready",
+  "items": [
     {
       "id": "sbt_news",
-      "reason": "FileNotFoundError"
+      "title": "SBT News",
+      "category": "TV Aberta",
+      "url": "https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8",
+      "source": "public broadcaster stream",
+      "validation": "runner_probe",
+      "width": 320,
+      "height": 180,
+      "profile": "Constrained Baseline",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "48000"
     }
-  ]
+  ],
+  "rejected": []
 }

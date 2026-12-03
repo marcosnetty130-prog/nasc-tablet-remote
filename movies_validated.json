@@ -1,76 +1,76 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T19:04:36.843756+00:00",
+  "generated_utc": "2026-12-03T19:19:06.109970+00:00",
   "status": "no_compatible_sources",
   "items": [],
   "rejected": [
     {
       "id": "everest_safety_in_offices",
-      "reason": "FileNotFoundError"
+      "reason": "CalledProcessError"
     },
     {
       "id": "everest_basic_typing_1",
-      "reason": "FileNotFoundError"
+      "reason": "CalledProcessError"
     },
     {
       "id": "everest_six_murderous_beliefs",
-      "reason": "FileNotFoundError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_forty_years_of_human_service",
-      "reason": "FileNotFoundError"
+      "reason": "CalledProcessError"
     },
     {
       "id": "everest_safety_harm_hides",
-      "reason": "FileNotFoundError"
+      "reason": "CalledProcessError"
     },
     {
       "id": "everest_pipeline_to_the_clouds",
-      "reason": "FileNotFoundError"
+      "reason": "CalledProcessError"
     },
     {
       "id": "everest_news_parade_of_1945",
-      "reason": "FileNotFoundError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_folgers_11",
-      "reason": "FileNotFoundError"
+      "reason": "CalledProcessError"
     },
     {
       "id": "everest_BoulderD1931",
-      "reason": "FileNotFoundError"
+      "reason": "CalledProcessError"
     },
     {
       "id": "everest_gilbert_slot_racers",
-      "reason": "FileNotFoundError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_soundie_4",
-      "reason": "FileNotFoundError"
+      "reason": "CalledProcessError"
     },
     {
       "id": "everest_FarSpeak1935",
-      "reason": "FileNotFoundError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_soundie_6",
-      "reason": "FileNotFoundError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_Careofth1949",
-      "reason": "FileNotFoundError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_ScottiesTiss",
-      "reason": "FileNotFoundError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_kentucky_pioneers",
-      "reason": "FileNotFoundError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_ShowEmth1954",
-      "reason": "FileNotFoundError"
+      "reason": "not_baseline_360p_aac"
     }
   ]
 }
