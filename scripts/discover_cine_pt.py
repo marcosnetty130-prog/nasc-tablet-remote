@@ -21,14 +21,49 @@ def clean(s,maxlen=400):
 def run(*args,timeout=120):
     p=subprocess.run(args,capture_output=True,text=True,timeout=timeout,check=True)
     return p.stdout
+def archive_discover(roots):
+    # Read only public Archive collection metadata, verify each item's license.
+    seen=set()
+    for collection in roots[:8]:
+        try:
+            query="collection:"+collection+" AND mediatype:movies AND (language:por OR language:Portuguese OR language:pt-BR OR language:pt)"
+            params=urllib.parse.urlencode({"q":query,"fl[]":["identifier","title"],"rows":30,"output":"json"},doseq=True)
+            d=json.loads(req("https://archive.org/advancedsearch.php?"+params)[0])
+            for doc in d.get("response",{}).get("docs",[]):
+                ident=doc.get("identifier","")
+                if not re.fullmatch(r"[A-Za-z0-9_.-]{1,160}",ident) or ident in seen:continue
+                seen.add(ident)
+                try:
+                    meta=json.loads(req("https://archive.org/metadata/"+ident)[0])
+                    m=meta.get("metadata",{})
+                    lang=m.get("language",[])
+                    if not isinstance(lang,list):lang=[lang]
+                    if not any(str(x).lower() in ("por","pt","pt-br","pt-pt","portuguese","português") for x in lang):continue
+                    license_url=str(m.get("licenseurl","")).replace("http:","https:",1)
+                    if not re.fullmatch(r"https://creativecommons\.org/(?:licenses/(?:by|by-sa)/[234]\.0|publicdomain/(?:zero|mark)/1\.0)/?",license_url):continue
+                    author=clean(m.get("creator",""))
+                    if not author:continue
+                    files=[x for x in meta.get("files",[]) if str(x.get("name","")).lower().endswith((".mp4",".webm",".ogv")) and str(x.get("size","")).isdigit() and 0<int(x["size"])<=80*1024*1024]
+                    if not files:continue
+                    f=min(files,key=lambda x:int(x["size"]))
+                    title=clean(m.get("title",ident),150)
+                    item={"id":"cine-"+hashlib.sha256(("archive:"+ident).encode()).hexdigest()[:20],"source_id":ident,"source_revision":f.get("sha1",""),"source":"internet_archive","source_url":"https://archive.org/download/"+urllib.parse.quote(ident,safe="")+"/"+urllib.parse.quote(f["name"],safe=""),"rights_reference":"https://archive.org/details/"+ident,"title":title,"description":clean(m.get("description","")),"category":"Filmes","license":license_url,"license_url":license_url,"author":author,"audio_language":"pt","language_evidence":"Archive language metadata; spoken language QA required"}
+                    ep=re.search(r"(?i)\b[ST](\d{1,2})\s*E(\d{1,3})\b|\btemporada\s*(\d+)\s*[-: ]*epis[oó]dio\s*(\d+)",title)
+                    if ep:item.update(category="Séries",series=title[:ep.start()].strip(" -"),season=int(ep.group(1) or ep.group(3)),episode=int(ep.group(2) or ep.group(4)))
+                    yield item
+                except Exception as e:print("WARN_ARCHIVE_ITEM",ident,type(e).__name__,flush=True)
+        except Exception as e:print("WARN_ARCHIVE_ROOT",collection,type(e).__name__,flush=True)
+
 def discover(cfg):
     seen=set()
-    roots=[]
+    roots=[];archive_roots=[]
     for line in Path("minhas_fontes_cine.txt").read_text(encoding="utf-8-sig").splitlines():
         if not line.strip() or line.lstrip().startswith("#"):continue
         u=urllib.parse.urlsplit(line.split("|")[0].strip())
         if u.scheme=="https" and u.hostname=="commons.wikimedia.org" and u.path.startswith("/wiki/Category:") and not u.query and not u.fragment:
             roots.append(urllib.parse.unquote(u.path.split("Category:",1)[1]).replace("_"," "))
+        elif u.scheme=="https" and u.hostname=="archive.org" and re.fullmatch(r"/details/[A-Za-z0-9_.-]+",u.path) and not u.query and not u.fragment:
+            archive_roots.append(u.path.rsplit("/",1)[1])
         else:print("WARN_ROOT unsupported or unreviewed collection",flush=True)
     for src in cfg["sources"]:
         if not src.get("active") or src["type"]!="category_api":continue
@@ -64,6 +99,7 @@ def discover(cfg):
                 e["creator_language_evidence"]=bool("Category:Files with closed captioning in Brazilian Portuguese" in cats and "Category:Rafael Baronesi" in cats)
                 e["youtube_reviewed"]=any("YouTube" in c for c in cats) or "Category:Rafael Baronesi" in cats
                 yield e
+    yield from archive_discover(archive_roots)
 def valid_range(url):
     try:
         raw,code,headers=req(url,1024,"bytes=0-1023")
