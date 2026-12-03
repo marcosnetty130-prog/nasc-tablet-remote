@@ -14,8 +14,9 @@ func fetch()error{
  if mode=="serve"{return serve(ca,dst)}
  var src string;var max int64=262144
  switch mode{case "youtube":src=base+"youtube_feed.json";case "channels":src=base+"channels_validated.json";case "movies":src=base+"cine_catalog.json";default:if !asset.MatchString(mode){return errors.New("invalid mode")};src=rel+mode;max=8*1024*1024}
+ if mode=="movies"||mode=="channels"||mode=="youtube"{src+="?refresh="+strconv.FormatInt(time.Now().Unix()/60,10)}
  c,err:=client(ca);if err!=nil{return err}
- req,err:=http.NewRequestWithContext(context.Background(),"GET",src,nil);if err!=nil{return err};req.Header.Set("User-Agent","NASC-Everest-Bridge/1")
+ req,err:=http.NewRequestWithContext(context.Background(),"GET",src,nil);if err!=nil{return err};req.Header.Set("User-Agent","NASC-Everest-Bridge/2");req.Header.Set("Cache-Control","no-cache");req.Header.Set("Pragma","no-cache")
  resp,err:=c.Do(req);if err!=nil{if ue,ok:=err.(*url.Error);ok{return fmt.Errorf("HTTPS request failed: %v",ue.Err)};return errors.New("HTTPS request failed")};defer resp.Body.Close();if resp.StatusCode!=200{return fmt.Errorf("HTTP_%d",resp.StatusCode)}
  if resp.ContentLength>max{return errors.New("size limit")}
  f,err:=os.OpenFile(dst+".part",os.O_CREATE|os.O_TRUNC|os.O_WRONLY,0600);if err!=nil{return err};defer os.Remove(dst+".part")
