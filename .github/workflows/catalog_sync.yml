@@ -26,8 +26,10 @@ jobs:
           persist-credentials: false
       - name: Install and verify FFmpeg
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
           ffmpeg -version
           ffprobe -version
       - name: Catalog unit tests
@@ -59,7 +61,7 @@ jobs:
           sudo ip6tables -I OUTPUT 1 -m owner --uid-owner "$uid" -j REJECT
           cp scripts/validate_catalog.py channels.json movies.json minhas_fontes_tv.txt minhas_fontes_cine.txt "$tmp/"
           sudo chown -R everestprobe "$tmp"
-          (cd "$tmp" && sudo -u everestprobe env -i PATH=/usr/bin:/bin HOME="$tmp" /usr/bin/python3 validate_catalog.py)
+          sudo -u everestprobe env -i PATH=/usr/bin:/bin HOME="$tmp" /bin/sh -c 'cd "$1" && exec /usr/bin/python3 validate_catalog.py' sh "$tmp"
           sudo cp "$tmp/channels_validated.json" "$tmp/movies_validated.json" .
           sudo chown "$(id -u):$(id -g)" channels_validated.json movies_validated.json
       - name: Publish validated catalog
