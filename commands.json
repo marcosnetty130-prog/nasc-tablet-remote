@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "commands": [],
+  "enabled": false,
+  "authentication": {
+    "scheme": "HMAC-SHA256",
+    "required": true,
+    "nonce_required": true,
+    "expires_at_required": true
+  },
+  "note": "Empty inactive queue. TabletServer 1.2.2 does not poll this repository; do not store keys, device identifiers, logs or tokens here."
+}
