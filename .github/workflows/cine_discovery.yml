@@ -1,0 +1,56 @@
+name: CineDL automatic Portuguese catalog
+on:
+  schedule:
+    - cron: '11 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'config.json'
+      - 'scripts/discover_cine_pt.py'
+      - '.github/workflows/cine_discovery.yml'
+permissions:
+  contents: write
+concurrency:
+  group: cine-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - run: python scripts/discover_cine_pt.py
+      - name: Publish Portuguese catalog with bounded merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp cine_catalog.json /tmp/cine-result.json
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("cine_catalog.json")
+          old=json.loads(p.read_text())
+          new=json.loads(Path("/tmp/cine-result.json").read_text())
+          merged={i["id"]:i for i in old["items"] if i.get("audio_language") in ("pt","pt-BR")}
+          merged.update({i["id"]:i for i in new["items"]})
+          new["items"]=list(merged.values())[:60]
+          if new["items"]:new["status"]="ready"
+          p.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n")
+          PY
+            git add cine_catalog.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Refresh Portuguese streaming catalog"
+            git push && exit 0
+          done
+          exit 1
