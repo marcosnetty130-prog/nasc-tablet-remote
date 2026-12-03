@@ -1,5 +1,11 @@
-# Uma URL de colecao por linha; opcional URL | filme/serie | Categoria.
-# Catalogos com licenca de redistribuicao; audio em portugues.
+# ========== FONTES GRATUITAS JA CADASTRADAS ==========
 https://commons.wikimedia.org/wiki/Category:Rafael_Baronesi
 https://commons.wikimedia.org/wiki/Category:Short_films_from_Brazil
 https://commons.wikimedia.org/wiki/Category:Videos_in_Brazilian_Portuguese
+
+# ========== COLE SUAS FONTES DE FILMES E SERIES ABAIXO ==========
+# Uma URL raiz por linha (colecao, JSON, RSS, M3U).
+# Exemplo: https://exemplo.invalid/catalogo.json
+# Ou: https://exemplo.invalid/catalogo.json | serie | Series
+# Use fontes autorizadas; nao cole senhas ou tokens.
+# Portais HTML e formatos desconhecidos exigem adaptador.
