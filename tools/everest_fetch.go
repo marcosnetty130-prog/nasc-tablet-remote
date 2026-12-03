@@ -13,7 +13,7 @@ func fetch()error{
  mode,ca,dst:=os.Args[1],os.Args[2],os.Args[3]
  if mode=="serve"{return serve(ca,dst)}
  var src string;var max int64=262144
- switch mode{case "youtube":src=base+"youtube_feed.json";case "channels":src=base+"channels_validated.json";case "movies":src=base+"movies_validated.json";default:if !asset.MatchString(mode){return errors.New("invalid mode")};src=rel+mode;max=8*1024*1024}
+ switch mode{case "youtube":src=base+"youtube_feed.json";case "channels":src=base+"channels_validated.json";case "movies":src=base+"cine_catalog.json";default:if !asset.MatchString(mode){return errors.New("invalid mode")};src=rel+mode;max=8*1024*1024}
  c,err:=client(ca);if err!=nil{return err}
  req,err:=http.NewRequestWithContext(context.Background(),"GET",src,nil);if err!=nil{return err};req.Header.Set("User-Agent","NASC-Everest-Bridge/1")
  resp,err:=c.Do(req);if err!=nil{if ue,ok:=err.(*url.Error);ok{return fmt.Errorf("HTTPS request failed: %v",ue.Err)};return errors.New("HTTPS request failed")};defer resp.Body.Close();if resp.StatusCode!=200{return fmt.Errorf("HTTP_%d",resp.StatusCode)}
@@ -78,6 +78,7 @@ func (p *proxy) playlist(raw string,baseURL *url.URL)(string,error){
 }
 func (p *proxy) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if r.Method!="GET"&&r.Method!="HEAD"{http.Error(w,"method",405);return}
+ if strings.HasPrefix(r.URL.Path,"/cine/"){p.cine(w,r);return}
  select{case p.sem<-struct{}{}:defer func(){<-p.sem}();default:http.Error(w,"busy",503);return}
  src:=""
  if r.URL.Path=="/tv/sbt_news/index.m3u8"&&p.enabled(){src=sbt}else if strings.HasPrefix(r.URL.Path,"/s/"){id:=strings.TrimPrefix(r.URL.Path,"/s/");if dot:=strings.IndexByte(id,'.');dot>=0{id=id[:dot]};src=p.lookup(id)}
@@ -105,4 +106,38 @@ func (p *proxy) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if resp.ContentLength>8*1024*1024{http.Error(w,"segment size",502);return}
  for _,h:=range []string{"Content-Type","Content-Length","Content-Range","Accept-Ranges"}{if v:=resp.Header.Get(h);v!=""{w.Header().Set(h,v)}}
  w.WriteHeader(resp.StatusCode);if r.Method=="GET"{io.Copy(w,io.LimitReader(resp.Body,8*1024*1024))}
+}
+
+var cineID=regexp.MustCompile("^cine-[a-f0-9]{20}$")
+var cineRange=regexp.MustCompile("^bytes=([0-9]+-[0-9]*|-[0-9]+)$")
+const cineRelease="https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/"
+func(p *proxy) cine(w http.ResponseWriter,r *http.Request){
+ select{case p.sem<-struct{}{}:defer func(){<-p.sem}();default:http.Error(w,"busy",503);return}
+ name:=strings.TrimPrefix(r.URL.Path,"/cine/");poster:=strings.HasSuffix(name,".jpg")
+ id:=strings.TrimSuffix(strings.TrimSuffix(name,".mp4"),".jpg")
+ if !cineID.MatchString(id)||(!poster&&!strings.HasSuffix(name,".mp4")){http.NotFound(w,r);return}
+ b,e:=os.ReadFile(filepath.Join(p.dir,"movies.json"));if e!=nil||len(b)>262144{http.NotFound(w,r);return}
+ var feed struct{Items []struct{ID string `json:"id"`;Language string `json:"audio_language"`;Origin string `json:"origin_url"`;Poster string `json:"poster_origin"`;License string `json:"license"`}`json:"items"`}
+ if json.Unmarshal(b,&feed)!=nil{http.NotFound(w,r);return}
+ src:=""
+ for _,i:=range feed.Items{if i.ID==id&&(i.Language=="pt"||i.Language=="pt-BR")&&i.License!=""{src=i.Origin;if poster{src=i.Poster};break}}
+ prefix:=cineRelease+id+"-";if !strings.HasPrefix(src,prefix){http.NotFound(w,r);return}
+ ext:=".mp4";if poster{ext=".jpg"}
+ if !regexp.MustCompile("^[a-f0-9]{24}"+regexp.QuoteMeta(ext)+"$").MatchString(strings.TrimPrefix(src,prefix)){http.NotFound(w,r);return}
+ rang:=r.Header.Get("Range");if rang!=""&&!cineRange.MatchString(rang){http.Error(w,"range",416);return}
+ // Stream directly, without disk storage, from the HTTPS origin.
+ c:=*p.c;c.Timeout=0
+ ctx,cancel:=context.WithTimeout(r.Context(),2*time.Hour);defer cancel()
+ req,e:=http.NewRequestWithContext(ctx,r.Method,src,nil);if e!=nil{http.Error(w,"request",502);return}
+ req.Header.Set("User-Agent","NASC-Everest-Cine/1");req.Header.Set("Accept-Encoding","identity");if rang!=""{req.Header.Set("Range",rang)}
+ resp,e:=c.Do(req);if e!=nil{http.Error(w,"source unavailable",502);return};defer resp.Body.Close()
+ if resp.StatusCode!=200&&resp.StatusCode!=206&&resp.StatusCode!=416{http.Error(w,"source unavailable",502);return}
+ if rang!=""&&resp.StatusCode==200&&!strings.HasPrefix(rang,"bytes=0-"){http.Error(w,"range unsupported",502);return}
+ if poster&&resp.ContentLength>262144{http.Error(w,"poster limit",502);return}
+ for _,h:=range []string{"Content-Length","Content-Range","Accept-Ranges"}{if v:=resp.Header.Get(h);v!=""{w.Header().Set(h,v)}}
+ if poster{w.Header().Set("Content-Type","image/jpeg")}else{w.Header().Set("Content-Type","video/mp4")}
+ w.Header().Set("Cache-Control","no-store")
+ http.NewResponseController(w).SetWriteDeadline(time.Time{})
+ w.WriteHeader(resp.StatusCode)
+ if r.Method=="GET"{if poster{io.Copy(w,io.LimitReader(resp.Body,262144))}else{io.CopyBuffer(w,resp.Body,make([]byte,32768))}}
 }
