@@ -58,6 +58,9 @@ jobs:
                   i["title"]=f'{i["series"]} — T{i["season"]:02d}E{i["episode"]:02d}'
               elif i.get("title")=="Public Domain Movies" and i.get("origin_url","").endswith("/Death_Rides_a_Horse.mp4"):i.update(title="Death Rides a Horse",genres="Faroeste")
               elif i.get("title")=="ANGEL AND THE BADMAN video quality upgrade":i.update(title="Angel and the Badman",genres="Faroeste")
+          for i in merged.values():
+              i["stream_url"]=i.get("origin_url",i.get("url360",""))
+          new["storage"]="direct_stream_index"
           new["items"]=sorted(merged.values(),key=lambda i:(i.get("series",i["title"]).casefold(),i.get("season",0),i.get("episode",0)))[:60]
           if new["items"]:new["status"]="ready"
           p.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n")

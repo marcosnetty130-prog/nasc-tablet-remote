@@ -49,9 +49,11 @@ def probe(row):
  except Exception:return None
 def main():
  allrows=[]
- for series,collection in [(False,"feature_films"),(True,"classic_tv")]:
+ for series,collection in [(False,"feature_films"),(True,"classic_tv"),(False,"moviesandfilms"),(True,"television")]:
   q="mediatype:movies AND collection:"+collection+" AND licenseurl:*publicdomain*"
-  for page in range(1,3):
+  # Rotate the search window daily, rather than rechecking the same first pages forever.
+  page_start=1+(datetime.datetime.now(datetime.timezone.utc).toordinal()%8)*2
+  for page in range(page_start,page_start+2):
    params=urllib.parse.urlencode({"q":q,"fl[]":["identifier","title"],"rows":100,"page":page,"output":"json","sort[]":"downloads desc"},doseq=True)
    try:docs=read("https://archive.org/advancedsearch.php?"+params).get("response",{}).get("docs",[])
    except Exception:continue
@@ -67,7 +69,8 @@ def main():
  except Exception:prior=[]
  fresh={x["id"]:x for x in prior if qualifies(x) and x.get("validation")=="runner_probe"}
  fresh.update({x["id"]:x for x in verified})
- out={"schema":1,"status":"ready" if fresh else "no_compatible_sources","strict_cinema":True,"storage":"metadata_only","generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":list(fresh.values())[:60]}
+ for x in fresh.values():x["stream_url"]=x.get("origin_url",x.get("url360",""))
+ out={"schema":1,"status":"ready" if fresh else "no_compatible_sources","strict_cinema":True,"storage":"direct_stream_index","generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":list(fresh.values())[:60]}
  old.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print("VERIFIED",len(fresh),[(r["title"],r["duration"]) for r in fresh.values()],flush=True)
 if __name__=="__main__":main()
