@@ -18,7 +18,7 @@ def clean(x,n=260):
  return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",str(x or "")))).strip()[:n]
 def movies():
  out={};query='mediatype:movies AND (subject:"feature film" OR collection:feature_films) AND licenseurl:*publicdomain*'
- for page in range(1,16):
+ for page in range(1,31):
   params=urllib.parse.urlencode({"q":query,"fl[]":["identifier","title","description","year","subject","licenseurl","language"],"rows":100,"page":page,"output":"json","sort[]":"downloads desc"},doseq=True)
   j=fetch("https://archive.org/advancedsearch.php?"+params)
   docs=j.get("response",{}).get("docs",[])
