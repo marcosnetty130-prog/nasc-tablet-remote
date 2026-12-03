@@ -37,7 +37,7 @@ def publish(p,e):
     return e
 authorized=json.loads(Path("authorized_youtube.json").read_text())["items"]
 # Keep an unchanged cache; re-check asset names without re-encoding every 15 minutes.
-version=hashlib.sha256(Path("authorized_youtube.json").read_bytes()+Path("minhas_fontes_cine.txt").read_bytes()+Path("scripts/discover_cine_pt.py").read_bytes()+Path(__file__).read_bytes()).hexdigest()
+version=hashlib.sha256(Path("authorized_youtube.json").read_bytes()+Path("minhas_fontes_cine.txt").read_bytes()+Path("cine_catalog.json").read_bytes()+Path("scripts/discover_cine_pt.py").read_bytes()+Path(__file__).read_bytes()).hexdigest()
 try: old=json.loads(Path("youtube_feed.json").read_text())
 except Exception:old={}
 try: release=json.loads(gh("release","view",TAG,"--repo",REPO,"--json","assets"))
@@ -94,6 +94,32 @@ with TemporaryDirectory() as tmp:
             items.append(publish(dst,entry(dst,info)))
             print("APPROVED_REVIEWED_YOUTUBE",vid,flush=True)
         except Exception as exc:print("REVIEWED_YOUTUBE_FAILED",candidate["id"],type(exc).__name__,flush=True)
+    # Reuse reviewed, verified Portuguese media already normalized by CineDL when
+    # Commons is temporarily unavailable. Never fetch arbitrary video URLs.
+    try:
+        cine=json.loads(Path("cine_catalog.json").read_text(encoding="utf-8"))
+        for candidate in cine.get("items",[]):
+            if len(items)>=4:break
+            vid=candidate.get("youtube_id","")
+            if not re.fullmatch(r"[A-Za-z0-9_-]{11}",vid) or not candidate.get("youtube_license_review"):continue
+            if candidate.get("source")!="wikimedia_commons" or not candidate.get("creator_language_evidence"):continue
+            if not 8<=candidate.get("duration",0)<=180:continue
+            if any(x.get("videoId")==vid for x in items):continue
+            if not re.fullmatch(r"https://creativecommons\.org/licenses/(?:by|by-sa)/[234]\.0/?",candidate.get("license_url","")):continue
+            name=candidate["origin_url"].rsplit("/",1)[-1]
+            if not re.fullmatch(r"cine-[a-f0-9]{20}-[a-f0-9]{24}\.mp4",name):continue
+            if candidate["origin_url"]!="https://github.com/"+REPO+"/releases/download/cine-pt-stream-v1/"+name:continue
+            if not 0<candidate.get("size_bytes",0)<=8*1024*1024:continue
+            try:
+                gh("release","download","cine-pt-stream-v1","--repo",REPO,"--pattern",name,"--dir",str(root),"--clobber")
+                src=root/name
+                if src.stat().st_size!=candidate["size_bytes"] or digest(src)!=candidate["sha256"]:raise ValueError("asset integrity")
+                dst=root/(vid+".mp4");transcode(src,dst)
+                info={"videoId":vid,"title":candidate["title"],"source":"authorized_youtube","media_origin":"reviewed_wikimedia_commons","watch_url":"https://www.youtube.com/watch?v="+vid,"license":candidate["license"],"license_url":candidate["license_url"],"rights_reference":candidate["rights_reference"],"author":candidate["author"],"description":candidate["author"]+" · "+candidate["license"]+" · Conversão 360p","audio_language":candidate["audio_language"],"category":candidate["category"],"thumbnail":""}
+                items.append(publish(dst,entry(dst,info)))
+                print("APPROVED_REVIEWED_CINE_MIRROR",vid,flush=True)
+            except Exception as ex:print("CINE_MIRROR_FAILED",vid,type(ex).__name__,flush=True)
+    except Exception as ex:print("CINE_PROVENANCE_UNAVAILABLE",type(ex).__name__,flush=True)
     # The movie catalog is managed separately; no film cache is generated here.
 status="ready" if any(x.get("source")=="authorized_youtube" for x in items) else "partial"
 Path("youtube_feed.json").write_text(json.dumps({"schema":1,"status":status,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"input_hash":version,"items":items,"movies":movies},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
