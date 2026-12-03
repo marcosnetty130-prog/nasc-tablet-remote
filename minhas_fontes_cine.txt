@@ -3,6 +3,8 @@ https://commons.wikimedia.org/wiki/Category:Rafael_Baronesi
 https://commons.wikimedia.org/wiki/Category:Short_films_from_Brazil
 https://commons.wikimedia.org/wiki/Category:Videos_in_Brazilian_Portuguese
 
+https://archive.org/details/opensource_movies
+
 # ========== COLE SUAS FONTES DE FILMES E SERIES ABAIXO ==========
 # Uma URL raiz por linha (colecao, JSON, RSS, M3U).
 # Exemplo: https://exemplo.invalid/catalogo.json
