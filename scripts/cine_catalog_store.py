@@ -1,0 +1,69 @@
+"""Persistent validated catalog with a bounded API16 projection."""
+import argparse,json,math,re,urllib.parse
+from pathlib import Path
+MAX_MASTER=2000
+DEVICE_MAX=60
+DEVICE_BYTES=240*1024
+def load(path):
+    p=Path(path)
+    if not p.exists():return {"schema":1,"items":[]}
+    x=json.loads(p.read_text(encoding="utf-8"))
+    if x.get("schema")!=1 or not isinstance(x.get("items"),list):raise ValueError("invalid catalog schema")
+    return x
+def accepted(row):
+    try:
+        if row.get("validation")!="runner_probe" or row.get("direct_stream") is not True:return False
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}",row["id"]):return False
+        if not str(row.get("title","")).strip():return False
+        d=float(row["duration"])
+        episode=row.get("category")=="Séries"
+        if row.get("category") not in ("Filmes","Séries") or not math.isfinite(d) or d<(900 if episode else 2700):return False
+        if episode and not (str(row.get("series","")).strip() and type(row.get("season")) is int and row["season"]>=0 and type(row.get("episode")) is int and row["episode"]>0):return False
+        u=urllib.parse.urlsplit(row.get("origin_url") or row.get("url360") or "")
+        if u.scheme not in ("https","http") or not u.hostname or u.username or u.password or u.query or u.fragment or not u.path.lower().endswith(".mp4"):return False
+        return row.get("video_codec")=="h264" and "Baseline" in row.get("profile","") and row.get("audio_codec")=="aac" and 0<int(row["width"])<=640 and 0<int(row["height"])<=360
+    except (KeyError,ValueError,TypeError,OverflowError):return False
+def merge(*sources):
+    by_url={};ids=set()
+    for source in sources:
+        for row in source["items"]:
+            if not accepted(row):continue
+            x=dict(row);u=x.get("origin_url") or x["url360"]
+            if x["id"] in ids or u in by_url:continue
+            x["origin_url"]=u;x["url360"]=u;x["stream_url"]=u
+            by_url[u]=x;ids.add(x["id"])
+    return list(by_url.values())[:MAX_MASTER]
+def payload(rows,scope):
+    return {"schema":1,"status":"ready" if rows else "no_compatible_sources","strict_cinema":True,"storage":"direct_stream_index","scope":scope,"items":rows}
+def encoded(x):
+    return (json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n").encode("utf-8")
+def write(path,data):
+    p=Path(path);tmp=p.with_suffix(".tmp");tmp.write_bytes(encoded(data));tmp.replace(p)
+def project(master,prior):
+    # Keep working entries available in their existing order; fill spare slots.
+    ids={x["id"]:x for x in master}
+    old=[ids[x["id"]] for x in prior["items"] if x["id"] in ids]
+    used={x["id"] for x in old}
+    rows=[]
+    for x in old+[x for x in master if x["id"] not in used]:
+        if len(rows)>=DEVICE_MAX:break
+        if len(encoded(payload(rows+[x],"legacy_device_window")))>DEVICE_BYTES:continue
+        rows.append(x)
+    return rows
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("mode",choices=["prepare","publish"])
+    ap.add_argument("--result",default="cine_catalog.json")
+    a=ap.parse_args()
+    prior=load("cine_catalog.json");master=load("cine_catalog_full.json")
+    manual=load("movies_validated.json")
+    if a.mode=="prepare":
+        write("cine_catalog.json",payload(merge(master,prior,manual),"discovery_workspace"));return
+    rows=merge(master,prior,load(a.result),manual)
+    write("cine_catalog_full.json",payload(rows,"master_validated"))
+    device=project(rows,prior)
+    write("cine_catalog.json",payload(device,"legacy_device_window"))
+    f=sum(x["category"]=="Filmes" for x in rows);e=len(rows)-f
+    write("cine_catalog_counts.json",{"schema":1,"films":f,"episodes":e,"device_items":len(device),"target_films":200,"target_episodes":300,"target_reached":f>=200 and e>=300})
+    print("CATALOG_MASTER",f,e,"DEVICE",len(device),flush=True)
+if __name__=="__main__":main()

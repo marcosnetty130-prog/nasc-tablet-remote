@@ -52,7 +52,8 @@ def main():
  for series,collection in [(False,"feature_films"),(True,"classic_tv"),(False,"moviesandfilms"),(True,"television")]:
   q="mediatype:movies AND collection:"+collection+" AND licenseurl:*publicdomain*"
   # Rotate the search window daily, rather than rechecking the same first pages forever.
-  page_start=1+(datetime.datetime.now(datetime.timezone.utc).toordinal()%8)*2
+  now=datetime.datetime.now(datetime.timezone.utc)
+  page_start=1+((now.toordinal()*4+now.hour//6)%16)*2
   for page in range(page_start,page_start+2):
    params=urllib.parse.urlencode({"q":q,"fl[]":["identifier","title"],"rows":100,"page":page,"output":"json","sort[]":"downloads desc"},doseq=True)
    try:docs=read("https://archive.org/advancedsearch.php?"+params).get("response",{}).get("docs",[])
@@ -61,6 +62,9 @@ def main():
     for rows in pool.map(lambda d:inspect(d,series),docs):allrows.extend(rows)
    print("DISCOVER",collection,page,len(allrows),flush=True)
  unique={r["id"]:r for r in allrows};rows=list(unique.values())
+ try:known={x["id"] for x in json.loads(Path("cine_catalog.json").read_text(encoding="utf-8")).get("items",[])}
+ except Exception:known=set()
+ rows=[x for x in rows if x["id"] not in known]
  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
   verified=[r for r in pool.map(probe,rows[:100]) if r]
  # All rows published for playback must pass both duration and actual native codec/sample checks.
@@ -70,7 +74,7 @@ def main():
  fresh={x["id"]:x for x in prior if qualifies(x) and x.get("validation")=="runner_probe"}
  fresh.update({x["id"]:x for x in verified})
  for x in fresh.values():x["stream_url"]=x.get("origin_url",x.get("url360",""))
- out={"schema":1,"status":"ready" if fresh else "no_compatible_sources","strict_cinema":True,"storage":"direct_stream_index","generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":list(fresh.values())[:60]}
+ out={"schema":1,"status":"ready" if fresh else "no_compatible_sources","strict_cinema":True,"storage":"direct_stream_index","generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":list(fresh.values())[:2000]}
  old.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print("VERIFIED",len(fresh),[(r["title"],r["duration"]) for r in fresh.values()],flush=True)
 if __name__=="__main__":main()

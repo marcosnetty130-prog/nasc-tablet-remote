@@ -76,5 +76,5 @@ for x in rows.values():
   x["title"]=f'{x["series"]} — T{x["season"]:02d}E{x["episode"]:02d}'
  elif x.get("title")=="Public Domain Movies" and x.get("origin_url","").endswith("/Death_Rides_a_Horse.mp4"):x.update(title="Death Rides a Horse",genres="Faroeste")
  elif x.get("title")=="ANGEL AND THE BADMAN video quality upgrade":x.update(title="Angel and the Badman",genres="Faroeste")
-old.update(strict_cinema=True,status="ready" if rows else "no_compatible_sources",items=sorted(rows.values(),key=lambda x:(x.get("series",x["title"]).casefold(),x.get("season",0),x.get("episode",0)))[:60])
+old.update(strict_cinema=True,status="ready" if rows else "no_compatible_sources",items=sorted(rows.values(),key=lambda x:(x.get("series",x["title"]).casefold(),x.get("season",0),x.get("episode",0)))[:2000])
 p.write_text(json.dumps(old,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

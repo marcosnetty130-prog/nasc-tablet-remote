@@ -1,13 +1,15 @@
 name: CineDL automatic Portuguese catalog
 on:
   schedule:
-    - cron: '11 * * * *'
+    - cron: '11 */6 * * *'
   workflow_dispatch:
   push:
     paths:
       - 'config.json'
       - 'minhas_fontes_cine.txt'
       - 'scripts/discover_cine_pt.py'
+      - 'scripts/cine_catalog_store.py'
+      - 'scripts/test_cine_catalog_store.py'
       - 'scripts/discover_westerns.py'
       - 'scripts/validate_catalog.py'
       - '.github/workflows/cine_discovery.yml'
@@ -30,6 +32,9 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
+      - name: Validate catalog store
+        run: python scripts/test_cine_catalog_store.py
+      - run: python scripts/cine_catalog_store.py prepare
       - run: python scripts/discover_cine_pt.py
       - name: Discover verified western films and classic episodes
         run: python scripts/discover_westerns.py
@@ -41,31 +46,8 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            python - <<'PY'
-          import json
-          from pathlib import Path
-          p=Path("cine_catalog.json")
-          old=json.loads(p.read_text())
-          new=json.loads(Path("/tmp/cine-result.json").read_text())
-          def qualified(i):
-              return float(i.get("duration",0) or 0)>=(900 if i.get("category")=="Séries" else 2700) and (i.get("category")!="Séries" or bool(i.get("series")) and isinstance(i.get("season"),int) and isinstance(i.get("episode"),int) and i["episode"]>0) and i.get("validation")=="runner_probe"
-          merged={i["id"]:i for i in old["items"] if qualified(i)}
-          merged.update({i["id"]:i for i in new["items"] if qualified(i)})
-          for i in merged.values():
-              if i.get("category")=="Séries":
-                  name=i.get("series","")
-                  i["series"]="Bonanza" if name.startswith("Bonanza") else "Tate" if name.startswith("Tate") else name
-                  i["title"]=f'{i["series"]} — T{i["season"]:02d}E{i["episode"]:02d}'
-              elif i.get("title")=="Public Domain Movies" and i.get("origin_url","").endswith("/Death_Rides_a_Horse.mp4"):i.update(title="Death Rides a Horse",genres="Faroeste")
-              elif i.get("title")=="ANGEL AND THE BADMAN video quality upgrade":i.update(title="Angel and the Badman",genres="Faroeste")
-          for i in merged.values():
-              i["stream_url"]=i.get("origin_url",i.get("url360",""))
-          new["storage"]="direct_stream_index"
-          new["items"]=sorted(merged.values(),key=lambda i:(i.get("series",i["title"]).casefold(),i.get("season",0),i.get("episode",0)))[:60]
-          if new["items"]:new["status"]="ready"
-          p.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n")
-          PY
-            git add cine_catalog.json
+            python scripts/cine_catalog_store.py publish --result /tmp/cine-result.json
+            git add cine_catalog.json cine_catalog_full.json cine_catalog_counts.json
             git diff --cached --quiet && exit 0
             git commit -m "Refresh Portuguese streaming catalog"
             git push && exit 0

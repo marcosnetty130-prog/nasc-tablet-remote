@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "films": 24,
+  "episodes": 31,
+  "device_items": 55,
+  "target_films": 200,
+  "target_episodes": 300,
+  "target_reached": false
+}
