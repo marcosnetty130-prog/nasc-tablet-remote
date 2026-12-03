@@ -36,7 +36,38 @@ def item(title,url,kind,cat="",extra=None):
     if extra:
         for k in ("series","season","episode","description","poster","license","rights_reference"):
             if k in extra:d[k]=extra[k]
+    if kind=="movies":
+        m=re.search(r"(?i)\bS(\d{1,2})\s*E(\d{1,3})\b|\b(\d{1,2})x(\d{1,3})\b",d["title"])
+        if m:
+            d.setdefault("series",d["title"][:m.start()].strip(" -._") or d["title"])
+            d.setdefault("season",int(m.group(1) or m.group(3)))
+            d.setdefault("episode",int(m.group(2) or m.group(4)))
+        if d.get("series") and d.get("season") is not None and d.get("episode") is not None:
+            d["category"]="Séries"
+            try:
+                d["season"]=int(d["season"]);d["episode"]=int(d["episode"])
+                if not (0<=d["season"]<=999 and 0<=d["episode"]<=9999):raise ValueError("episode bounds")
+            except (ValueError,TypeError):d.pop("season",None);d.pop("episode",None)
     return d
+
+def json_rows(data,ctx=None,depth=0):
+    if depth>6:return
+    ctx=dict(ctx or {})
+    if isinstance(data,list):
+        for child in data[:MAX_ITEMS]:yield from json_rows(child,ctx,depth+1)
+    elif isinstance(data,dict):
+        for key in ("series","season","episode","description","poster","license","rights_reference","category"):
+            if key in data and not isinstance(data[key],(dict,list)):ctx[key]=data[key]
+        if "seasons" in data or "episodes" in data:ctx.setdefault("series",data.get("title",data.get("name","")))
+        for key in ("items","seasons","episodes","movies","channels"):
+            rows=data.get(key)
+            if isinstance(rows,list):
+                for child in rows[:MAX_ITEMS]:
+                    info=dict(ctx)
+                    if key=="seasons" and isinstance(child,dict):info["season"]=child.get("season",child.get("number",child.get("season_number")))
+                    if key=="episodes" and isinstance(child,dict):info["episode"]=child.get("episode",child.get("number",child.get("episode_number")))
+                    yield from json_rows(child,info,depth+1)
+        if data.get("url") or data.get("url360"):yield dict(ctx,**{k:v for k,v in data.items() if k not in ctx})
 def expand(title,url,kind,cat):
     safe(url);p=urllib.parse.urlsplit(url).path.lower()
     if not p.endswith((".m3u",".m3u8",".json",".rss",".xml")):return [item(title,url,kind,cat)]
@@ -45,15 +76,18 @@ def expand(title,url,kind,cat):
         return [item(title,url,kind,cat)]
     out=[]
     if p.endswith((".m3u",".m3u8")):
-        name=title
+        name=title;attrs={}
         for line in body.splitlines():
             line=line.strip()
-            if line.startswith("#EXTINF:"):name=line.rsplit(",",1)[-1].strip()
+            if line.startswith("#EXTINF:"):
+                name=line.rsplit(",",1)[-1].strip()
+                attrs=dict(re.findall(r'([\w-]+)="([^"]*)"',line))
+                name=attrs.get("tvg-name") or name
             elif line and not line.startswith("#"):
-                try:out.append(item(name,urllib.parse.urljoin(url,line),kind,cat))
+                try:out.append(item(name,urllib.parse.urljoin(url,line),kind,attrs.get("group-title",cat),{"poster":attrs.get("tvg-logo",""),"description":attrs.get("description","")}))
                 except Exception:print("WARN collection item skipped")
     elif p.endswith(".json"):
-        data=json.loads(body);rows=data if isinstance(data,list) else data.get("items",[])
+        data=json.loads(body);rows=list(json_rows(data))[:MAX_ITEMS]
         for x in rows[:MAX_ITEMS]:
             if not isinstance(x,dict):continue
             try:out.append(item(str(x.get("title",x.get("name",""))),urllib.parse.urljoin(url,x.get("url",x.get("url360",""))),kind,str(x.get("category",cat)),x))
@@ -117,7 +151,7 @@ def main():
         for old in previous.get("items",[]):
             if old.get("validation") in ("runner_probe","last_known_good") and old.get("id") not in fresh:
                 fresh[old["id"]]=dict(old,validation="last_known_good")
-        payload={"schema":1,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"ready" if fresh else "no_compatible_sources","items":list(fresh.values()),"rejected":rejected}
+        payload={"schema":1,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"ready" if fresh else "no_compatible_sources","items":sorted(fresh.values(),key=lambda x:(str(x.get("series",x.get("title",""))).casefold(),int(x.get("season") or 0) if str(x.get("season") or 0).isdigit() else 0,int(x.get("episode") or 0) if str(x.get("episode") or 0).isdigit() else 0)),"rejected":rejected}
         temp=dest.with_suffix(".tmp");temp.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n");temp.replace(dest)
         print(kind,"approved or last known good",len(fresh),"rejected",len(rejected))
 if __name__=="__main__":main()
