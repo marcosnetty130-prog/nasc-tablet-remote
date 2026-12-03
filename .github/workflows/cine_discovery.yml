@@ -16,7 +16,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -27,6 +27,8 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
+      - name: Install local language detector
+        run: python -m pip install --disable-pip-version-check 'faster-whisper==1.1.1'
       - run: python scripts/discover_cine_pt.py
       - name: Publish Portuguese catalog with bounded merge
         run: |
