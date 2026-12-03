@@ -1,7 +1,35 @@
 {
   "schema": 1,
-  "status": "no_compatible_sources",
+  "status": "ready",
   "strict_cinema": true,
   "storage": "metadata_only",
-  "items": []
+  "items": [
+    {
+      "id": "custom_25c1850ec47c7c0aad73",
+      "title": "Sita Sings the Blues",
+      "description": "Sita is a goddess separated from her beloved Lord and husband Rama. Nina is an animator whose husband moves to India, then dumps her by email. Three hilarious shadow puppets narrate both ancient tragedy and modern comedy in this beautifully animated interpretation of the Indian epic Ramayana. Set to",
+      "category": "Filmes",
+      "year": "2008",
+      "genres": "",
+      "author": "Nina Paley",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "rights_reference": "https://archive.org/details/Sita_Sings_the_Blues",
+      "source": "archive_org",
+      "origin_url": "https://archive.org/download/Sita_Sings_the_Blues/Sita_Sings_the_Blues_small.mp4",
+      "url360": "https://archive.org/download/Sita_Sings_the_Blues/Sita_Sings_the_Blues_small.mp4",
+      "poster": "https://archive.org/services/img/Sita_Sings_the_Blues",
+      "poster_origin": "https://archive.org/services/img/Sita_Sings_the_Blues",
+      "duration": 4891.22,
+      "width": 320,
+      "height": 176,
+      "profile": "Constrained Baseline",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": "eng",
+      "direct_stream": true,
+      "validation": "runner_probe",
+      "playback": "verified",
+      "validation_method": "FFmpeg duration, native codec, 4-second audio/video sample and HTTP 206 range"
+    }
+  ]
 }
