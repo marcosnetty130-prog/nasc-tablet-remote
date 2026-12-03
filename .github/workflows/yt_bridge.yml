@@ -1,60 +1,45 @@
-name: YouTube public catalog probe
+name: Everest authorized media cache
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
-  repository_dispatch:
-    types: [refresh_youtube_feed]
+  push:
+    paths:
+      - '.github/workflows/yt_bridge.yml'
+      - 'scripts/build_youtube_cache.py'
+      - 'authorized_youtube.json'
 permissions:
   contents: write
 concurrency:
-  group: youtube-feed
+  group: everest-catalog-publish
   cancel-in-progress: false
 jobs:
-  refresh:
+  cache:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install extractor
-        run: python -m pip install --disable-pip-version-check yt-dlp
-      - name: Check public MP4 360p availability
-        shell: python
-        run: |
-          import json, datetime, subprocess, re
-          from pathlib import Path
-          queries = ["musica brasileira oficial", "receitas brasileiras", "filmes dominio publico", "desenhos oficiais", "noticias Brasil"]
-          items = []
-          errors = 0
-          seen = set()
-          for query in queries:
-              try:
-                  p = subprocess.run(["yt-dlp", "--ignore-config", "--no-playlist", "--skip-download", "--dump-json", "--no-warnings", "-f", "18", "ytsearch2:" + query], capture_output=True, text=True, timeout=75)
-                  if p.returncode:
-                      errors += 1
-                  for line in p.stdout.splitlines():
-                      try:
-                          d = json.loads(line)
-                          vid = d.get("id", "")
-                          if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid) or vid in seen:
-                              continue
-                          if str(d.get("format_id")) != "18":
-                              continue
-                          seen.add(vid)
-                          items.append({"videoId": vid, "title": d.get("title", ""), "duration": d.get("duration"), "thumbnail": "https://i.ytimg.com/vi/" + vid + "/mqdefault.jpg", "watch_url": "https://www.youtube.com/watch?v=" + vid, "format_id": "18", "height": 360, "stream_url": None})
-                      except (ValueError, TypeError):
-                          continue
-              except subprocess.TimeoutExpired:
-                  errors += 1
-          now = datetime.datetime.now(datetime.timezone.utc).isoformat()
-          result = {"schema": 1, "generated_utc": now, "status": "probe_only" if items else "no_compatible_streams", "errors": errors, "items": items, "note": "Format 18 availability is checked on the runner only. Expiring signed media URLs are not published. A live authorized resolver is still required."}
-          Path("youtube_feed.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-      - name: Commit catalog
+      - run: python -m pip install --disable-pip-version-check yt-dlp
+      - run: python scripts/build_youtube_cache.py
+      - name: Publish feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add youtube_feed.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Refresh YouTube format availability"
-            git push
-          fi
+          git diff --cached --quiet || git commit -m "Publish verified Everest compatibility cache"
+          git pull --rebase
+          git push
+      - name: Retire superseded cache assets
+        shell: python
+        run: |
+          import json, subprocess, re, os
+          feed=json.load(open("youtube_feed.json"))
+          if feed.get("status")=="ready":
+              keep={x["asset"] for x in feed["items"]}
+              release=json.loads(subprocess.check_output(["gh","release","view","yt-cache-latest","--json","assets"],text=True))
+              for a in release["assets"]:
+                  n=a["name"]
+                  if re.fullmatch(r"nasc-[a-f0-9]{24}\.mp4",n) and n not in keep:
+                      subprocess.run(["gh","release","delete-asset","yt-cache-latest",n,"--yes"],check=True)
