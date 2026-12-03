@@ -1,4 +1,5 @@
-# Titulo ou URL | Tipo (filme/serie) | Categoria
-# https://exemplo.invalid/filme.mp4 | filme | Documentários
-# https://exemplo.invalid/colecao.json | serie | Séries
-# Titulos sem URL ficam pendentes de fonte licenciada. Nao inclua tokens ou senhas.
+# Uma URL de colecao por linha; opcional URL | filme/serie | Categoria.
+# Catalogos com licenca de redistribuicao; audio em portugues.
+https://commons.wikimedia.org/wiki/Category:Rafael_Baronesi
+https://commons.wikimedia.org/wiki/Category:Short_films_from_Brazil
+https://commons.wikimedia.org/wiki/Category:Videos_in_Brazilian_Portuguese
