@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "status": "partial",
-  "generated_utc": "2026-12-03T20:45:40.218540+00:00",
-  "input_hash": "9049da2c852c61bc9da01cbccb2de0cd8ff431d570e10e0f5ef0b13ceec5354f",
+  "status": "ready",
+  "generated_utc": "2026-12-03T20:47:57.348416+00:00",
+  "input_hash": "5eaa80deaa9e951e168e74e84f442b018cd4d336bab9706bce2aaaa407c6773d",
   "items": [
     {
       "videoId": "nasc_test_fixture",
@@ -26,6 +26,37 @@
       "qa": "runner_probe_audio_video_poster",
       "poster_sha256": "28f5c0bdfb7be3566debb8a92107143c7ce2f65f18de1e8c2a10e3b1792e5132",
       "poster_size_bytes": 7179
+    },
+    {
+      "videoId": "J383TsUotSs",
+      "title": "Rafael Baronesi e Pri Helena convidam para a peça Nerium Park",
+      "source": "authorized_youtube",
+      "media_origin": "reviewed_wikimedia_commons",
+      "watch_url": "https://www.youtube.com/watch?v=J383TsUotSs",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "rights_reference": "https://commons.wikimedia.org/wiki/File:Rafael_Baronesi_e_Pri_Helena_convidam_para_a_pe%C3%A7a_Nerium_Park.webm",
+      "author": "Rafa Baronesi",
+      "description": "Rafa Baronesi · CC BY 3.0 · Conversão 360p",
+      "audio_language": "pt-BR",
+      "category": "Filmes",
+      "thumbnail": "",
+      "audio_sample_rate": 44100,
+      "width": 640,
+      "height": 360,
+      "video_codec": "h264",
+      "profile": "Constrained Baseline",
+      "audio_codec": "aac",
+      "duration": 38.33,
+      "sha256": "4f576564ffef8676c77abe0159cee124510d734d09b0a5a67a4666bd292223f1",
+      "size_bytes": 1641580,
+      "asset": "nasc-4f576564ffef8676c77abe01.mp4",
+      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-4f576564ffef8676c77abe01.mp4",
+      "poster_asset": "nasc-4f576564ffef8676c77abe01.jpg",
+      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-4f576564ffef8676c77abe01.jpg",
+      "qa": "runner_probe_audio_video_poster",
+      "poster_sha256": "6b9f24e6f42a2f0afddafefa903ec6021e2a5b3f6455f154ec7bfc25c96f7d3b",
+      "poster_size_bytes": 10591
     }
   ],
   "movies": []
