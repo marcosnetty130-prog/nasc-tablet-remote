@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T19:19:06.109970+00:00",
+  "generated_utc": "2026-12-03T19:52:13.429651+00:00",
   "status": "no_compatible_sources",
   "items": [],
   "rejected": [
@@ -10,7 +10,7 @@
     },
     {
       "id": "everest_basic_typing_1",
-      "reason": "CalledProcessError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_six_murderous_beliefs",
@@ -22,23 +22,23 @@
     },
     {
       "id": "everest_safety_harm_hides",
-      "reason": "CalledProcessError"
-    },
-    {
-      "id": "everest_pipeline_to_the_clouds",
-      "reason": "CalledProcessError"
-    },
-    {
-      "id": "everest_news_parade_of_1945",
       "reason": "not_baseline_360p_aac"
     },
     {
-      "id": "everest_folgers_11",
+      "id": "everest_pipeline_to_the_clouds",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "everest_news_parade_of_1945",
       "reason": "CalledProcessError"
     },
     {
+      "id": "everest_folgers_11",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
       "id": "everest_BoulderD1931",
-      "reason": "CalledProcessError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_gilbert_slot_racers",
@@ -46,7 +46,7 @@
     },
     {
       "id": "everest_soundie_4",
-      "reason": "CalledProcessError"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "everest_FarSpeak1935",
