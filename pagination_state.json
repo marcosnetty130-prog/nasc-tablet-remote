@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "collections": {
+    "feature_films": {
+      "page": 1,
+      "offset": 6,
+      "done": false
+    },
+    "classic_tv": {
+      "page": 1,
+      "offset": 6,
+      "done": false
+    },
+    "moviesandfilms": {
+      "page": 1,
+      "offset": 6,
+      "done": false
+    },
+    "television": {
+      "page": 1,
+      "offset": 6,
+      "done": false
+    }
+  }
+}
