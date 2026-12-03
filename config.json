@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "app": {
+    "name": "CineDL",
+    "language": "pt-BR",
+    "region": "BR",
+    "storage": "metadata_only",
+    "playback": "on_demand_https_range",
+    "offline_video_cache": false
+  },
+  "sources": [
+    {
+      "id": "commons_cinema",
+      "name": "Wikimedia Commons",
+      "type": "category_api",
+      "active": true,
+      "priority": 1,
+      "categories": [
+        "Rafael Baronesi",
+        "Short films from Brazil",
+        "Videos in Brazilian Portuguese"
+      ],
+      "audio_languages": [
+        "pt",
+        "pt-BR"
+      ],
+      "license_policy": "CC BY/CC BY-SA/CC0 with verified origin",
+      "max_new_per_run": 3,
+      "max_duration_s": 600
+    },
+    {
+      "id": "licensed_catalog",
+      "name": "Catálogo de distribuidor autorizado",
+      "type": "licensed_json",
+      "active": false,
+      "priority": 2,
+      "note": "Adicionar somente um fornecedor com catálogo e streaming licenciados em português; adaptador ainda não implementado."
+    }
+  ],
+  "metadata_provider": {
+    "name": "Wikimedia Commons",
+    "language": "pt-BR",
+    "region": "BR",
+    "tmdb": {
+      "active": false,
+      "note": "Metadados opcionais; não fornece streams. Token somente como GitHub Secret."
+    }
+  },
+  "content_filters": {
+    "audio_language_required": true,
+    "quality": "360p",
+    "video_codec": "h264",
+    "profile": "Baseline",
+    "audio_codec": "aac",
+    "allow_unknown_audio_language": false
+  },
+  "categories": [
+    "Lançamentos",
+    "Filmes",
+    "Séries",
+    "Infantil",
+    "Documentários"
+  ],
+  "limits": {
+    "metadata_items": 60,
+    "metadata_max_bytes": 262144
+  }
+}
