@@ -1,24 +1,98 @@
 package main
-import ("context";"crypto/tls";"crypto/x509";"errors";"fmt";"io";"net";"net/http";"net/url";"os";"os/exec";"strings";"regexp";"time")
+import ("context";"crypto/tls";"crypto/x509";"crypto/sha256";"encoding/hex";"encoding/json";"path/filepath";"sync";"strconv";"errors";"fmt";"io";"net";"net/http";"net/url";"os";"os/exec";"strings";"regexp";"time")
 const base="https://raw.githubusercontent.com/marcosnetty130-prog/nasc-tablet-remote/main/"
 const rel="https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/"
 var asset=regexp.MustCompile("^nasc-[a-f0-9]{24}\\.mp4$")
 func allowed(u *url.URL)bool {
  if u.Scheme!="https"||u.User!=nil||u.Port()!="" {return false}
- switch u.Hostname(){case "raw.githubusercontent.com","github.com","release-assets.githubusercontent.com","objects.githubusercontent.com":return true};return false
+ switch u.Hostname(){case "raw.githubusercontent.com","github.com","release-assets.githubusercontent.com","objects.githubusercontent.com","dai.google.com","sbtnews.maissbt.com":return true};return false
 }
 func main(){if err:=fetch();err!=nil{fmt.Fprintln(os.Stderr,"FETCH_FAILED:",err);os.Exit(1)}}
 func fetch()error{
  if len(os.Args)!=4{return errors.New("usage: evergreen-fetch MODE CA_FILE OUTPUT")}
  mode,ca,dst:=os.Args[1],os.Args[2],os.Args[3]
+ if mode=="serve"{return serve(ca,dst)}
  var src string;var max int64=262144
  switch mode{case "youtube":src=base+"youtube_feed.json";case "channels":src=base+"channels_validated.json";case "movies":src=base+"movies_validated.json";default:if !asset.MatchString(mode){return errors.New("invalid mode")};src=rel+mode;max=8*1024*1024}
- raw,err:=os.ReadFile(ca);if err!=nil{return err};roots:=x509.NewCertPool();if !roots.AppendCertsFromPEM(raw){return errors.New("no trust roots")}
- dns:=[]string{};for _,key:=range []string{"net.dns1","net.dns2","dhcp.wlan0.dns1","dhcp.wlan0.dns2"}{b,_:=exec.Command("/system/bin/getprop",key).Output();v:=strings.TrimSpace(string(b));if net.ParseIP(v)!=nil{dns=append(dns,v)}};if len(dns)==0{return errors.New("Android DNS unavailable")};resolver:=&net.Resolver{PreferGo:true,Dial:func(ctx context.Context,network,address string)(net.Conn,error){var last error;for _,server:=range dns{conn,e:=(&net.Dialer{Timeout:3*time.Second}).DialContext(ctx,network,net.JoinHostPort(server,"53"));if e==nil{return conn,nil};last=e};return nil,last}};dialer:=&net.Dialer{Timeout:6*time.Second,Resolver:resolver};tr:=&http.Transport{Proxy:nil,DialContext:dialer.DialContext,TLSClientConfig:&tls.Config{RootCAs:roots,MinVersion:tls.VersionTLS12},TLSHandshakeTimeout:8*time.Second,ResponseHeaderTimeout:10*time.Second,DisableKeepAlives:true}
- c:=&http.Client{Transport:tr,Timeout:45*time.Second,CheckRedirect:func(r *http.Request,via []*http.Request)error{if len(via)>=5||!allowed(r.URL){return errors.New("redirect rejected")};return nil}}
+ c,err:=client(ca);if err!=nil{return err}
  req,err:=http.NewRequestWithContext(context.Background(),"GET",src,nil);if err!=nil{return err};req.Header.Set("User-Agent","NASC-Everest-Bridge/1")
  resp,err:=c.Do(req);if err!=nil{if ue,ok:=err.(*url.Error);ok{return fmt.Errorf("HTTPS request failed: %v",ue.Err)};return errors.New("HTTPS request failed")};defer resp.Body.Close();if resp.StatusCode!=200{return fmt.Errorf("HTTP_%d",resp.StatusCode)}
  if resp.ContentLength>max{return errors.New("size limit")}
  f,err:=os.OpenFile(dst+".part",os.O_CREATE|os.O_TRUNC|os.O_WRONLY,0600);if err!=nil{return err};defer os.Remove(dst+".part")
  n,err:=io.Copy(f,io.LimitReader(resp.Body,max+1));if err==nil&&n>max{err=errors.New("size limit")};if err==nil{err=f.Sync()};closeErr:=f.Close();if err!=nil{return err};if closeErr!=nil{return closeErr};if err=os.Rename(dst+".part",dst);err!=nil{return err};fmt.Printf("FETCH_OK %d\n",n);return nil
+}
+
+func client(ca string)(*http.Client,error){
+ raw,err:=os.ReadFile(ca);if err!=nil{return nil,err};roots:=x509.NewCertPool();if !roots.AppendCertsFromPEM(raw){return nil,errors.New("no trust roots")}
+ dns:=[]string{};for _,key:=range []string{"net.dns1","net.dns2","dhcp.wlan0.dns1","dhcp.wlan0.dns2"}{b,_:=exec.Command("/system/bin/getprop",key).Output();v:=strings.TrimSpace(string(b));if net.ParseIP(v)!=nil{dns=append(dns,v)}};if len(dns)==0{return nil,errors.New("Android DNS unavailable")};resolver:=&net.Resolver{PreferGo:true,Dial:func(ctx context.Context,network,address string)(net.Conn,error){var last error;for _,server:=range dns{conn,e:=(&net.Dialer{Timeout:3*time.Second}).DialContext(ctx,network,net.JoinHostPort(server,"53"));if e==nil{return conn,nil};last=e};return nil,last}};dialer:=&net.Dialer{Timeout:6*time.Second,Resolver:resolver};tr:=&http.Transport{Proxy:nil,DialContext:dialer.DialContext,TLSClientConfig:&tls.Config{RootCAs:roots,MinVersion:tls.VersionTLS12},TLSHandshakeTimeout:8*time.Second,ResponseHeaderTimeout:10*time.Second,DisableKeepAlives:true}
+ c:=&http.Client{Transport:tr,Timeout:45*time.Second,CheckRedirect:func(r *http.Request,via []*http.Request)error{if len(via)>=5||!allowed(r.URL){return errors.New("redirect rejected")};return nil}}
+
+ return c,nil
+}
+
+const sbt="https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8"
+type itemRef struct{u string;until time.Time}
+type proxy struct{c *http.Client;dir string;mu sync.Mutex;refs map[string]itemRef;sem chan struct{}}
+func serve(ca,dir string)error{
+ c,e:=client(ca);if e!=nil{return e}
+ p:=&proxy{c:c,dir:dir,refs:map[string]itemRef{},sem:make(chan struct{},3)}
+ h:=&http.Server{Addr:"127.0.0.1:8081",Handler:p,ReadHeaderTimeout:5*time.Second,WriteTimeout:40*time.Second,IdleTimeout:5*time.Second,MaxHeaderBytes:8192}
+ return h.ListenAndServe()
+}
+func (p *proxy) enabled()bool{
+ b,e:=os.ReadFile(filepath.Join(p.dir,"channels.json"));if e!=nil||len(b)>262144{return false}
+ var feed struct{Items []struct{ID string `json:"id"`;URL string `json:"url"`;Validation string `json:"validation"`}`json:"items"`}
+ if json.Unmarshal(b,&feed)!=nil{return false}
+ for _,i:=range feed.Items{if i.ID=="sbt_news"&&i.URL==sbt&&(i.Validation=="runner_probe"||i.Validation=="last_known_good"){return true}};return false
+}
+func tvAllowed(u *url.URL)bool{return allowed(u)&&(u.Hostname()=="dai.google.com"||u.Hostname()=="sbtnews.maissbt.com")}
+func (p *proxy) add(u string)(string,error){
+ x,e:=url.Parse(u);if e!=nil||!tvAllowed(x){return "",errors.New("invalid segment origin")}
+ h:=sha256.Sum256([]byte(u));id:=hex.EncodeToString(h[:16]);p.mu.Lock();defer p.mu.Unlock()
+ now:=time.Now();for k,v:=range p.refs{if v.until.Before(now){delete(p.refs,k)}}
+ if len(p.refs)>=512{for k:=range p.refs{delete(p.refs,k);break}}
+ p.refs[id]=itemRef{u,now.Add(3*time.Minute)}
+ return "/s/"+id,nil
+}
+func (p *proxy) lookup(id string)string{p.mu.Lock();defer p.mu.Unlock();v,ok:=p.refs[id];if !ok||v.until.Before(time.Now()){return ""};return v.u}
+var uriAttr=regexp.MustCompile(`URI="([^"]+)"`)
+var resolution=regexp.MustCompile(`RESOLUTION=([0-9]+)x([0-9]+)`)
+func (p *proxy) playlist(raw string,baseURL *url.URL)(string,error){
+ lines:=strings.Split(strings.ReplaceAll(raw,"\r\n","\n"),"\n")
+ // Pick the lowest AVC baseline variant; do not advertise incompatible HD variants.
+ if strings.Contains(raw,"#EXT-X-STREAM-INF:"){
+  best:="";rate:=99999999
+  for i,l:=range lines{if !strings.HasPrefix(l,"#EXT-X-STREAM-INF:")||!strings.Contains(l,"avc1.42")||i+1>=len(lines){continue};m:=resolution.FindStringSubmatch(l);if len(m)!=3{continue};w,_:=strconv.Atoi(m[1]);h,_:=strconv.Atoi(m[2]);if w>640||h>360||w*h>=rate{continue};next:=strings.TrimSpace(lines[i+1]);if next==""||strings.HasPrefix(next,"#"){continue};rate=w*h;best=next}
+  if best==""{return "",errors.New("no compatible variant")}
+  u,e:=baseURL.Parse(best);if e!=nil{return "",e};path,e:=p.add(u.String());if e!=nil{return "",e};return "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=700000,CODECS=\"avc1.42e00d,mp4a.40.2\"\n"+path+"\n",nil
+ }
+ if !strings.Contains(raw,"#EXTM3U"){return "",errors.New("invalid HLS")}
+ for i,line:=range lines{
+  line=strings.TrimSpace(line);if line==""{continue}
+  if !strings.HasPrefix(line,"#"){u,e:=baseURL.Parse(line);if e!=nil{return "",e};v,e:=p.add(u.String());if e!=nil{return "",e};lines[i]=v;continue}
+  var attrErr error
+  lines[i]=uriAttr.ReplaceAllStringFunc(line,func(m string)string{v:=uriAttr.FindStringSubmatch(m);u,e:=baseURL.Parse(v[1]);if e!=nil{attrErr=e;return m};path,e:=p.add(u.String());if e!=nil{attrErr=e;return m};return "URI=\""+path+"\""})
+  if attrErr!=nil{return "",attrErr}
+ }
+ return strings.Join(lines,"\n"),nil
+}
+func (p *proxy) ServeHTTP(w http.ResponseWriter,r *http.Request){
+ if r.Method!="GET"&&r.Method!="HEAD"{http.Error(w,"method",405);return}
+ select{case p.sem<-struct{}{}:defer func(){<-p.sem}();default:http.Error(w,"busy",503);return}
+ src:=""
+ if r.URL.Path=="/tv/sbt_news/index.m3u8"&&p.enabled(){src=sbt}else if strings.HasPrefix(r.URL.Path,"/s/"){src=p.lookup(strings.TrimPrefix(r.URL.Path,"/s/"))}
+ u,e:=url.Parse(src);if src==""||e!=nil||!tvAllowed(u){http.NotFound(w,r);return}
+ req,e:=http.NewRequestWithContext(r.Context(),"GET",src,nil);if e!=nil{http.Error(w,"request",502);return}
+ req.Header.Set("User-Agent","NASC-Everest/1");if v:=r.Header.Get("Range");v!=""{req.Header.Set("Range",v)}
+ resp,e:=p.c.Do(req);if e!=nil{http.Error(w,"upstream",502);return};defer resp.Body.Close()
+ if !tvAllowed(resp.Request.URL)||(resp.StatusCode!=200&&resp.StatusCode!=206){http.Error(w,"upstream",502);return}
+ typ:=resp.Header.Get("Content-Type")
+ if strings.Contains(strings.ToLower(typ),"mpegurl")||strings.HasSuffix(resp.Request.URL.Path,".m3u8")||src==sbt{
+  b,e:=io.ReadAll(io.LimitReader(resp.Body,262145));if e!=nil||len(b)>262144{http.Error(w,"playlist size",502);return}
+  data,e:=p.playlist(string(b),resp.Request.URL);if e!=nil{http.Error(w,"playlist incompatible",502);return}
+  w.Header().Set("Content-Type","application/vnd.apple.mpegurl");w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Length",strconv.Itoa(len(data)));if r.Method=="GET"{io.WriteString(w,data)};return
+ }
+ if resp.ContentLength>8*1024*1024{http.Error(w,"segment size",502);return}
+ for _,h:=range []string{"Content-Type","Content-Length","Content-Range","Accept-Ranges"}{if v:=resp.Header.Get(h);v!=""{w.Header().Set(h,v)}}
+ w.WriteHeader(resp.StatusCode);if r.Method=="GET"{io.Copy(w,io.LimitReader(resp.Body,8*1024*1024))}
 }
