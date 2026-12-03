@@ -40,7 +40,9 @@
       "sha256": "f0d8cc3658fe0bbfb39bd6ba709d17ceeee51698487b48f98bd9dd6a0f0be2fe",
       "size_bytes": 6226090,
       "validation": "runner_probe",
-      "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
+      "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview",
+      "youtube_id": "SiZqwW8vy3o",
+      "youtube_license_review": "Commons From YouTube + YouTubeReview matching ID + YouTube CC-BY; source revisions inspected"
     },
     {
       "id": "cine-a520b684decc7d68e257",
@@ -77,7 +79,9 @@
       "sha256": "78f9961b017f06a47aba658f746c7a8dcca390a2ce13ddb9ad61c7377fad2bd6",
       "size_bytes": 6486730,
       "validation": "runner_probe",
-      "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
+      "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview",
+      "youtube_id": "JqNG4m1isvE",
+      "youtube_license_review": "Commons From YouTube + YouTubeReview matching ID + YouTube CC-BY; source revisions inspected"
     },
     {
       "id": "cine-b156c16a72d43aa0eee0",
@@ -112,7 +116,9 @@
       "sha256": "642bf0301ec3b8a754d28047eecf89d5124411c5218540444197def130d883d1",
       "size_bytes": 2224159,
       "validation": "runner_probe",
-      "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
+      "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview",
+      "youtube_id": "J383TsUotSs",
+      "youtube_license_review": "Commons From YouTube + YouTubeReview matching ID + YouTube CC-BY; source revisions inspected"
     },
     {
       "id": "cine-033d26dac14f05a5e9a0",
