@@ -104,7 +104,7 @@ def main():
         try:
             with TemporaryDirectory() as folder:items[e["id"]]=make(e,Path(folder),600)
             count+=1;print("APPROVED",e["id"],e["title"],flush=True)
-        except Exception as ex:print("WARN_MEDIA",e["id"],type(ex).__name__,flush=True)
+        except Exception as ex:print("WARN_MEDIA",e["id"],type(ex).__name__,str(ex).splitlines()[0][:180] if str(ex) else "",flush=True)
     if not items:
         print("NO_APPROVED_ITEMS_PRESERVING_CATALOG");return
     rows=sorted(items.values(),key=lambda e:(e.get("series",e["title"]).casefold(),e.get("season",0),e.get("episode",0)))[:60]
