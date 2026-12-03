@@ -37,13 +37,13 @@ def publish(p,e):
     return e
 authorized=json.loads(Path("authorized_youtube.json").read_text())["items"]
 # Keep an unchanged cache; re-check asset names without re-encoding every 15 minutes.
-version=hashlib.sha256(Path("authorized_youtube.json").read_bytes()+Path("movies.json").read_bytes()+Path(__file__).read_bytes()).hexdigest()
+version=hashlib.sha256(Path("authorized_youtube.json").read_bytes()+Path("minhas_fontes_cine.txt").read_bytes()+Path("scripts/discover_cine_pt.py").read_bytes()+Path(__file__).read_bytes()).hexdigest()
 try: old=json.loads(Path("youtube_feed.json").read_text())
 except Exception:old={}
 try: release=json.loads(gh("release","view",TAG,"--repo",REPO,"--json","assets"))
 except subprocess.CalledProcessError:release=None
 names={x["name"] for x in (release or {}).get("assets",[])}
-if old.get("input_hash")==version and old.get("status")=="ready" and old.get("items") and all(x.get("asset") in names and x.get("poster_asset") in names for x in old["items"]+old.get("movies",[])):
+if old.get("input_hash")==version and old.get("status")=="ready" and any(x.get("source")=="authorized_youtube" for x in old.get("items",[])) and all(x.get("asset") in names and x.get("poster_asset") in names for x in old["items"]+old.get("movies",[])):
     print("CACHE_UNCHANGED");raise SystemExit(0)
 if release is None:gh("release","create",TAG,"--repo",REPO,"--title","Everest compatibility cache","--notes","Authorized media and generated compatibility test fixture; not a live streaming service.","--latest=false")
 items=[];movies=[]
@@ -63,23 +63,40 @@ with TemporaryDirectory() as tmp:
             dst=root/(vid+".mp4");transcode(src,dst)
             items.append(publish(dst,entry(dst,{"videoId":vid,"title":meta.get("title",item["title"]),"source":"authorized_youtube","license":item["license"],"rights_reference":item["rights_reference"],"thumbnail":"https://i.ytimg.com/vi/"+vid+"/mqdefault.jpg"})))
         except Exception as exc:print("SOURCE_FAILED",vid,type(exc).__name__)
-    # Bounded public-domain transcodes. Recheck rights metadata before redistribution.
-    import urllib.request
-    catalog=json.loads(Path("movies.json").read_text())["items"]
-    for item in [x for x in catalog if x.get("license")=="Public Domain" and x.get("duration_s",99999)<=180][:3]:
+    # Discover real videos originally posted to YouTube via independently reviewed Commons licenses.
+    # Commons is the authorized source of media bytes; no unrestricted YouTube reposting.
+    from discover_cine_pt import discover,api,req
+    cfg=json.loads(Path("config.json").read_text(encoding="utf-8"))
+    candidates=list(discover(cfg))
+    print("REVIEWED_YOUTUBE_CANDIDATES",len(candidates),flush=True)
+    for candidate in candidates[:6]:
+        if len(items)>=4:break
+        if not candidate.get("youtube_reviewed") or not candidate.get("creator_language_evidence"):continue
         try:
-            url=item["url360"]
-            if not re.fullmatch(r"https://archive\.org/download/[A-Za-z0-9._%/-]+\.mp4",url):continue
-            ref=str(item.get("rights_reference",""))
-            match=re.fullmatch(r"https://archive\.org/details/([A-Za-z0-9._-]+)",ref)
-            if not match:continue
-            with urllib.request.urlopen("https://archive.org/metadata/"+match.group(1),timeout=10) as resp:
-                meta=json.load(resp)["metadata"]
-            rights=" ".join(str(meta.get(k,"")) for k in ("licenseurl","rights")).lower()
-            if not any(x in rights for x in ("publicdomain","public domain","cc0")):
-                print("RIGHTS_NOT_CONFIRMED",item["id"]);continue
-            dst=root/(item["id"]+".mp4");transcode(url,dst)
-            movies.append(publish(dst,entry(dst,{"id":item["id"],"title":item["title"],"source":"authorized_archive","license":item["license"],"rights_reference":ref,"category":"Documentários","description":str(meta.get("description",""))[:400]})))
-        except Exception as exc:print("ARCHIVE_SOURCE_FAILED",item.get("id"),type(exc).__name__)
-status="ready" if len(items)==len(authorized[:3])+1 else "partial"
+            d=api(action="wbgetentities",ids="M"+candidate["source_id"],props="claims")
+            entity=d.get("entities",{}).get("M"+candidate["source_id"],{})
+            claims=entity.get("statements",entity.get("claims",{})).get("P1651",[])
+            ids=[x.get("mainsnak",{}).get("datavalue",{}).get("value","") for x in claims]
+            vid=next((x for x in ids if isinstance(x,str) and re.fullmatch(r"[A-Za-z0-9_-]{11}",x)),None)
+            if vid is None:
+                source=api(action="query",pageids=candidate["source_id"],prop="revisions",rvprop="content",rvslots="main")
+                page=source.get("query",{}).get("pages",[{}])[0]
+                wiki=page.get("revisions",[{}])[0].get("slots",{}).get("main",{}).get("content","")
+                match=re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/|\{\{YouTube\|)([A-Za-z0-9_-]{11})",wiki,re.I)
+                if match:vid=match.group(1)
+            if vid is None:continue
+            if any(x.get("videoId")==vid for x in items):continue
+            # Preserve complete short videos; do not silently truncate episodes.
+            src=root/(vid+".webm")
+            src.write_bytes(req(candidate["source_url"],80*1024*1024)[0])
+            meta=json.loads(run("ffprobe","-v","error","-show_format","-of","json",str(src)))
+            duration=float(meta["format"]["duration"])
+            if duration<8 or duration>180:continue
+            dst=root/(vid+".mp4");transcode(src,dst)
+            info={"videoId":vid,"title":candidate["title"],"source":"authorized_youtube","media_origin":"reviewed_wikimedia_commons","watch_url":"https://www.youtube.com/watch?v="+vid,"license":candidate["license"],"license_url":candidate["license_url"],"rights_reference":candidate["rights_reference"],"author":candidate["author"],"description":candidate["author"]+" · "+candidate["license"]+" · Conversão 360p","audio_language":candidate["audio_language"],"language_evidence":candidate["language_evidence"],"category":candidate["category"],"thumbnail":""}
+            items.append(publish(dst,entry(dst,info)))
+            print("APPROVED_REVIEWED_YOUTUBE",vid,flush=True)
+        except Exception as exc:print("REVIEWED_YOUTUBE_FAILED",candidate["id"],type(exc).__name__,flush=True)
+    # The movie catalog is managed separately; no film cache is generated here.
+status="ready" if any(x.get("source")=="authorized_youtube" for x in items) else "partial"
 Path("youtube_feed.json").write_text(json.dumps({"schema":1,"status":status,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"input_hash":version,"items":items,"movies":movies},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
