@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/yt_bridge.yml'
       - 'scripts/build_youtube_cache.py'
+      - 'scripts/verify_release_assets.py'
       - 'authorized_youtube.json'
       - 'movies.json'
 permissions:
@@ -30,6 +31,7 @@ jobs:
           ffprobe -version
       - run: python -m pip install --disable-pip-version-check yt-dlp
       - run: python scripts/build_youtube_cache.py
+      - run: python scripts/verify_release_assets.py
       - name: Publish feed
         run: |
           git config user.name "github-actions[bot]"
@@ -48,12 +50,14 @@ jobs:
       - name: Retire superseded cache assets
         shell: python
         run: |
-          import json, subprocess, re, os
+          import json, subprocess, re, os, datetime
           feed=json.load(open("youtube_feed.json"))
           if feed.get("status")=="ready":
               keep={v for x in feed["items"]+feed.get("movies",[]) for v in (x.get("asset"),x.get("poster_asset")) if v}
               release=json.loads(subprocess.check_output(["gh","release","view","yt-cache-latest","--json","assets"],text=True))
               for a in release["assets"]:
                   n=a["name"]
-                  if re.fullmatch(r"nasc-[a-f0-9]{24}\.(mp4|jpg)",n) and n not in keep:
+                  created=a.get("createdAt")
+                  age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(created.replace("Z","+00:00"))).total_seconds() if created else 0
+                  if re.fullmatch(r"nasc-[a-f0-9]{24}\.(mp4|jpg)",n) and n not in keep and age>172800:
                       subprocess.run(["gh","release","delete-asset","yt-cache-latest",n,"--yes"],check=True)
