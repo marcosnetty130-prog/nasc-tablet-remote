@@ -42,7 +42,9 @@ def write(path,data):
 def project(master,prior):
     # Keep working entries available in their existing order; fill spare slots.
     ids={x["id"]:x for x in master}
-    old=[ids[x["id"]] for x in prior["items"] if x["id"] in ids]
+    priority=[x for x in master if x.get("priority",0)==100]
+    priority_ids={x["id"] for x in priority}
+    old=priority+[ids[x["id"]] for x in prior["items"] if x["id"] in ids and x["id"] not in priority_ids]
     used={x["id"] for x in old}
     rows=[]
     for x in old+[x for x in master if x["id"] not in used]:
@@ -57,10 +59,17 @@ def main():
     a=ap.parse_args()
     prior=load("cine_catalog.json");master=load("cine_catalog_full.json")
     manual=load("movies_validated.json")
+    # Only independently validated direct media can enter; never convert metadata into playback claims.
+    manual["items"]=[dict(x,priority=100,source_input="minhas_fontes_cine.txt") for x in manual["items"] if x.get("source")=="manual_public" or x.get("source")=="archive_org"]
     if a.mode=="prepare":
-        write("cine_catalog.json",payload(merge(master,prior,manual),"discovery_workspace"));return
-    rows=merge(master,prior,load(a.result),manual)
+        write("cine_catalog.json",payload(merge(manual,master,prior),"discovery_workspace"));return
+    rows=merge(manual,master,prior,load(a.result))
     write("cine_catalog_full.json",payload(rows,"master_validated"))
+    p=Path("cine_catalog_playable.jsonl");tmp=p.with_suffix(".incoming")
+    with tmp.open("wb") as f:
+        for row in rows:f.write(encoded(row))
+    if tmp.stat().st_size>4*1024*1024:raise ValueError("playable index byte limit")
+    tmp.replace(p)
     device=project(rows,prior)
     write("cine_catalog.json",payload(device,"legacy_device_window"))
     f=sum(x["category"]=="Filmes" for x in rows);e=len(rows)-f

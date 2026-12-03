@@ -1,5 +1,6 @@
 import json,re,urllib.request,urllib.parse,subprocess,concurrent.futures,datetime,hashlib,html,math
 from pathlib import Path
+import cine_pagination as pagination
 def read(url,cap=8*1024*1024):
  with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"EverestCinema/4"}),timeout=15) as r:
   b=r.read(cap+1)
@@ -34,7 +35,7 @@ def inspect(doc,series):
    if series:row.update(series=clean(ep.group(1),100).strip(" -._"),season=int(ep.group(2)),episode=int(ep.group(3)))
    if qualifies(row):rows.append(row)
   return sorted(rows,key=lambda x:x["width"]*x["height"])[:1] if not series else rows[:12]
- except Exception:return []
+ except Exception:return None
 def probe(row):
  u=row["origin_url"]
  try:
@@ -48,25 +49,29 @@ def probe(row):
   return dict(row,width=v["width"],height=v["height"],video_codec="h264",audio_codec="aac",profile=v["profile"],direct_stream=True,validation="runner_probe",playback="verified",audio_language=a.get("tags",{}).get("language","und"))
  except Exception:return None
 def main():
- allrows=[]
- for series,collection in [(False,"feature_films"),(True,"classic_tv"),(False,"moviesandfilms"),(True,"television")]:
-  q="mediatype:movies AND collection:"+collection+" AND licenseurl:*publicdomain*"
-  # Rotate the search window daily, rather than rechecking the same first pages forever.
-  now=datetime.datetime.now(datetime.timezone.utc)
-  page_start=1+((now.toordinal()*4+now.hour//6)%16)*2
-  for page in range(page_start,page_start+2):
-   params=urllib.parse.urlencode({"q":q,"fl[]":["identifier","title"],"rows":100,"page":page,"output":"json","sort[]":"downloads desc"},doseq=True)
-   try:docs=read("https://archive.org/advancedsearch.php?"+params).get("response",{}).get("docs",[])
-   except Exception:continue
-   with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-    for rows in pool.map(lambda d:inspect(d,series),docs):allrows.extend(rows)
-   print("DISCOVER",collection,page,len(allrows),flush=True)
- unique={r["id"]:r for r in allrows};rows=list(unique.values())
- try:known={x["id"] for x in json.loads(Path("cine_catalog.json").read_text(encoding="utf-8")).get("items",[])}
+ state=pagination.load()
+ verified=[]
+ old=Path("cine_catalog.json")
+ try:known={x["id"] for x in json.loads(old.read_text(encoding="utf-8")).get("items",[])}
  except Exception:known=set()
- rows=[x for x in rows if x["id"] not in known]
- with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-  verified=[r for r in pool.map(probe,rows[:100]) if r]
+ for series,collection in [(False,"feature_films"),(True,"classic_tv"),(False,"moviesandfilms"),(True,"television")]:
+  cur=state["collections"][collection]
+  if cur["done"]:continue
+  q="mediatype:movies AND collection:"+collection+" AND licenseurl:*publicdomain*"
+  params=urllib.parse.urlencode({"q":q,"fl[]":["identifier","title"],"rows":pagination.PAGE_SIZE,"page":cur["page"],"output":"json","sort[]":"identifier asc"},doseq=True)
+  try:docs=read("https://archive.org/advancedsearch.php?"+params)["response"]["docs"]
+  except Exception as e:print("PAGE_RETRY",collection,type(e).__name__,flush=True);continue
+  batch=pagination.batch(state,collection,docs)
+  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+   inspected=list(pool.map(lambda d:inspect(d,series),batch))
+  if any(x is None for x in inspected):
+   print("METADATA_RETRY",collection,cur["page"],cur["offset"],flush=True);continue
+  rows={r["id"]:r for group in inspected for r in group if r["id"] not in known}
+  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+   fresh_rows=[r for r in pool.map(probe,rows.values()) if r]
+  verified.extend(fresh_rows);known.update(x["id"] for x in fresh_rows)
+  print("CHECKPOINT",collection,cur["page"],cur["offset"],"verified",len(fresh_rows),flush=True)
+  pagination.advance(state,collection,docs,len(batch))
  # All rows published for playback must pass both duration and actual native codec/sample checks.
  old=Path("cine_catalog.json")
  try:prior=json.loads(old.read_text(encoding="utf-8")).get("items",[])
@@ -76,5 +81,6 @@ def main():
  for x in fresh.values():x["stream_url"]=x.get("origin_url",x.get("url360",""))
  out={"schema":1,"status":"ready" if fresh else "no_compatible_sources","strict_cinema":True,"storage":"direct_stream_index","generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":list(fresh.values())[:2000]}
  old.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- print("VERIFIED",len(fresh),[(r["title"],r["duration"]) for r in fresh.values()],flush=True)
+ pagination.write(state)
+ print("VERIFIED",len(fresh),flush=True)
 if __name__=="__main__":main()

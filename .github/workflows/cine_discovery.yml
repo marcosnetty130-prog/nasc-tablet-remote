@@ -9,6 +9,7 @@ on:
       - 'minhas_fontes_cine.txt'
       - 'scripts/discover_cine_pt.py'
       - 'scripts/cine_catalog_store.py'
+      - 'scripts/cine_pagination.py'
       - 'scripts/test_cine_catalog_store.py'
       - 'scripts/discover_westerns.py'
       - 'scripts/validate_catalog.py'
@@ -43,11 +44,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp cine_catalog.json /tmp/cine-result.json
+          cp pagination_state.json /tmp/cine-pagination.json
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
             python scripts/cine_catalog_store.py publish --result /tmp/cine-result.json
-            git add cine_catalog.json cine_catalog_full.json cine_catalog_counts.json
+            cp /tmp/cine-pagination.json pagination_state.json
+            git add cine_catalog.json cine_catalog_full.json cine_catalog_counts.json cine_catalog_playable.jsonl pagination_state.json
             git diff --cached --quiet && exit 0
             git commit -m "Refresh Portuguese streaming catalog"
             git push && exit 0

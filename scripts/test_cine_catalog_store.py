@@ -18,4 +18,24 @@ class TestStore(unittest.TestCase):
   rows=[dict(film(i),description="x"*10000) for i in range(100)]
   self.assertLessEqual(len(encoded(payload(project(rows,{"items":[]}),"legacy_device_window"))),DEVICE_BYTES)
  def test_credentials(self):self.assertFalse(accepted(dict(film(1),origin_url="https://example.org/x.mp4?token=secret")))
+class TestCheckpoint(unittest.TestCase):
+ def test_independent_collections(self):
+  import cine_pagination as p
+  import tempfile
+  from pathlib import Path
+  with tempfile.TemporaryDirectory() as d:
+   name=Path(d)/"state.json";s=p.load(name);docs=list(range(25))
+   self.assertEqual(p.batch(s,"feature_films",docs),list(range(6)))
+   p.advance(s,"feature_films",docs,6);p.write(s,name);s=p.load(name)
+   self.assertEqual(s["collections"]["feature_films"]["offset"],6)
+   self.assertEqual(s["collections"]["classic_tv"]["offset"],0)
+   for _ in range(4):p.advance(s,"feature_films",docs,len(p.batch(s,"feature_films",docs)))
+   self.assertEqual(s["collections"]["feature_films"]["page"],2)
+ def test_incomplete(self):
+  import cine_pagination as p
+  import tempfile
+  with tempfile.TemporaryDirectory() as d:
+   s=p.load(d+"/none.json")
+   with self.assertRaises(ValueError):p.advance(s,"classic_tv",list(range(25)),1)
 if __name__=="__main__":unittest.main()
+
