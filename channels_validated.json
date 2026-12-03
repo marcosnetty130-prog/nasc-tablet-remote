@@ -1,28 +1,8 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T21:49:15.073062+00:00",
+  "generated_utc": "2026-12-03T22:05:57.196937+00:00",
   "status": "ready",
   "items": [
-    {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "title": "ElyTV (360p)",
-      "category": "entertainment",
-      "source": "manual_public",
-      "description": "",
-      "poster": "https://i.imgur.com/1eHNe91.png",
-      "url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
-      "tvg_id": "ElyTV.br@SD",
-      "validation": "runner_probe",
-      "width": 320,
-      "height": 240,
-      "profile": "Constrained Baseline",
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_sample_rate": "44100",
-      "selected_url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
-      "display_aspect_ratio": "4:3",
-      "audio_language": "und"
-    },
     {
       "id": "sbt_news",
       "title": "SBT News",
@@ -36,12 +16,32 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/ac0e458a-9b1a-4d9e-b9b3-77882dcbb49d:TUL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/011249c6-ffa6-448e-ab8d-caa1f7a4deae:CHS/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
     }
   ],
   "rejected": [
+    {
+      "id": "tv_senado",
+      "reason": "gaierror"
+    },
+    {
+      "id": "tv_camara_senado",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "tv_camara",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "dw_en",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "tvbrasil_ebc",
+      "reason": "not_baseline_360p_aac"
+    },
     {
       "id": "custom_8ba09786771f6cea10cf",
       "reason": "not_baseline_360p_aac"
@@ -265,6 +265,10 @@
     {
       "id": "custom_f26c3ac543abce065f3f",
       "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "custom_2c23308faf76abce07a5",
@@ -526,5 +530,5 @@
       "original_line": 13
     }
   ],
-  "probe_count": 101
+  "probe_count": 106
 }
