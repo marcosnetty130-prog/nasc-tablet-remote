@@ -4,7 +4,7 @@ from pathlib import Path
 MAX_BYTES=512*1024
 MAX_ITEMS=60
 # Explicit public origin policy. Extend deliberately after reviewing a new provider.
-HOSTS={"archive.org","www.archive.org","dai.google.com","rnw-rn.otteravision.com","cdn.live.br1.jmvstream.com","github.com","raw.githubusercontent.com","release-assets.githubusercontent.com","objects.githubusercontent.com"}
+HOSTS={"iptv-org.github.io","archive.org","www.archive.org","dai.google.com","rnw-rn.otteravision.com","cdn.live.br1.jmvstream.com","github.com","raw.githubusercontent.com","release-assets.githubusercontent.com","objects.githubusercontent.com"}
 def safe(url):
     u=urllib.parse.urlsplit(url)
     h=u.hostname or ""
@@ -37,11 +37,11 @@ def item(title,url,kind,cat="",extra=None):
         for k in ("series","season","episode","description","poster","license","rights_reference"):
             if k in extra:d[k]=extra[k]
     if kind=="movies":
-        m=re.search(r"(?i)\bS(\d{1,2})\s*E(\d{1,3})\b|\b(\d{1,2})x(\d{1,3})\b",d["title"])
+        m=re.search(r"(?i)\b[ST](\d{1,2})\s*E(\d{1,3})\b|\b(\d{1,2})x(\d{1,3})\b|\btemporada\s*(\d{1,2})\s*[-: ]*epis[oó]dio\s*(\d{1,3})\b",d["title"])
         if m:
             d.setdefault("series",d["title"][:m.start()].strip(" -._") or d["title"])
-            d.setdefault("season",int(m.group(1) or m.group(3)))
-            d.setdefault("episode",int(m.group(2) or m.group(4)))
+            d.setdefault("season",int(m.group(1) or m.group(3) or m.group(5)))
+            d.setdefault("episode",int(m.group(2) or m.group(4) or m.group(6)))
         if d.get("series") and d.get("season") is not None and d.get("episode") is not None:
             d["category"]="Séries"
             try:
@@ -84,7 +84,10 @@ def expand(title,url,kind,cat):
                 attrs=dict(re.findall(r'([\w-]+)="([^"]*)"',line))
                 name=attrs.get("tvg-name") or name
             elif line and not line.startswith("#"):
-                try:out.append(item(name,urllib.parse.urljoin(url,line),kind,attrs.get("group-title",cat),{"poster":attrs.get("tvg-logo",""),"description":attrs.get("description","")}))
+                try:
+                    candidate=urllib.parse.urljoin(url,line)
+                    if urllib.parse.urlsplit(url).hostname=="iptv-org.github.io" and urllib.parse.urlsplit(candidate).hostname not in {"dai.google.com","sbtnews.maissbt.com","cdn.live.br1.jmvstream.com","rnw-rn.otteravision.com"}:continue
+                    out.append(item(name,candidate,kind,attrs.get("group-title",cat),{"poster":attrs.get("tvg-logo",""),"description":attrs.get("description","")}))
                 except Exception:print("WARN collection item skipped")
     elif p.endswith(".json"):
         data=json.loads(body);rows=list(json_rows(data))[:MAX_ITEMS]
@@ -108,11 +111,14 @@ def manual(kind):
         try:
             p=[x.strip() for x in line.split("|")]
             if kind=="channels":
-                if len(p)!=2:raise ValueError("expected name | URL")
-                name,url=p;cat="Canais"
+                if len(p)==1:name,url="",p[0]
+                elif len(p)==2:name,url=p
+                else:raise ValueError("expected URL or name | URL")
+                cat="Canais"
             else:
-                if len(p)!=3:raise ValueError("expected URL | type | category")
-                url=p[0];name="";cat=p[1]+" "+p[2]
+                if len(p) not in (1,3):raise ValueError("expected URL or URL | type | category")
+                url=p[0];name="";cat="Filmes" if len(p)==1 else p[1]+" "+p[2]
+                if urllib.parse.urlsplit(url).hostname=="commons.wikimedia.org":continue # handled by cine discovery workflow
                 if not url.startswith("https://"):raise ValueError("title awaits licensed source")
             out.extend(expand(name,url,kind,cat))
         except Exception as e:print("WARN",file,"line",n,type(e).__name__,str(e)[:90])
