@@ -35,6 +35,22 @@
       "active": false,
       "priority": 2,
       "note": "Adicionar somente um fornecedor com catálogo e streaming licenciados em português; adaptador ainda não implementado."
+    },
+    {
+      "id": "archive_pt",
+      "name": "Internet Archive — acervo aberto",
+      "type": "collection_api",
+      "active": true,
+      "priority": 3,
+      "collections": [
+        "opensource_movies"
+      ],
+      "audio_languages": [
+        "pt",
+        "pt-BR"
+      ],
+      "license_policy": "CC BY, CC BY-SA, CC0 or public domain; per-item verification",
+      "max_duration_s": 600
     }
   ],
   "metadata_provider": {
