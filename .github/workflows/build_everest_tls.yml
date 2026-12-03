@@ -1,0 +1,34 @@
+name: Build Everest HTTPS helper
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/everest_fetch.go'
+      - '.github/workflows/build_everest_tls.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CGO_ENABLED: '0'
+      GOOS: linux
+      GOARCH: arm
+      GOARM: '7'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.12'
+          cache: false
+      - name: Build ARMv7 static client
+        run: |
+          go build -trimpath -ldflags="-s -w" -o everest-fetch-armv7 tools/everest_fetch.go
+          sha256sum everest-fetch-armv7 > everest-fetch-armv7.sha256
+          file everest-fetch-armv7
+      - name: Publish versioned helper
+        run: |
+          gh release view everest-tools-v1 >/dev/null 2>&1 || gh release create everest-tools-v1 --title "Everest HTTPS helper" --notes "Static ARMv7 TLS client restricted to NASC public feeds" --latest=false
+          gh release upload everest-tools-v1 everest-fetch-armv7 everest-fetch-armv7.sha256 --clobber
