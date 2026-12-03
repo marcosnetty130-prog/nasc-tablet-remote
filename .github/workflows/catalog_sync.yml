@@ -9,10 +9,12 @@ on:
       - 'scripts/validate_catalog.py'
       - 'channels.json'
       - 'movies.json'
+      - 'minhas_fontes_tv.txt'
+      - 'minhas_fontes_cine.txt'
 permissions:
   contents: write
 concurrency:
-  group: everest-catalog-publish
+  group: everest-catalog-sync
   cancel-in-progress: false
 jobs:
   validate:
