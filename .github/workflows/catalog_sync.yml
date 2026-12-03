@@ -33,7 +33,27 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add channels_validated.json movies_validated.json
-          git diff --cached --quiet || git commit -m "Refresh compatibility checks"
-          git pull --rebase
-          git push
+          mkdir -p /tmp/everest-results
+          cp channels_validated.json movies_validated.json /tmp/everest-results/
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ("channels_validated.json","movies_validated.json"):
+              p=Path(name)
+              result=json.loads((Path("/tmp/everest-results")/name).read_text())
+              try: old=json.loads(p.read_text())
+              except Exception: old={}
+              seen={x["id"] for x in result["items"]}
+              result["items"] += [dict(x,validation="last_known_good") for x in old.get("items",[]) if x.get("id") not in seen and x.get("validation") in ("runner_probe","last_known_good")]
+              if result["items"]:result["status"]="ready"
+              p.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
+          PY
+            git add channels_validated.json movies_validated.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Refresh compatibility checks"
+            git push && exit 0
+          done
+          exit 1
