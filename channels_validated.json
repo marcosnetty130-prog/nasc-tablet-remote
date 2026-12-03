@@ -1,28 +1,8 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T22:29:02.557034+00:00",
+  "generated_utc": "2026-12-03T23:30:49.229435+00:00",
   "status": "ready",
   "items": [
-    {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "title": "ElyTV (360p)",
-      "category": "entertainment",
-      "source": "manual_public",
-      "description": "",
-      "poster": "https://i.imgur.com/1eHNe91.png",
-      "url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
-      "tvg_id": "ElyTV.br@SD",
-      "validation": "runner_probe",
-      "width": 360,
-      "height": 360,
-      "profile": "Constrained Baseline",
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_sample_rate": "44100",
-      "selected_url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
-      "display_aspect_ratio": "1:1",
-      "audio_language": "und"
-    },
     {
       "id": "sbt_news",
       "title": "SBT News",
@@ -36,9 +16,29 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/2b9cf048-6aa6-45c5-ba6b-d98b863c0c71:ATL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/8bb9504a-0ecf-4ee2-893e-1f4e86fee8e5:DLS/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
+    },
+    {
+      "id": "custom_8115eaf1d20ae07b8689",
+      "title": "TV Series (480p)",
+      "category": "series",
+      "source": "manual_public",
+      "description": "",
+      "poster": "https://i.imgur.com/Ff5mj0o.png",
+      "url": "https://stmv1.srvif.com/tvserie/tvserie/playlist.m3u8",
+      "tvg_id": "TVSeries.br@SD",
+      "validation": "runner_probe",
+      "width": 480,
+      "height": 360,
+      "profile": "Constrained Baseline",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "44100",
+      "selected_url": "https://stmv1.srvif.com/tvserie/tvserie/playlist.m3u8",
+      "display_aspect_ratio": "4:3",
+      "audio_language": "und"
     }
   ],
   "rejected": [
@@ -76,7 +76,7 @@
     },
     {
       "id": "custom_2753c87b53e5faea97d8",
-      "reason": "not_baseline_360p_aac"
+      "reason": "StopIteration"
     },
     {
       "id": "custom_be9efc69d6fd9bcd5d36",
@@ -184,7 +184,7 @@
     },
     {
       "id": "custom_e5eebd6a25b149b87901",
-      "reason": "timeout_3s"
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "custom_673ffab3c8f6393bc995",
@@ -285,6 +285,10 @@
     {
       "id": "custom_f26c3ac543abce065f3f",
       "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "reason": "not_baseline_360p_aac"
     },
     {
       "id": "custom_2c23308faf76abce07a5",
@@ -457,13 +461,857 @@
     {
       "id": "custom_1e5f7041e17dba33f2ca",
       "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_0a32f09ce565258abc16",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_6f009b88ae70f618aeb8",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_6ad5b4cf37bed8a1128a",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_a98bd22a0d3b22c3f79e",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_9113123753ca461094a8",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_d8f26310c4112450bd3f",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_9cd9d8badcc83f51f01b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2ead6f4d63d3665cf671",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_48526dd66e304c625bae",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_49d0aa68dab84b1f77e9",
+      "reason": "invalid_m3u_header"
+    },
+    {
+      "id": "custom_cd91f52d1be14f820413",
+      "reason": "http_530"
+    },
+    {
+      "id": "custom_6870ea0c323e8e2f45d1",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_192a5265a7865caf9502",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_a746fae33d6541c2fa0c",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_892ddda1a8d09618d774",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_f71ff72e35b572bb2653",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_129f5e4a3c78ac2c5a7f",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_0259a3a00a9cbcd70c50",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_ce8a07ab8b2d7174585b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_58ef6442dd1593eeab80",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_c1258aa020e4de815a0b",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_cdae1c8fb7fe3cc71a61",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_6d184034600e86ad1830",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2cedc5160bf0db62dd02",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_7208c31d7829b70c41dd",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b3a704c743a238ce9f48",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e815a5f42b39a80c792b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_9d9665cdab77f13b09e7",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b5ec3a16c7c32ec75d09",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_44535735d46868263f67",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_91be4bdb46df7305f742",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b64379c6339f3113ce4f",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_c91b2518ee63d9582abc",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_df9a524fb94887263bb1",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2224e819bd8fbee722ee",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_d3ec19071405843a8be0",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_27ebc29d7fdc639da006",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_548f575ee3020f4c0086",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2003df644ff5cecb3329",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_da4d9e4156aa2afd4782",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_136e65f2c3bfa2e8a0a5",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_649b18c024205cc5fe24",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_77b07a6513df30a53d8e",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_6bc10a404d9369ddc5ad",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_07f61cf5c3469338fee1",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_7b1c9c1e9f05e7114694",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_96ca5805970271e39d92",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_419a3ac60143ecec9496",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_65285975a5ae7b7ded11",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_d9d74d0851d729642e69",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_87ccdde74b9fcb1968cf",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_69b4e4f0111a57554ea7",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_53c282ef6910b381a920",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_37274945cfb971771bdc",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_916f2f91a6e30bc9624c",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_feb935eca0d8fa271c92",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_6a5d393a7b32a2b8b3f1",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_3b287c1f6ed0c8400290",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_7785b22c82b7a8444252",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_84dc21f2e727eee0262c",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_21c496719dc10ec87ff7",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_066135aaa8d4504fdea8",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e7748eeb2bdb9e504796",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_53857d84808c48e9d2ed",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2ab4da707f6e71850a15",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_d11bcd610285286483f6",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_f9f568461ea819634fcb",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_0ccb420a300a49ab2311",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e34677bb779ab534edfd",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_29a267b6d27364cf1cdf",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_cf6d2b9617754b99f6fe",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_fa436348923c05351d22",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_9342187cda0eb6e0231f",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_729c16cdb5653e846c14",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_5b9b5659aaa4b2df08a8",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_d8af384667d0a09836c6",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_dea824ffce17523bcf2f",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_38b5dfd69d1df4991a46",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_dd22f09dc2e973ce8f4f",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_a486185b1092dd8ddd82",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_5eedc687d42e820a5f8b",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_6df1aea86d921d5d3732",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_57fa437135ab7b8edb3a",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_bdd32717178677320fdc",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_604cf0f59fcfcf541f71",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_ba130ad3ee6cd886e580",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_dd51bc7cf232c4f71c54",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_ff41194afbef87f2fc5e",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_613fa4a8bb6e55152621",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_327e8e2357b9993006ba",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_fad26124a5e5d4bd514c",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e56c9eb8c222927beced",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_621ebb5d40548bc84487",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_f9e75f009d9b5b1de51b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_49cbfdf69c75279e40c3",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_6945c28f8a5b5a7a564f",
+      "reason": "http_404"
+    },
+    {
+      "id": "custom_927355d30c2aae509803",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_66e7fa07d23086ef53b4",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_1362e59e24bdda60b6ba",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2a16cb1c549a3658816e",
+      "reason": "http_504"
+    },
+    {
+      "id": "custom_27675dcd97034e3a4733",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_3e302171a448c7ec9389",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_e42a0e8fe1b1613f17de",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_79fd3aa6fcaeb18cc7b6",
+      "reason": "RemoteDisconnected"
+    },
+    {
+      "id": "custom_8f6b09a90b97b22d4ec4",
+      "reason": "http_400"
+    },
+    {
+      "id": "custom_77a813d77829eedf008f",
+      "reason": "http_504"
+    },
+    {
+      "id": "custom_b9a393c00653427c5224",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_d62ba8170c699d5d99fc",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_7d49d426895f612538fd",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_f47b392fc1754ee38f93",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_d962e0b8280d35e2ee73",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_a212f365c3aeea315d2d",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2f3666e4a3d1dd6dbe07",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b8a7c8ce86525363cdd7",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_d81a5bdcbc25aabc7aa3",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2e7d712d34eb30580375",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_c672d20e840f380f3b54",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_b9d01f0fa171a254673d",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_5c095b5810ef5c15e0f9",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_11dbffabbd31e21f8ce6",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_14d9157c8ef178298cca",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_f4ffb48a7934886a5fba",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_3bc7f12af9c84dd5a500",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b26f3abd0ff8c9286c69",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_39fa80eca987ff388ec3",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_46dbeee74c7b110ae45c",
+      "reason": "http_400"
+    },
+    {
+      "id": "custom_4cc9aa65f56931a515ab",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b7995d6a347cad097649",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_a9757df7dd7e25d50588",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_d9025b79a323c3744cd6",
+      "reason": "StopIteration"
+    },
+    {
+      "id": "custom_878885c619802425d583",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_1fea7e369c4896f93556",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_b0f7e2d15d85a844a3fa",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_f3443a2db2bed7101359",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_895b647fb91b0134835a",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_4734bee51a3f31e6210f",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_94ad9d7a2b279d8e0ee6",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_a8412e1baff4db0cf69b",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_3203293089a6f1695a00",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_71f23970d3b8947a9f99",
+      "reason": "http_503"
+    },
+    {
+      "id": "custom_2526c44e5afe894ed3e1",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_31f55d560c0bf9a22c2b",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_f0d4ee05fb483d289974",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_06d0174691512ae8531e",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_fd18b171d1fc2bdaefd1",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_5e739d8fe41d841e392a",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b1be09782953a3ba38ac",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_ea63e4e845fd25d13910",
+      "reason": "http_404"
+    },
+    {
+      "id": "custom_cf5fb35170532ea9575a",
+      "reason": "network_error"
+    },
+    {
+      "id": "custom_7e84bdfca2cd28d4f09b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e192525a14f6f501c8fd",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_7115dcf0bda9fbb3f44a",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_0a25394ec724c5e15a30",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_cc7719acc1ccc79e70f1",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b1e46f321bc4f4870bd2",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_6c042c9797a962fcd1e4",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_1c6910847ae6018495bd",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_fe59f8b08ff77d1d3eea",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_8516f3997ca405ee1fb9",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_46615c8dd12c5a91a799",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_166afa61ee7253ee5935",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_d3ed1656bcfd9d62b51e",
+      "reason": "http_404"
+    },
+    {
+      "id": "custom_0d02473e3dea53b6c08b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b61355c548e109ac1f0d",
+      "reason": "network_error"
+    },
+    {
+      "id": "custom_7948be26c6ab6f8475b9",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_9edace3a72467d6c1974",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_0261d9a806f60f02e68c",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_112cdcb019c39ac6fa17",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e3031e49ca680fc6b030",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e6186d1504969d0adfd7",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_c7f978d9f41dbba64b12",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_8068dfa80fed3353d88c",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_cec63ee3a754fa7a3f45",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b5a00c62f11ad0a0772b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_3aa3223264d35df14a02",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_c0eb017b1725ba9f5441",
+      "reason": "http_404"
+    },
+    {
+      "id": "custom_64543b7e5698926228ee",
+      "reason": "http_404"
+    },
+    {
+      "id": "custom_4b19ab3d84c03a2015a3",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_f533321f0f64a0780e54",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_126413e85b6b50c2728a",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_db6a3f6eb3c4005fdb72",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_46c905d1e9e4f30c799b",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_1fbe658f43891694c9c7",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_b5a47d7041d4e406f76b",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_4728d49bfe1a78eb4649",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_1cd961f391836f1b94ca",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_c8b18a9be97aecbf517d",
+      "reason": "http_404"
+    },
+    {
+      "id": "custom_02eefa6f9e57965686db",
+      "reason": "http_404"
+    },
+    {
+      "id": "custom_26f34869a8ee67dcffa6",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_315e3adaa6422470b491",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_fbf4b0c1a6e9bb113efb",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_f9ef913ad994513b8988",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e07c956ab9e9542486ae",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_d135cc08226138d4b60c",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_c17c2ee54259789fc127",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_9d3fd29e1e1ca219a5e9",
+      "reason": "http_404"
+    },
+    {
+      "id": "custom_ace64c90926ef92b37b3",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_e30ae6da0bc3afc0895e",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_9266c9dd3f63e18f1b0d",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_4e8bfd4392e16e5c7c25",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_59640baa657a2e3c5cfb",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_0b2f4219b3c5b008e1fa",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_ee147989e2bd7b89b672",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_c0e73174d4930928540b",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_3c68ae144134715dbd78",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_3ce27af67e71fd1da749",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_8961c4890527a850a9a1",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_8d3488bac8ec3b8d61b3",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_32ed11638ed60d191a33",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_2fe5147c222ca433f44c",
+      "reason": "not_baseline_360p_aac"
+    },
+    {
+      "id": "custom_5fce0631462394047397",
+      "reason": "not_baseline_360p_aac"
     }
   ],
   "source_audit": [
     {
       "line": 2,
       "status": "discovered",
-      "discovered": 100
+      "discovered": 314
     },
     {
       "line": 13,
@@ -546,5 +1394,5 @@
       "original_line": 13
     }
   ],
-  "probe_count": 106
+  "probe_count": 318
 }
