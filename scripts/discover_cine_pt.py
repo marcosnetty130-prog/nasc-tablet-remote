@@ -23,9 +23,16 @@ def run(*args,timeout=120):
     return p.stdout
 def discover(cfg):
     seen=set()
+    roots=[]
+    for line in Path("minhas_fontes_cine.txt").read_text(encoding="utf-8-sig").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):continue
+        u=urllib.parse.urlsplit(line.split("|")[0].strip())
+        if u.scheme=="https" and u.hostname=="commons.wikimedia.org" and u.path.startswith("/wiki/Category:") and not u.query and not u.fragment:
+            roots.append(urllib.parse.unquote(u.path.split("Category:",1)[1]).replace("_"," "))
+        else:print("WARN_ROOT unsupported or unreviewed collection",flush=True)
     for src in cfg["sources"]:
         if not src.get("active") or src["type"]!="category_api":continue
-        for category in src.get("categories",[])[:8]:
+        for category in list(dict.fromkeys(roots or src.get("categories",[])))[:8]:
             try:
                 d=api(action="query",generator="categorymembers",gcmtitle="Category:"+category,gcmtype="file",gcmlimit=30,prop="imageinfo|categories",cllimit=200,iiprop="url|extmetadata|size|mime|sha1",iiextmetadatafilter="LicenseShortName|LicenseUrl|Artist|ImageDescription|ObjectName|Credit")
             except Exception as e:print("WARN_PROVIDER",category,type(e).__name__);continue
@@ -49,7 +56,13 @@ def discover(cfg):
                 category_name="Documentários" if any("documentar" in c.lower() for c in cats) else "Filmes"
                 if any("monologue" in c.lower() for c in cats):category_name="Filmes"
                 e={"id":"cine-"+hashlib.sha256(("commons:"+str(page["pageid"])).encode()).hexdigest()[:20],"source_id":str(page["pageid"]),"source_revision":info.get("sha1",""),"source":"wikimedia_commons","source_url":urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,"","")),"rights_reference":"https://commons.wikimedia.org/wiki/"+urllib.parse.quote(page["title"].replace(" ","_"),safe=":"),"title":title,"description":val("ImageDescription"),"category":category_name,"license":val("LicenseShortName"),"license_url":lic,"author":author,"audio_language":"pt-BR" if "Category:Videos in Brazilian Portuguese" in cats else "pt","language_evidence":"Commons spoken-language category; metadata, not independent speech recognition"}
-                if re.search(r"(?i)\b(?:EP|epis[oó]dio)\s*\d+",title):e["category"]="Séries";e["episode"]=int(re.search(r"(?i)\b(?:EP|epis[oó]dio)\s*(\d+)",title).group(1));e["series"]=re.split(r"(?i)\b(?:EP|epis[oó]dio)\s*\d+",title)[0].strip(" -")
+                episode=re.search(r"(?i)\b[ST](\d{1,2})\s*E(\d{1,3})\b|\btemporada\s*(\d+)\s*[-: ]*epis[oó]dio\s*(\d+)|\b(?:EP|epis[oó]dio)\s*(\d+)",title)
+                if episode:
+                    e["category"]="Séries";e["episode"]=int(episode.group(2) or episode.group(4) or episode.group(5));e["series"]=title[:episode.start()].strip(" -").casefold().capitalize()
+                    if episode.group(1) or episode.group(3):e["season"]=int(episode.group(1) or episode.group(3))
+                e["source_language_category"]=sorted(cats&LANG_CATS)
+                e["creator_language_evidence"]=bool("Category:Files with closed captioning in Brazilian Portuguese" in cats and "Category:Rafael Baronesi" in cats)
+                e["youtube_reviewed"]=any("YouTube" in c for c in cats) or "Category:Rafael Baronesi" in cats
                 yield e
 def valid_range(url):
     try:
@@ -86,8 +99,13 @@ def make(e,tmp,max_duration):
     duration=float(d["format"]["duration"]);assert 8<=duration<=max_duration
     audio=next(s for s in d["streams"] if s["codec_type"]=="audio")
     lang=audio.get("tags",{}).get("language","und").lower()
-    evidence=confirm_portuguese(original,duration,tmp)
-    e=dict(e,language_evidence="Portuguese detected in multiple spoken-audio samples",language_qa=evidence,source_audio_tag=lang)
+    if e.get("creator_language_evidence"):
+        # Explicitly reviewed original creator, spoken Portuguese category and matching closed captions.
+        # The generic muxer tag is not reliable; record provenance rather than claiming speech recognition.
+        e=dict(e,language_evidence="Reviewed creator source, Portuguese spoken-language category and Brazilian Portuguese closed captions",language_qa="source_metadata_and_captions",source_audio_tag=lang)
+    else:
+        evidence=confirm_portuguese(original,duration,tmp)
+        e=dict(e,language_evidence="Portuguese detected in multiple spoken-audio samples",language_qa=evidence,source_audio_tag=lang)
     target=tmp/"movie.mp4"
     run("ffmpeg","-nostdin","-y","-v","error","-i",str(original),"-map","0:v:0","-map","0:a:0","-vf","scale=640:360:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:360:(ow-iw)/2:(oh-ih)/2,fps=25","-c:v","libx264","-profile:v","baseline","-level","3.0","-pix_fmt","yuv420p","-preset","veryfast","-crf","25","-maxrate","400k","-bufsize","800k","-af","loudnorm=I=-19:TP=-3:LRA=7","-c:a","aac","-ar","44100","-ac","2","-b:a","80k","-metadata:s:a:0","language=por","-movflags","+faststart",str(target),timeout=240)
     meta=json.loads(run("ffprobe","-v","error","-show_streams","-show_format","-of","json",str(target),timeout=25))
