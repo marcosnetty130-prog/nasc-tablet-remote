@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-12-03T19:04:36.837942+00:00",
+  "status": "no_compatible_sources",
+  "items": [],
+  "rejected": [
+    {
+      "id": "sbt_news",
+      "reason": "FileNotFoundError"
+    }
+  ]
+}
