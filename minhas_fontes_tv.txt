@@ -1,3 +1,8 @@
-# Uma URL raiz por linha; opcional Nome | URL.
-# Somente transmissoes abertas e autorizadas. Origens novas passam por revisao.
+# ========== FONTES GRATUITAS JA CADASTRADAS ==========
 https://iptv-org.github.io/iptv/countries/br.m3u
+
+# ========== COLE SUAS FONTES DE TV ABAIXO ==========
+# Uma URL por linha (M3U, M3U8, JSON, RSS).
+# Exemplo: https://exemplo.invalid/lista.m3u
+# Ou: Nome da fonte | https://exemplo.invalid/lista.m3u
+# Use fontes publicas autorizadas. Nao cole senhas ou tokens.
