@@ -24,5 +24,6 @@ for k in ("items","movies"):
     ready=[i for i in initial if available(i)]
     if len(ready)!=len(initial):feed["status"]="partial"
     feed[k]=ready
-if not any(x.get("source")=="generated_fixture" for x in feed["items"]):raise SystemExit("No verified fixture; preserve prior feed")
+if not any(x.get("source")=="authorized_youtube" for x in feed["items"]):raise SystemExit("No verified real video; preserve prior feed")
+feed["items"]=[x for x in feed["items"] if x.get("source")=="authorized_youtube"]
 path.write_text(json.dumps(feed,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
