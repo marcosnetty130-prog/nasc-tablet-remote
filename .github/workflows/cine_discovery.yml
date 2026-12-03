@@ -8,6 +8,7 @@ on:
       - 'config.json'
       - 'minhas_fontes_cine.txt'
       - 'scripts/discover_cine_pt.py'
+      - 'scripts/discover_westerns.py'
       - 'scripts/validate_catalog.py'
       - '.github/workflows/cine_discovery.yml'
 permissions:
@@ -30,6 +31,8 @@ jobs:
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
       - run: python scripts/discover_cine_pt.py
+      - name: Discover verified western films and classic episodes
+        run: python scripts/discover_westerns.py
       - name: Publish Portuguese catalog with bounded merge
         run: |
           git config user.name "github-actions[bot]"
