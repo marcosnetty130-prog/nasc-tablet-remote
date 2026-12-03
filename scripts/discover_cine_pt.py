@@ -56,6 +56,24 @@ def valid_range(url):
         raw,code,headers=req(url,1024,"bytes=0-1023")
         return code==206 and len(raw)==1024 and headers.get("Content-Range","").startswith("bytes 0-1023/")
     except Exception:return False
+_language_model=None
+def confirm_portuguese(path,duration,tmp):
+    global _language_model
+    from faster_whisper import WhisperModel
+    if _language_model is None:_language_model=WhisperModel("tiny",device="cpu",compute_type="int8",cpu_threads=2)
+    results=[]
+    for i,at in enumerate([max(0,min(10,duration-25)),max(0,duration/2-12),max(0,duration-30)]):
+        wav=tmp/("language-"+str(i)+".wav")
+        run("ffmpeg","-nostdin","-y","-v","error","-ss",str(at),"-i",str(path),"-t","25","-vn","-ac","1","-ar","16000",str(wav),timeout=40)
+        segments,info=_language_model.transcribe(str(wav),beam_size=1,condition_on_previous_text=False,vad_filter=True)
+        spoken=" ".join(x.text for x in segments).strip()
+        if len(spoken)<8:continue
+        results.append((info.language,round(info.language_probability,3)))
+    pt=sum(1 for lang,p in results if lang=="pt" and p>=0.70)
+    other=any(lang!="pt" and p>=0.85 for lang,p in results)
+    print("LANGUAGE_QA",results,flush=True)
+    if pt<2 or other:raise ValueError("spoken Portuguese not confidently confirmed")
+    return results
 def make(e,tmp,max_duration):
     original=tmp/"source.webm"
     data,_,_=req(e["source_url"],80*1024*1024)
@@ -64,7 +82,8 @@ def make(e,tmp,max_duration):
     duration=float(d["format"]["duration"]);assert 8<=duration<=max_duration
     audio=next(s for s in d["streams"] if s["codec_type"]=="audio")
     lang=audio.get("tags",{}).get("language","und").lower()
-    if lang not in ("und","pt","por","pt-br","pt-pt",""):raise ValueError("contradictory audio tag")
+    evidence=confirm_portuguese(original,duration,tmp)
+    e=dict(e,language_evidence="Portuguese detected in multiple spoken-audio samples",language_qa=evidence,source_audio_tag=lang)
     target=tmp/"movie.mp4"
     run("ffmpeg","-nostdin","-y","-v","error","-i",str(original),"-map","0:v:0","-map","0:a:0","-vf","scale=640:360:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:360:(ow-iw)/2:(oh-ih)/2,fps=25","-c:v","libx264","-profile:v","baseline","-level","3.0","-pix_fmt","yuv420p","-preset","veryfast","-crf","25","-maxrate","400k","-bufsize","800k","-af","loudnorm=I=-19:TP=-3:LRA=7","-c:a","aac","-ar","44100","-ac","2","-b:a","80k","-metadata:s:a:0","language=por","-movflags","+faststart",str(target),timeout=240)
     meta=json.loads(run("ffprobe","-v","error","-show_streams","-show_format","-of","json",str(target),timeout=25))
