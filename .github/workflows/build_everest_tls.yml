@@ -30,5 +30,5 @@ jobs:
           file everest-fetch-armv7
       - name: Publish versioned helper
         run: |
-          gh release view everest-tools-v2-dns >/dev/null 2>&1 || gh release create everest-tools-v2-dns --title "Everest HTTPS helper" --notes "Static ARMv7 TLS client restricted to NASC public feeds" --latest=false
-          gh release upload everest-tools-v2-dns everest-fetch-armv7 everest-fetch-armv7.sha256 --clobber
+          gh release view everest-tools-v3-hls >/dev/null 2>&1 || gh release create everest-tools-v3-hls --title "Everest HTTPS helper" --notes "Static ARMv7 TLS client restricted to NASC public feeds" --latest=false
+          gh release upload everest-tools-v3-hls everest-fetch-armv7 everest-fetch-armv7.sha256 --clobber
