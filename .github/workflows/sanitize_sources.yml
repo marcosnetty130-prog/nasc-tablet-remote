@@ -24,8 +24,12 @@ jobs:
           persist-credentials: false
       - name: Check dependencies and unit tests
         run: |
-          command -v ffmpeg
-          command -v ffprobe
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
           python scripts/test_sanitize_sources.py
       - name: Validate public sources in isolated network context
         shell: bash
