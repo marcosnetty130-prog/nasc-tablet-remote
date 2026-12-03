@@ -3,7 +3,7 @@
   "status": "ready",
   "storage": "metadata_only",
   "audio_language": "pt",
-  "generated_utc": "2026-12-03T20:38:01.428589+00:00",
+  "generated_utc": "2026-12-03T20:39:41.522664+00:00",
   "items": [
     {
       "id": "cine-033fe7b003c800b814c7",
@@ -19,34 +19,26 @@
       "license_url": "https://creativecommons.org/licenses/by/3.0",
       "author": "Rafa Baronesi",
       "audio_language": "pt-BR",
-      "language_evidence": "Portuguese detected in multiple spoken-audio samples",
+      "language_evidence": "Reviewed creator source, Portuguese spoken-language category and Brazilian Portuguese closed captions",
       "episode": 1,
-      "series": "Oi, Tudo Bem",
-      "language_qa": [
-        [
-          "pt",
-          0.982
-        ],
-        [
-          "pt",
-          0.989
-        ],
-        [
-          "pt",
-          0.962
-        ]
+      "series": "Oi, tudo bem",
+      "source_language_category": [
+        "Category:Videos in Brazilian Portuguese"
       ],
+      "creator_language_evidence": true,
+      "youtube_reviewed": true,
+      "language_qa": "source_metadata_and_captions",
       "source_audio_tag": "eng",
-      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033fe7b003c800b814c7-2aa5fbb8ba6c917ebb2acf5b.mp4",
-      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033fe7b003c800b814c7-2aa5fbb8ba6c917ebb2acf5b.jpg",
+      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033fe7b003c800b814c7-f0d8cc3658fe0bbfb39bd6ba.mp4",
+      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033fe7b003c800b814c7-f0d8cc3658fe0bbfb39bd6ba.jpg",
       "video_codec": "h264",
       "profile": "Constrained Baseline",
       "audio_codec": "aac",
       "width": 640,
       "height": 360,
       "duration": 195.5,
-      "sha256": "2aa5fbb8ba6c917ebb2acf5b0aefb9eaad4f52bd7927d708131ef77a8ed0e3c7",
-      "size_bytes": 6226081,
+      "sha256": "f0d8cc3658fe0bbfb39bd6ba709d17ceeee51698487b48f98bd9dd6a0f0be2fe",
+      "size_bytes": 6226090,
       "validation": "runner_probe",
       "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
     },
@@ -64,34 +56,26 @@
       "license_url": "https://creativecommons.org/licenses/by/3.0",
       "author": "Rafa Baronesi",
       "audio_language": "pt-BR",
-      "language_evidence": "Portuguese detected in multiple spoken-audio samples",
+      "language_evidence": "Reviewed creator source, Portuguese spoken-language category and Brazilian Portuguese closed captions",
       "episode": 2,
-      "series": "Oi, Tudo bem",
-      "language_qa": [
-        [
-          "pt",
-          0.98
-        ],
-        [
-          "pt",
-          0.97
-        ],
-        [
-          "pt",
-          0.989
-        ]
+      "series": "Oi, tudo bem",
+      "source_language_category": [
+        "Category:Videos in Brazilian Portuguese"
       ],
+      "creator_language_evidence": true,
+      "youtube_reviewed": true,
+      "language_qa": "source_metadata_and_captions",
       "source_audio_tag": "eng",
-      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-a520b684decc7d68e257-a56497a558f7f134bb53c90b.mp4",
-      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-a520b684decc7d68e257-a56497a558f7f134bb53c90b.jpg",
+      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-a520b684decc7d68e257-78f9961b017f06a47aba658f.mp4",
+      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-a520b684decc7d68e257-78f9961b017f06a47aba658f.jpg",
       "video_codec": "h264",
       "profile": "Constrained Baseline",
       "audio_codec": "aac",
       "width": 640,
       "height": 360,
       "duration": 195.06,
-      "sha256": "a56497a558f7f134bb53c90bdcaddd11e180e024c84fd3f55c4a12dbc00a31a2",
-      "size_bytes": 6486714,
+      "sha256": "78f9961b017f06a47aba658f746c7a8dcca390a2ce13ddb9ad61c7377fad2bd6",
+      "size_bytes": 6486730,
       "validation": "runner_probe",
       "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
     },
@@ -109,32 +93,24 @@
       "license_url": "https://creativecommons.org/licenses/by/3.0",
       "author": "Rafa Baronesi",
       "audio_language": "pt-BR",
-      "language_evidence": "Portuguese detected in multiple spoken-audio samples",
-      "language_qa": [
-        [
-          "pt",
-          0.992
-        ],
-        [
-          "pt",
-          0.99
-        ],
-        [
-          "pt",
-          0.992
-        ]
+      "language_evidence": "Reviewed creator source, Portuguese spoken-language category and Brazilian Portuguese closed captions",
+      "source_language_category": [
+        "Category:Videos in Brazilian Portuguese"
       ],
+      "creator_language_evidence": true,
+      "youtube_reviewed": true,
+      "language_qa": "source_metadata_and_captions",
       "source_audio_tag": "eng",
-      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-b156c16a72d43aa0eee0-2ea16b547519d6369e5f929c.mp4",
-      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-b156c16a72d43aa0eee0-2ea16b547519d6369e5f929c.jpg",
+      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-b156c16a72d43aa0eee0-642bf0301ec3b8a754d28047.mp4",
+      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-b156c16a72d43aa0eee0-642bf0301ec3b8a754d28047.jpg",
       "video_codec": "h264",
       "profile": "Constrained Baseline",
       "audio_codec": "aac",
       "width": 640,
       "height": 360,
       "duration": 38.27,
-      "sha256": "2ea16b547519d6369e5f929c81f9dc8eccba39dbe651d9625a44c404a7a6ba9c",
-      "size_bytes": 2223544,
+      "sha256": "642bf0301ec3b8a754d28047eecf89d5124411c5218540444197def130d883d1",
+      "size_bytes": 2224159,
       "validation": "runner_probe",
       "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
     }
