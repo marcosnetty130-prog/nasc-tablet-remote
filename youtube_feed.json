@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "ready",
-  "generated_utc": "2026-12-03T21:50:06.334197+00:00",
-  "input_hash": "0cebf3a581d2362cf84a3b3da15004f4237d930334c3182d248a051c9c42a3c4",
+  "generated_utc": "2026-12-03T22:21:16.480059+00:00",
+  "input_hash": "80c5c9a524ecf9de2331978079a44597d3d70720c1239beb975cb28914d1cb57",
   "items": [
     {
       "videoId": "SiZqwW8vy3o",
@@ -26,15 +26,15 @@
       "profile": "Constrained Baseline",
       "audio_codec": "aac",
       "duration": 195.51,
-      "sha256": "02f512ceaa9977f09dd2688e35ff13c6b5ec526246163d74038511cde95d7099",
-      "size_bytes": 6204619,
-      "asset": "nasc-02f512ceaa9977f09dd2688e.mp4",
-      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-02f512ceaa9977f09dd2688e.mp4",
-      "poster_asset": "nasc-02f512ceaa9977f09dd2688e.jpg",
-      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-02f512ceaa9977f09dd2688e.jpg",
+      "sha256": "6521010ef0ac1f7f58196200ea4d9a4afc56ac61ed2bd06f872fb74bdb4c49be",
+      "size_bytes": 6204228,
+      "asset": "nasc-6521010ef0ac1f7f58196200.mp4",
+      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-6521010ef0ac1f7f58196200.mp4",
+      "poster_asset": "nasc-6521010ef0ac1f7f58196200.jpg",
+      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-6521010ef0ac1f7f58196200.jpg",
       "qa": "runner_probe_audio_video_poster",
-      "poster_sha256": "ce8fd03b6154efccb15af97036a87014346b87b0fc41ce538341985e541b0cf8",
-      "poster_size_bytes": 5422
+      "poster_sha256": "9a7036734abb3c761f2e8b56ccfdb310dd6abc5ddec572a8158c6ceedfe2869a",
+      "poster_size_bytes": 5434
     },
     {
       "videoId": "JqNG4m1isvE",
@@ -58,12 +58,12 @@
       "profile": "Constrained Baseline",
       "audio_codec": "aac",
       "duration": 195.11,
-      "sha256": "1038300416ae0245f388265b94bbba0539dec0dce0b218e8efb5b4e58c7ddcd8",
-      "size_bytes": 6486714,
-      "asset": "nasc-1038300416ae0245f388265b.mp4",
-      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-1038300416ae0245f388265b.mp4",
-      "poster_asset": "nasc-1038300416ae0245f388265b.jpg",
-      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-1038300416ae0245f388265b.jpg",
+      "sha256": "b504a5f9079fad6025baef801eee93a42725a7cd162472b4fee0f30d25b38554",
+      "size_bytes": 6486730,
+      "asset": "nasc-b504a5f9079fad6025baef80.mp4",
+      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-b504a5f9079fad6025baef80.mp4",
+      "poster_asset": "nasc-b504a5f9079fad6025baef80.jpg",
+      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-b504a5f9079fad6025baef80.jpg",
       "qa": "runner_probe_audio_video_poster",
       "poster_sha256": "f74965d893e379b03bdb69c0ace772fe1cabf098e83780fbf9fd136a32085163",
       "poster_size_bytes": 5303
@@ -90,15 +90,15 @@
       "profile": "Constrained Baseline",
       "audio_codec": "aac",
       "duration": 38.31,
-      "sha256": "b66150246f143757d31b2d9052881d5760d40cb7987a80f0028ca8d95777124c",
-      "size_bytes": 1650200,
-      "asset": "nasc-b66150246f143757d31b2d90.mp4",
-      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-b66150246f143757d31b2d90.mp4",
-      "poster_asset": "nasc-b66150246f143757d31b2d90.jpg",
-      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-b66150246f143757d31b2d90.jpg",
+      "sha256": "67a8a8f8b5a84ac961d394e2c9b4d8d61c50d63a0cb6f2924ba43477bc6f301d",
+      "size_bytes": 1651431,
+      "asset": "nasc-67a8a8f8b5a84ac961d394e2.mp4",
+      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-67a8a8f8b5a84ac961d394e2.mp4",
+      "poster_asset": "nasc-67a8a8f8b5a84ac961d394e2.jpg",
+      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-67a8a8f8b5a84ac961d394e2.jpg",
       "qa": "runner_probe_audio_video_poster",
-      "poster_sha256": "7d8ae59b29ae43e60680380dc4edd49598c8b350e0f980f03d7c961b280abc34",
-      "poster_size_bytes": 10889
+      "poster_sha256": "6d64e808c15b132a132c0e2ed48bf300a695869032341ad66ea69ebc216fded3",
+      "poster_size_bytes": 10848
     }
   ],
   "movies": []
