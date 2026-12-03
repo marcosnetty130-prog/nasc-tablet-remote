@@ -1,91 +1,69 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T21:32:51.718088+00:00",
-  "status": "ready",
-  "items": [
-    {
-      "id": "everest_folgers_11",
-      "title": "Folgers Coffee Commercial #11",
-      "source": "authorized_archive",
-      "license": "Public Domain",
-      "rights_reference": "https://archive.org/details/folgers_11",
-      "category": "Documentários",
-      "description": "",
-      "width": 640,
-      "height": 360,
-      "video_codec": "h264",
-      "profile": "Constrained Baseline",
-      "audio_codec": "aac",
-      "audio_sample_rate": 44100,
-      "duration": 60.6,
-      "sha256": "208536c2381d05d34eacf277ae30ee84d1ce23368c4a6745701920c088f6a958",
-      "size_bytes": 2623747,
-      "asset": "nasc-208536c2381d05d34eacf277.mp4",
-      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-208536c2381d05d34eacf277.mp4",
-      "poster_asset": "nasc-208536c2381d05d34eacf277.jpg",
-      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-208536c2381d05d34eacf277.jpg",
-      "poster_sha256": "837f23f651e445c5bfd84556f057d3ba90f6bae8bf695ee4bbb9c1a66adc8b76",
-      "poster_size_bytes": 6646,
-      "qa": "public_asset_hash_audio_video_poster",
-      "url360": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-208536c2381d05d34eacf277.mp4",
-      "validation": "last_known_good"
-    },
-    {
-      "id": "everest_gilbert_slot_racers",
-      "title": "Gilbert Slot Car Racers Commercial",
-      "source": "authorized_archive",
-      "license": "Public Domain",
-      "rights_reference": "https://archive.org/details/gilbert_slot_racers",
-      "category": "Documentários",
-      "description": "",
-      "width": 640,
-      "height": 360,
-      "video_codec": "h264",
-      "profile": "Constrained Baseline",
-      "audio_codec": "aac",
-      "audio_sample_rate": 44100,
-      "duration": 61.83,
-      "sha256": "82b2c1d165442545107d121529c3f5b679d04039615b87fc53e32e80a47a34b6",
-      "size_bytes": 2589635,
-      "asset": "nasc-82b2c1d165442545107d1215.mp4",
-      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-82b2c1d165442545107d1215.mp4",
-      "poster_asset": "nasc-82b2c1d165442545107d1215.jpg",
-      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-82b2c1d165442545107d1215.jpg",
-      "poster_sha256": "a2dc03feea35dda0d68e077c32208a5f9d53c2ca3966f4940f3ee7ff4e01cd8c",
-      "poster_size_bytes": 4777,
-      "qa": "public_asset_hash_audio_video_poster",
-      "url360": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-82b2c1d165442545107d1215.mp4",
-      "validation": "last_known_good"
-    },
-    {
-      "id": "everest_news_parade_of_1945",
-      "title": "News Parade of 1945",
-      "source": "authorized_archive",
-      "license": "Public Domain",
-      "rights_reference": "https://archive.org/details/news_parade_of_1945",
-      "category": "Documentários",
-      "description": "0557   PA8076   News Parade of 1945   35mm nitrate",
-      "width": 640,
-      "height": 360,
-      "video_codec": "h264",
-      "profile": "Constrained Baseline",
-      "audio_codec": "aac",
-      "audio_sample_rate": 44100,
-      "duration": 164.2,
-      "sha256": "5f80b3ca7260c9e34bca743c568fa210980a957c0a9449b005f1c699903656e2",
-      "size_bytes": 7086434,
-      "asset": "nasc-5f80b3ca7260c9e34bca743c.mp4",
-      "stream_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-5f80b3ca7260c9e34bca743c.mp4",
-      "poster_asset": "nasc-5f80b3ca7260c9e34bca743c.jpg",
-      "poster": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-5f80b3ca7260c9e34bca743c.jpg",
-      "poster_sha256": "70f5f9bf112f21b22c54b15296ef48fb4dc5628913b5444daa291026cd4bf902",
-      "poster_size_bytes": 7957,
-      "qa": "public_asset_hash_audio_video_poster",
-      "url360": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/nasc-5f80b3ca7260c9e34bca743c.mp4",
-      "validation": "last_known_good"
-    }
-  ],
+  "generated_utc": "2026-12-03T21:36:48.852551+00:00",
+  "status": "no_compatible_sources",
+  "items": [],
   "rejected": [
+    {
+      "id": "custom_78f779a4461908a288ce",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_bb4e9c46deb491c2f4df",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_79ab5a02543a22424962",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_aa6a362772766270d017",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_52b06a4c420321cf9033",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_0e8ae8bc3e9b2e8452b7",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_909531621ae2b4ae0db8",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_b31edfae54a737204818",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_9b02164955f6122a70fc",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_fb09f047cb60c6d67f19",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_dddf421888e16133bc74",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_bea3a9b67d28c328e682",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_c83d7c50e6ba4a3eb72e",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_3090a2921c30c0987caf",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_3a1650f07eda0ca6e589",
+      "reason": "CalledProcessError"
+    },
     {
       "id": "everest_safety_in_offices",
       "reason": "not_baseline_360p_aac"
@@ -153,10 +131,6 @@
     {
       "id": "everest_ShowEmth1954",
       "reason": "not_baseline_360p_aac"
-    },
-    {
-      "id": "custom_8e50b4d1076f1f7e7486",
-      "reason": "CalledProcessError"
     }
   ]
 }
