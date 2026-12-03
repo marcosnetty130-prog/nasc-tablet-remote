@@ -1,5 +1,5 @@
 package main
-import ("context";"crypto/tls";"crypto/x509";"crypto/sha256";"encoding/hex";"encoding/json";"path/filepath";"sync";"strconv";"errors";"fmt";"io";"net";"net/http";"net/url";"os";"os/exec";"strings";"regexp";"time")
+import ("bufio";"context";"crypto/tls";"crypto/x509";"crypto/sha256";"encoding/hex";"encoding/json";"path/filepath";"sync";"strconv";"errors";"fmt";"io";"net";"net/http";"net/url";"os";"os/exec";"strings";"regexp";"time")
 const base="https://raw.githubusercontent.com/marcosnetty130-prog/nasc-tablet-remote/main/"
 const rel="https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/yt-cache-latest/"
 var asset=regexp.MustCompile("^nasc-[a-f0-9]{24}\\.mp4$")
@@ -53,8 +53,8 @@ func fetch()error{
  if mode=="serve"{return serve(ca,dst)}
  var src string;var max int64=262144
  if regexp.MustCompile("^episodes-[0-9]{1,8}$").MatchString(mode){src="https://api.tvmaze.com/shows/"+strings.TrimPrefix(mode,"episodes-")+"/episodes";max=2*1024*1024}
- if src==""{switch mode{case "youtube":src=base+"youtube_feed.json";case "channels":src=base+"channels_validated.json";case "movies":src=base+"cine_catalog.json";case "index_movies":src=base+"discovery_movies.jsonl";max=2*1024*1024;case "index_series":src=base+"discovery_series.jsonl";max=2*1024*1024;default:if !asset.MatchString(mode){return errors.New("invalid mode")};src=rel+mode;max=8*1024*1024}}
- if mode=="movies"||mode=="channels"||mode=="youtube"||mode=="index_movies"||mode=="index_series"{src+="?refresh="+strconv.FormatInt(time.Now().Unix()/60,10)}
+ if src==""{switch mode{case "youtube":src=base+"youtube_feed.json";case "channels":src=base+"channels_validated.json";case "movies":src=base+"cine_catalog.json";case "cine_playable":src=base+"cine_catalog_playable.jsonl";max=4*1024*1024;case "index_movies":src=base+"discovery_movies.jsonl";max=2*1024*1024;case "index_series":src=base+"discovery_series.jsonl";max=2*1024*1024;default:if !asset.MatchString(mode){return errors.New("invalid mode")};src=rel+mode;max=8*1024*1024}}
+ if mode=="movies"||mode=="channels"||mode=="youtube"||mode=="index_movies"||mode=="index_series"||mode=="cine_playable"{src+="?refresh="+strconv.FormatInt(time.Now().Unix()/60,10)}
  c,err:=client(ca);if err!=nil{return err}
  req,err:=http.NewRequestWithContext(context.Background(),"GET",src,nil);if err!=nil{return err};req.Header.Set("User-Agent","NASC-Everest-Bridge/2");req.Header.Set("Cache-Control","no-cache");req.Header.Set("Pragma","no-cache")
  resp,err:=c.Do(req);if err!=nil{if ue,ok:=err.(*url.Error);ok{return fmt.Errorf("HTTPS request failed: %v",ue.Err)};return errors.New("HTTPS request failed")};defer resp.Body.Close();if resp.StatusCode!=200{return fmt.Errorf("HTTP_%d",resp.StatusCode)}
@@ -183,6 +183,19 @@ func(p *proxy) cine(w http.ResponseWriter,r *http.Request){
  if json.Unmarshal(b,&feed)!=nil{http.NotFound(w,r);return}
  src:="";direct:=false
  for _,i:=range feed.Items{if i.ID==id{if i.Direct&&i.Validation=="runner_probe"{direct=true}else if !cineID.MatchString(id)||i.License==""{continue};src=i.Origin;if poster{src=i.Poster};break}}
+ // Scan the complete playable index only when the legacy window does not contain the selected ID.
+ if src==""{
+  f,err:=os.Open(filepath.Join(p.dir,"cine_playable.jsonl"));if err==nil{
+   info,statErr:=f.Stat()
+   if statErr==nil&&info.Size()<=4*1024*1024{
+    scanner:=bufio.NewScanner(f);scanner.Buffer(make([]byte,4096),32768)
+    for scanner.Scan(){
+     var x struct{ID string `json:"id"`;Origin string `json:"origin_url"`;Poster string `json:"poster_origin"`;Direct bool `json:"direct_stream"`;Validation string `json:"validation"`}
+     if json.Unmarshal(scanner.Bytes(),&x)==nil&&x.ID==id&&x.Direct&&x.Validation=="runner_probe"{direct=true;src=x.Origin;if poster{src=x.Poster};break}
+    }
+   };f.Close()
+  }
+ }
  ext:=".mp4";if poster{ext=".jpg"}
  if direct{u,e:=url.Parse(src);if e!=nil||!allowed(u){http.NotFound(w,r);return}}else{
   prefix:=cineRelease+id+"-";if !strings.HasPrefix(src,prefix)||!regexp.MustCompile("^[a-f0-9]{24}"+regexp.QuoteMeta(ext)+"$").MatchString(strings.TrimPrefix(src,prefix)){http.NotFound(w,r);return}
