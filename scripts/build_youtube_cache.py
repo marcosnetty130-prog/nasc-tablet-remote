@@ -65,7 +65,7 @@ with TemporaryDirectory() as tmp:
         except Exception as exc:print("SOURCE_FAILED",vid,type(exc).__name__)
     # Discover real videos originally posted to YouTube via independently reviewed Commons licenses.
     # Commons is the authorized source of media bytes; no unrestricted YouTube reposting.
-    from discover_cine_pt import discover,api,req
+    from discover_youtube_reviewed import discover,api,req
     cfg=json.loads(Path("config.json").read_text(encoding="utf-8"))
     candidates=list(discover(cfg))
     print("REVIEWED_YOUTUBE_CANDIDATES",len(candidates),flush=True)

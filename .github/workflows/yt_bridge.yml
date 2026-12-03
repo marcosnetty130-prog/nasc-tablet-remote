@@ -7,12 +7,12 @@ on:
     paths:
       - '.github/workflows/yt_bridge.yml'
       - 'scripts/build_youtube_cache.py'
+      - 'scripts/discover_youtube_reviewed.py'
       - 'scripts/validate_catalog.py'
       - 'scripts/verify_release_assets.py'
       - 'authorized_youtube.json'
       - 'movies.json'
       - 'minhas_fontes_cine.txt'
-      - 'cine_catalog.json'
 permissions:
   contents: write
 concurrency:
