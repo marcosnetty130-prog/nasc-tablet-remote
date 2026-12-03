@@ -30,5 +30,6 @@ jobs:
           file everest-fetch-armv7
       - name: Publish versioned helper
         run: |
-          gh release view everest-tools-v4-stagefright >/dev/null 2>&1 || gh release create everest-tools-v4-stagefright --title "Everest HTTPS helper" --notes "Static ARMv7 TLS client restricted to NASC public feeds" --latest=false
-          gh release upload everest-tools-v4-stagefright everest-fetch-armv7 everest-fetch-armv7.sha256 --clobber
+          TAG="everest-stream-${GITHUB_SHA:0:12}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Everest HTTPS helper" --notes "Static ARMv7 TLS client restricted to NASC public feeds" --latest=false
+          gh release upload "$TAG" everest-fetch-armv7 everest-fetch-armv7.sha256 --clobber
