@@ -16,13 +16,32 @@ func publicIP(ip net.IP)bool {
  for _,s:=range specialCIDRs{_,n,_:=net.ParseCIDR(s);if n.Contains(ip){return false}}
  return true
 }
-func publicDial(resolver *net.Resolver)func(context.Context,string,string)(net.Conn,error){
+func dohLookup(ctx context.Context,roots *x509.CertPool,host string)([]net.IPAddr,error){
+ if net.ParseIP(host)!=nil{return []net.IPAddr{{IP:net.ParseIP(host)}},nil}
+ if len(host)>253||!regexp.MustCompile("^[A-Za-z0-9.-]+$").MatchString(host){return nil,errors.New("invalid hostname")}
+ for _,provider:=range []struct{ip,name,path string}{{"1.1.1.1","cloudflare-dns.com","/dns-query"},{"8.8.8.8","dns.google","/resolve"}}{
+  t:=&http.Transport{Proxy:nil,TLSClientConfig:&tls.Config{RootCAs:roots,ServerName:provider.name,MinVersion:tls.VersionTLS12},DisableKeepAlives:true,DialContext:func(c context.Context,n,a string)(net.Conn,error){return (&net.Dialer{Timeout:4*time.Second}).DialContext(c,"tcp",net.JoinHostPort(provider.ip,"443"))}}
+  c:=&http.Client{Transport:t,Timeout:5*time.Second,CheckRedirect:func(r *http.Request,via []*http.Request)error{return errors.New("DoH redirect")}}
+  q:=url.Values{"name":[]string{host},"type":[]string{"A"}}
+  req,e:=http.NewRequestWithContext(ctx,"GET","https://"+provider.name+provider.path+"?"+q.Encode(),nil);if e!=nil{continue};req.Header.Set("Accept","application/dns-json")
+  resp,e:=c.Do(req);if e!=nil{t.CloseIdleConnections();continue}
+  raw,e:=io.ReadAll(io.LimitReader(resp.Body,65537));resp.Body.Close();t.CloseIdleConnections()
+  if e!=nil||resp.StatusCode!=200||len(raw)>65536{continue}
+  var answer struct{Status int;Answer []struct{Type int;Data string}}
+  if json.Unmarshal(raw,&answer)!=nil||answer.Status!=0{continue}
+  out:=[]net.IPAddr{}
+  for _,a:=range answer.Answer{if a.Type==1{ip:=net.ParseIP(a.Data);if !publicIP(ip){return nil,errors.New("nonpublic DoH result")};out=append(out,net.IPAddr{IP:ip})}}
+  if len(out)>0{return out,nil}
+ }
+ return nil,errors.New("DNS unavailable")
+}
+func publicDial(resolver *net.Resolver,roots *x509.CertPool)func(context.Context,string,string)(net.Conn,error){
  return func(ctx context.Context,network,address string)(net.Conn,error){
   host,port,e:=net.SplitHostPort(address);if e!=nil||(port!="80"&&port!="443"){return nil,errors.New("invalid destination")}
-  ips,e:=resolver.LookupIPAddr(ctx,host);if e!=nil{return nil,e}
+  dnsCtx,cancel:=context.WithTimeout(ctx,3*time.Second);ips,e:=resolver.LookupIPAddr(dnsCtx,host);cancel();if e!=nil||len(ips)==0{ips,e=dohLookup(ctx,roots,host);if e!=nil{return nil,e}}
   if len(ips)==0{return nil,errors.New("no public DNS result")}
   for _,v:=range ips{if !publicIP(v.IP){return nil,errors.New("nonpublic destination")}}
-  d:=&net.Dialer{Timeout:6*time.Second};var last error
+  d:=&net.Dialer{Timeout:10*time.Second};var last error
   for _,v:=range ips{conn,e:=d.DialContext(ctx,network,net.JoinHostPort(v.IP.String(),port));if e==nil{return conn,nil};last=e}
   return nil,last
  }
@@ -64,7 +83,7 @@ func mergeMovies(c *http.Client,dst string)error{
 }
 func client(ca string)(*http.Client,error){
  raw,err:=os.ReadFile(ca);if err!=nil{return nil,err};roots:=x509.NewCertPool();if !roots.AppendCertsFromPEM(raw){return nil,errors.New("no trust roots")}
- dns:=[]string{};for _,key:=range []string{"net.dns1","net.dns2","dhcp.wlan0.dns1","dhcp.wlan0.dns2"}{b,_:=exec.Command("/system/bin/getprop",key).Output();v:=strings.TrimSpace(string(b));if net.ParseIP(v)!=nil{dns=append(dns,v)}};if len(dns)==0{return nil,errors.New("Android DNS unavailable")};resolver:=&net.Resolver{PreferGo:true,Dial:func(ctx context.Context,network,address string)(net.Conn,error){var last error;for _,server:=range dns{conn,e:=(&net.Dialer{Timeout:3*time.Second}).DialContext(ctx,network,net.JoinHostPort(server,"53"));if e==nil{return conn,nil};last=e};return nil,last}};tr:=&http.Transport{Proxy:nil,DialContext:publicDial(resolver),TLSClientConfig:&tls.Config{RootCAs:roots,MinVersion:tls.VersionTLS12},TLSHandshakeTimeout:8*time.Second,ResponseHeaderTimeout:10*time.Second,DisableKeepAlives:true}
+ dns:=[]string{};for _,key:=range []string{"net.dns1","net.dns2","dhcp.wlan0.dns1","dhcp.wlan0.dns2"}{b,_:=exec.Command("/system/bin/getprop",key).Output();v:=strings.TrimSpace(string(b));if net.ParseIP(v)!=nil{dns=append(dns,v)}};resolver:=&net.Resolver{PreferGo:true,Dial:func(ctx context.Context,network,address string)(net.Conn,error){var last error;for _,server:=range dns{conn,e:=(&net.Dialer{Timeout:3*time.Second}).DialContext(ctx,network,net.JoinHostPort(server,"53"));if e==nil{return conn,nil};last=e};return nil,last}};tr:=&http.Transport{Proxy:nil,DialContext:publicDial(resolver,roots),TLSClientConfig:&tls.Config{RootCAs:roots,MinVersion:tls.VersionTLS12},TLSHandshakeTimeout:8*time.Second,ResponseHeaderTimeout:10*time.Second,DisableKeepAlives:true}
  c:=&http.Client{Transport:tr,Timeout:45*time.Second,CheckRedirect:func(r *http.Request,via []*http.Request)error{if len(via)>=5||!allowed(r.URL){return errors.New("redirect rejected")};return nil}}
 
  return c,nil
