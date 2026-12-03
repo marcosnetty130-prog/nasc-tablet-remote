@@ -37,7 +37,7 @@ func serve(ca,dir string)error{
  c,e:=client(ca);if e!=nil{return e}
  p:=&proxy{c:c,dir:dir,refs:map[string]itemRef{},sem:make(chan struct{},3)}
  h:=&http.Server{Addr:"127.0.0.1:8081",Handler:p,ReadHeaderTimeout:5*time.Second,WriteTimeout:40*time.Second,IdleTimeout:5*time.Second,MaxHeaderBytes:8192}
- return h.ListenAndServe()
+ go func(){for{time.Sleep(10*time.Second);if os.Getppid()==1{os.Exit(0)}}}();return h.ListenAndServe()
 }
 func (p *proxy) enabled()bool{
  b,e:=os.ReadFile(filepath.Join(p.dir,"channels.json"));if e!=nil||len(b)>262144{return false}
@@ -52,7 +52,7 @@ func (p *proxy) add(u string)(string,error){
  now:=time.Now();for k,v:=range p.refs{if v.until.Before(now){delete(p.refs,k)}}
  if len(p.refs)>=512{for k:=range p.refs{delete(p.refs,k);break}}
  p.refs[id]=itemRef{u,now.Add(3*time.Minute)}
- return "/s/"+id,nil
+ ext:=".ts";if strings.HasSuffix(x.Path,".m3u8"){ext=".m3u8"}else if strings.HasSuffix(x.Path,".key"){ext=".key"};return "http://127.0.0.1:8081/s/"+id+ext,nil
 }
 func (p *proxy) lookup(id string)string{p.mu.Lock();defer p.mu.Unlock();v,ok:=p.refs[id];if !ok||v.until.Before(time.Now()){return ""};return v.u}
 var uriAttr=regexp.MustCompile(`URI="([^"]+)"`)
@@ -68,7 +68,7 @@ func (p *proxy) playlist(raw string,baseURL *url.URL)(string,error){
  }
  if !strings.Contains(raw,"#EXTM3U"){return "",errors.New("invalid HLS")}
  for i,line:=range lines{
-  line=strings.TrimSpace(line);if line==""{continue}
+  line=strings.TrimSpace(line);if line==""{continue};if strings.HasPrefix(line,"#EXT-X-VERSION:"){lines[i]="#EXT-X-VERSION:3";continue};if strings.HasPrefix(line,"#EXT-X-PROGRAM-DATE-TIME:")||strings.HasPrefix(line,"#EXT-X-DISCONTINUITY-SEQUENCE:"){lines[i]="";continue};if strings.HasPrefix(line,"#EXT-X-MAP:"){return "",errors.New("fragmented MP4 unsupported")}
   if !strings.HasPrefix(line,"#"){u,e:=baseURL.Parse(line);if e!=nil{return "",e};v,e:=p.add(u.String());if e!=nil{return "",e};lines[i]=v;continue}
   var attrErr error
   lines[i]=uriAttr.ReplaceAllStringFunc(line,func(m string)string{v:=uriAttr.FindStringSubmatch(m);u,e:=baseURL.Parse(v[1]);if e!=nil{attrErr=e;return m};path,e:=p.add(u.String());if e!=nil{attrErr=e;return m};return "URI=\""+path+"\""})
@@ -80,7 +80,7 @@ func (p *proxy) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if r.Method!="GET"&&r.Method!="HEAD"{http.Error(w,"method",405);return}
  select{case p.sem<-struct{}{}:defer func(){<-p.sem}();default:http.Error(w,"busy",503);return}
  src:=""
- if r.URL.Path=="/tv/sbt_news/index.m3u8"&&p.enabled(){src=sbt}else if strings.HasPrefix(r.URL.Path,"/s/"){src=p.lookup(strings.TrimPrefix(r.URL.Path,"/s/"))}
+ if r.URL.Path=="/tv/sbt_news/index.m3u8"&&p.enabled(){src=sbt}else if strings.HasPrefix(r.URL.Path,"/s/"){id:=strings.TrimPrefix(r.URL.Path,"/s/");if dot:=strings.IndexByte(id,'.');dot>=0{id=id[:dot]};src=p.lookup(id)}
  u,e:=url.Parse(src);if src==""||e!=nil||!tvAllowed(u){http.NotFound(w,r);return}
  req,e:=http.NewRequestWithContext(r.Context(),"GET",src,nil);if e!=nil{http.Error(w,"request",502);return}
  req.Header.Set("User-Agent","NASC-Everest/1");if v:=r.Header.Get("Range");v!=""{req.Header.Set("Range",v)}
@@ -90,6 +90,16 @@ func (p *proxy) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if strings.Contains(strings.ToLower(typ),"mpegurl")||strings.HasSuffix(resp.Request.URL.Path,".m3u8")||src==sbt{
   b,e:=io.ReadAll(io.LimitReader(resp.Body,262145));if e!=nil||len(b)>262144{http.Error(w,"playlist size",502);return}
   data,e:=p.playlist(string(b),resp.Request.URL);if e!=nil{http.Error(w,"playlist incompatible",502);return}
+  if strings.Contains(data,"#EXT-X-STREAM-INF:"){
+   var variant string
+   for _,line:=range strings.Split(data,"\n"){if strings.HasPrefix(line,"http://127.0.0.1:8081/s/"){id:=strings.TrimPrefix(line,"http://127.0.0.1:8081/s/");id=strings.Split(id,".")[0];variant=p.lookup(id);break}}
+   if variant==""{http.Error(w,"variant missing",502);return}
+   req2,e:=http.NewRequestWithContext(r.Context(),"GET",variant,nil);if e!=nil{http.Error(w,"variant",502);return}
+   rr,e:=p.c.Do(req2);if e!=nil{http.Error(w,"variant fetch",502);return};defer rr.Body.Close()
+   if rr.StatusCode!=200||!tvAllowed(rr.Request.URL){http.Error(w,"variant upstream",502);return}
+   bb,e:=io.ReadAll(io.LimitReader(rr.Body,262145));if e!=nil||len(bb)>262144{http.Error(w,"variant size",502);return}
+   data,e=p.playlist(string(bb),rr.Request.URL);if e!=nil||strings.Contains(data,"#EXT-X-STREAM-INF:"){http.Error(w,"variant incompatible",502);return}
+  }
   w.Header().Set("Content-Type","application/vnd.apple.mpegurl");w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Length",strconv.Itoa(len(data)));if r.Method=="GET"{io.WriteString(w,data)};return
  }
  if resp.ContentLength>8*1024*1024{http.Error(w,"segment size",502);return}
