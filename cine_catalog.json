@@ -3,7 +3,7 @@
   "status": "ready",
   "storage": "metadata_only",
   "audio_language": "pt",
-  "generated_utc": "2026-12-03T20:44:02.158798+00:00",
+  "generated_utc": "2026-12-03T20:45:08.260323+00:00",
   "items": [
     {
       "id": "cine-033fe7b003c800b814c7",
@@ -137,28 +137,28 @@
       "language_qa": [
         [
           "pt",
-          0.981
-        ],
-        [
-          "pt",
           0.967
         ],
         [
           "pt",
-          0.976
+          0.955
+        ],
+        [
+          "pt",
+          0.98
         ]
       ],
       "source_audio_tag": "eng",
-      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033d26dac14f05a5e9a0-603f456b52147705eba083f8.mp4",
-      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033d26dac14f05a5e9a0-603f456b52147705eba083f8.jpg",
+      "origin_url": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033d26dac14f05a5e9a0-c7557a0cc875c825a0c5f329.mp4",
+      "poster_origin": "https://github.com/marcosnetty130-prog/nasc-tablet-remote/releases/download/cine-pt-stream-v1/cine-033d26dac14f05a5e9a0-c7557a0cc875c825a0c5f329.jpg",
       "video_codec": "h264",
       "profile": "Constrained Baseline",
       "audio_codec": "aac",
       "width": 640,
       "height": 360,
       "duration": 107.63,
-      "sha256": "603f456b52147705eba083f898528b4a1066ab101af9f4548612fc2e208033b4",
-      "size_bytes": 5879303,
+      "sha256": "c7557a0cc875c825a0c5f3295a5c5f012ef635664607b0c3f84e2aaecf0759c8",
+      "size_bytes": 5877899,
       "validation": "runner_probe",
       "changes": "Converted to H.264/AAC 360p; normalized audio; generated preview"
     }
