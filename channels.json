@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "sbt_news",
+      "title": "SBT News",
+      "category": "TV Aberta",
+      "url": "https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8",
+      "source": "public broadcaster stream",
+      "validation": "prior device sample"
+    }
+  ]
+}
