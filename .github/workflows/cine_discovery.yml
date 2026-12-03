@@ -51,7 +51,14 @@ jobs:
               return float(i.get("duration",0) or 0)>=(900 if i.get("category")=="Séries" else 2700) and (i.get("category")!="Séries" or bool(i.get("series")) and isinstance(i.get("season"),int) and isinstance(i.get("episode"),int) and i["episode"]>0) and i.get("validation")=="runner_probe"
           merged={i["id"]:i for i in old["items"] if qualified(i)}
           merged.update({i["id"]:i for i in new["items"] if qualified(i)})
-          new["items"]=list(merged.values())[:60]
+          for i in merged.values():
+              if i.get("category")=="Séries":
+                  name=i.get("series","")
+                  i["series"]="Bonanza" if name.startswith("Bonanza") else "Tate" if name.startswith("Tate") else name
+                  i["title"]=f'{i["series"]} — T{i["season"]:02d}E{i["episode"]:02d}'
+              elif i.get("title")=="Public Domain Movies" and i.get("origin_url","").endswith("/Death_Rides_a_Horse.mp4"):i.update(title="Death Rides a Horse",genres="Faroeste")
+              elif i.get("title")=="ANGEL AND THE BADMAN video quality upgrade":i.update(title="Angel and the Badman",genres="Faroeste")
+          new["items"]=sorted(merged.values(),key=lambda i:(i.get("series",i["title"]).casefold(),i.get("season",0),i.get("episode",0)))[:60]
           if new["items"]:new["status"]="ready"
           p.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n")
           PY
