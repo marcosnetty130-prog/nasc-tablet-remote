@@ -27,7 +27,7 @@ def inspect(doc,series):
   rows=[]
   for f in data.get("files",[]):
    name=str(f.get("name",""));d=number(f.get("length"));w=number(f.get("width"));h=number(f.get("height"))
-   if not name.lower().endswith(".mp4") or d<(900 if series else 2700) or not (0<w<=640 and 0<h<=360):continue
+   if not name.lower().endswith(".mp4") or d<(900 if series else 2700) or not (0<w<=854 and 0<h<=480):continue
    ep=re.search(r"(?i)(.*?)\b(?:S|T)(\d{1,2})\s*E(\d{1,3})\b",title+" "+name)
    if series and not ep:continue
    url="https://archive.org/download/"+urllib.parse.quote(ident,safe="")+"/"+urllib.parse.quote(name,safe="")
@@ -43,10 +43,12 @@ def probe(row):
   j=json.loads(p.stdout);v=next(x for x in j["streams"] if x["codec_type"]=="video");a=next(x for x in j["streams"] if x["codec_type"]=="audio")
   row=dict(row,duration=number(j["format"].get("duration")))
   if not qualifies(row):return None
-  if not (v.get("codec_name")=="h264" and "Baseline" in v.get("profile","") and v.get("pix_fmt")=="yuv420p" and 0<v.get("width",0)<=640 and 0<v.get("height",0)<=360 and a.get("codec_name")=="aac"):return None
+  if not (v.get("codec_name")=="h264" and v.get("profile") in ("Baseline","Constrained Baseline","Main") and v.get("pix_fmt")=="yuv420p" and 0<v.get("width",0)<=854 and 0<v.get("height",0)<=480 and a.get("codec_name") in ("aac","mp3")):return None
+  with urllib.request.urlopen(urllib.request.Request(u,headers={"Range":"bytes=0-1023"}),timeout=8) as response:
+   if response.status!=206 or len(response.read(1025))!=1024:return None
   p=subprocess.run(["ffmpeg","-nostdin","-v","info","-rw_timeout","10000000","-ss","60","-i",u,"-t","4","-vf","blackdetect=d=2:pix_th=0.10","-af","silencedetect=n=-50dB:d=2","-f","null","-"],capture_output=True,text=True,timeout=30,check=True)
   if not re.search(r"frame=\s*[1-9]\d*",p.stderr) or "black_start:" in p.stderr or "silence_start:" in p.stderr:return None
-  return dict(row,width=v["width"],height=v["height"],video_codec="h264",audio_codec="aac",profile=v["profile"],direct_stream=True,validation="runner_probe",playback="verified",audio_language=a.get("tags",{}).get("language","und"))
+  return dict(row,width=v["width"],height=v["height"],video_codec="h264",audio_codec=a["codec_name"],profile=v["profile"],direct_stream=True,validation="runner_probe",playback="verified",audio_language=a.get("tags",{}).get("language","und"))
  except Exception:return None
 def main():
  state=pagination.load()

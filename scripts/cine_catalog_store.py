@@ -21,7 +21,7 @@ def accepted(row):
         if episode and not (str(row.get("series","")).strip() and type(row.get("season")) is int and row["season"]>=0 and type(row.get("episode")) is int and row["episode"]>0):return False
         u=urllib.parse.urlsplit(row.get("origin_url") or row.get("url360") or "")
         if u.scheme not in ("https","http") or not u.hostname or u.username or u.password or u.query or u.fragment or not u.path.lower().endswith(".mp4"):return False
-        return row.get("video_codec")=="h264" and "Baseline" in row.get("profile","") and row.get("audio_codec")=="aac" and 0<int(row["width"])<=640 and 0<int(row["height"])<=360
+        return row.get("video_codec")=="h264" and row.get("profile") in ("Baseline","Constrained Baseline","Main") and row.get("audio_codec") in ("aac","mp3") and 0<int(row["width"])<=854 and 0<int(row["height"])<=480
     except (KeyError,ValueError,TypeError,OverflowError):return False
 def merge(*sources):
     by_url={};ids=set()
@@ -42,7 +42,7 @@ def write(path,data):
 def project(master,prior):
     # Keep working entries available in their existing order; fill spare slots.
     ids={x["id"]:x for x in master}
-    priority=[x for x in master if x.get("priority",0)==100]
+    priority=[x for x in master if x.get("priority",0) in (1,100)]
     priority_ids={x["id"] for x in priority}
     old=priority+[ids[x["id"]] for x in prior["items"] if x["id"] in ids and x["id"] not in priority_ids]
     used={x["id"] for x in old}
@@ -60,7 +60,7 @@ def main():
     prior=load("cine_catalog.json");master=load("cine_catalog_full.json")
     manual=load("movies_validated.json")
     # Only independently validated direct media can enter; never convert metadata into playback claims.
-    manual["items"]=[dict(x,priority=100,source_input="minhas_fontes_cine.txt") for x in manual["items"] if x.get("source")=="manual_public" or x.get("source")=="archive_org"]
+    manual["items"]=[dict(x,priority=1,source_input="minhas_fontes_cine.txt") for x in manual["items"] if x.get("source")=="manual_public" or x.get("source")=="archive_org"]
     if a.mode=="prepare":
         write("cine_catalog.json",payload(merge(manual,master,prior),"discovery_workspace"));return
     rows=merge(manual,master,prior,load(a.result))

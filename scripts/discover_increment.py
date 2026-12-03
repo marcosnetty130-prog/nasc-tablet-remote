@@ -19,7 +19,7 @@ def discover(task):
   out=[]
   for f in j["files"]:
    name=str(f.get("name",""));d=num(f.get("length"));w=num(f.get("width"));h=num(f.get("height"))
-   if not name.lower().endswith(".mp4") or d<(900 if series else 2700) or not (0<w<=640 and 0<h<=480):continue
+   if not name.lower().endswith(".mp4") or d<(900 if series else 2700) or not (0<w<=854 and 0<h<=480):continue
    ep=re.search(r"(?i)(.*?)\b(?:S|T)(\d{1,2})\s*E(\d{1,3})\b",title+" "+name)
    if series and not ep:continue
    u="https://archive.org/download/"+urllib.parse.quote(i,safe="")+"/"+urllib.parse.quote(name,safe="")
@@ -32,14 +32,14 @@ def probe(r):
  u=r["origin_url"]
  try:
   p=sp.run(["ffmpeg","-nostdin","-hide_banner","-rw_timeout","10000000","-ss","60","-i",u,"-t","4","-vf","blackdetect=d=2:pix_th=0.10","-af","silencedetect=n=-50dB:d=2","-f","null","-"],capture_output=True,text=True,errors="replace",timeout=25,check=True)
-  s=p.stderr;t=re.search(r"Duration: (\d+):(\d+):([\d.]+)",s);v=re.search(r"Video: h264 \(([^)]+Baseline)\).*?yuv420p.*?, (\d+)x(\d+)",s)
-  if not t or not v or "Audio: aac" not in s:return None
+  s=p.stderr;t=re.search(r"Duration: (\d+):(\d+):([\d.]+)",s);v=re.search(r"Video: h264 \((Constrained Baseline|Baseline|Main)\).*?yuv420p.*?, (\d+)x(\d+)",s)
+  if not t or not v or not re.search(r"Audio: (aac|mp3)\b",s):return None
   d=int(t[1])*3600+int(t[2])*60+float(t[3]);w,h=map(int,v.groups()[1:])
-  if d<(900 if r["category"]=="Séries" else 2700) or not (0<w<=640 and 0<h<=360):return None
+  if d<(900 if r["category"]=="Séries" else 2700) or not (0<w<=854 and 0<h<=480):return None
   if not re.search(r"frame=\s*[1-9]\d*",s) or "black_start:" in s or "silence_start:" in s:return None
   with urllib.request.urlopen(urllib.request.Request(u,headers={"Range":"bytes=0-1023"}),timeout=8) as response:
    if response.status!=206 or len(response.read(1025))!=1024:return None
-  r.update(duration=d,width=w,height=h,profile=v[1],video_codec="h264",audio_codec="aac",direct_stream=True,validation="runner_probe",playback="verified",validation_method="FFmpeg decoded sample and HTTP 206")
+  r.update(duration=d,width=w,height=h,profile=v[1],video_codec="h264",audio_codec=re.search(r"Audio: (aac|mp3)\b",s)[1],direct_stream=True,validation="runner_probe",playback="verified",validation_method="FFmpeg decoded sample and HTTP 206")
   print("VERIFIED",r["title"],d,flush=True);return r
  except Exception:return None
 
@@ -83,7 +83,7 @@ def main():
    docs=read("https://archive.org/advancedsearch.php?"+params)["response"]["docs"]
   except Exception as e:print("SEARCH_RETRY",key,type(e).__name__,flush=True);continue
   with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:rows=[x for group in pool.map(discover,[(d,series) for d in docs]) for x in group]
-  groups=select_groups(rows,known,24)
+  groups=select_groups(rows,known,32)
   print("INCREMENT",key,page,"documents",len(docs),"works",len(groups),flush=True)
   with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
    for r in pool.map(probe_group,groups):

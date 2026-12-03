@@ -208,8 +208,9 @@ def manual(kind):
                     pname,attrs=pending;name=name or pname;cat=attrs.get("group-title",cat)
                     extra={"poster":attrs.get("tvg-logo",""),"tvg_id":attrs.get("tvg-id",""),"description":attrs.get("description","")}
             else:
-                if len(p) not in (1,3):raise ValueError("invalid line format")
-                url=p[0]
+                if len(p) not in (1,2,3):raise ValueError("invalid line format")
+                if len(p)==2:name,url=p
+                else:url=p[0]
                 if len(p)==3:cat=p[1]+" "+p[2]
                 if urllib.parse.urlsplit(url).hostname=="commons.wikimedia.org" and urllib.parse.urlsplit(url).path.startswith("/wiki/Category:"):
                     audit.append({"line":n,"status":"collection_discovery"});continue
@@ -278,13 +279,17 @@ def probe(row,kind):
             duration=float(d.get("format",{}).get("duration",0))
             if not __import__("math").isfinite(duration) or duration<(900 if row.get("category")=="Séries" else 2700):return None,"duration_below_cinema_minimum"
             if row.get("category")=="Séries" and not (row.get("series") and isinstance(row.get("season"),int) and isinstance(row.get("episode"),int) and row["episode"]>0):return None,"episode_hierarchy_missing"
-        if not (v.get("codec_name")=="h264" and "Baseline" in v.get("profile","") and v.get("width",9999)<=640 and v.get("height",9999)<=360 and v.get("pix_fmt")=="yuv420p" and a.get("codec_name")=="aac"):return None,"not_baseline_360p_aac"
+        if kind=="movies":
+            codec_ok=(v.get("profile") in ("Baseline","Constrained Baseline","Main") and 0<v.get("width",9999)<=854 and 0<v.get("height",9999)<=480 and a.get("codec_name") in ("aac","mp3"))
+        else:
+            codec_ok=("Baseline" in v.get("profile","") and 0<v.get("width",9999)<=640 and 0<v.get("height",9999)<=360 and a.get("codec_name")=="aac")
+        if not (v.get("codec_name")=="h264" and v.get("pix_fmt")=="yuv420p" and codec_ok):return None,"incompatible_native_codec"
         q=subprocess.run(["ffmpeg","-nostdin","-v","info","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","5000000","-i",url,"-t","4","-vf","blackdetect=d=2:pix_th=0.10","-af","silencedetect=n=-50dB:d=2","-f","null","-"],capture_output=True,text=True,timeout=18,check=True)
         if "black_start:" in q.stderr or "silence_start:" in q.stderr:return None,"black_or_silent_sample"
         w,h=int(v["width"]),int(v["height"])
         if w<=0 or h<=0 or not 0.2<=w/h<=5:return None,"invalid_aspect_ratio"
         if not re.search(r"frame=\s*[1-9]\d*",q.stderr):return None,"no_decoded_frames"
-        x=dict(row,validation="runner_probe",width=w,height=h,profile=v["profile"],video_codec="h264",audio_codec="aac",audio_sample_rate=a.get("sample_rate"))
+        x=dict(row,validation="runner_probe",width=w,height=h,profile=v["profile"],video_codec="h264",audio_codec=a["codec_name"],audio_sample_rate=a.get("sample_rate"))
         if kind=="channels":x["selected_url"]=url
         else:x[key]=url;x["duration"]=duration
         x["display_aspect_ratio"]=v.get("display_aspect_ratio","")

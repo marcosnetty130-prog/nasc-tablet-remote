@@ -17,6 +17,9 @@ class TestStore(unittest.TestCase):
  def test_size(self):
   rows=[dict(film(i),description="x"*10000) for i in range(100)]
   self.assertLessEqual(len(encoded(payload(project(rows,{"items":[]}),"legacy_device_window"))),DEVICE_BYTES)
+ def test_main_480_mp3(self):self.assertTrue(accepted(dict(film(1),profile="Main",width=854,height=480,audio_codec="mp3")))
+ def test_reject_high(self):self.assertFalse(accepted(dict(film(1),profile="High")))
+ def test_manual_priority(self):self.assertEqual(project([film(1),dict(film(2),priority=1)],{"items":[film(1)]})[0]["id"],"test-2")
  def test_credentials(self):self.assertFalse(accepted(dict(film(1),origin_url="https://example.org/x.mp4?token=secret")))
 class TestCheckpoint(unittest.TestCase):
  def test_independent_collections(self):
