@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "limits": {
+    "tv": 49,
+    "cine": 300
+  },
+  "tv": {
+    "roots": [
+      "https://iptv-org.github.io/iptv/countries/br.m3u",
+      "https://iptv-org.github.io/iptv/languages/por.m3u"
+    ],
+    "publisher_suffixes": [
+      "gov.br",
+      "leg.br",
+      "ebc.com.br",
+      "tvcultura.com.br",
+      "tvcultura.com"
+    ],
+    "priority": [
+      "TV Brasil",
+      "TV Cultura",
+      "Canal Gov",
+      "TV Camara",
+      "TV Senado",
+      "Rede Minas",
+      "TV Ceara",
+      "TVE Bahia",
+      "TV Parana Turismo"
+    ]
+  },
+  "cine": {
+    "search_endpoint": "https://archive.org/advancedsearch.php",
+    "queries": [
+      "mediatype:movies AND collection:feature_films AND (language:por OR language:Portuguese)",
+      "mediatype:movies AND (language:por OR language:Portuguese) AND (subject:\"cinema brasileiro\" OR title:\"faroeste dublado\" OR title:\"classico dublado\")",
+      "mediatype:movies AND (language:por OR language:Portuguese) AND (subject:\"public domain\" OR licenseurl:creativecommons.org)"
+    ],
+    "max_metadata": 45,
+    "license_prefixes": [
+      "https://creativecommons.org/publicdomain/",
+      "https://creativecommons.org/licenses/by/",
+      "https://creativecommons.org/licenses/by-sa/"
+    ]
+  },
+  "policy": {
+    "metadata_only": true,
+    "allow_unknown_duration": false,
+    "require_rights_evidence": true,
+    "streaming_status": "pending_on_demand",
+    "max_concurrent": 1,
+    "cache_bytes": 4000000000
+  }
+}
