@@ -1,1 +1,1 @@
-{"schema":1,"source_sha256":"2aa6ab00f7b5a87471f2da8aa18ae0115cb10ef2517f7a8107df2734089654e1","source_lines":0,"source_audit":[],"candidates":0,"approved":0,"rejected":[],"reason_counts":{}}
+{"schema":1,"source_sha256":"72ef131731c274e386e6ffbfd3e425218f6fa7c75a7e599f044667435897b6ab","source_lines":4,"source_audit":[{"line":11,"status":"http_404","discovered":0},{"line":15,"status":"http_404","discovered":0},{"line":19,"status":"http_404","discovered":0},{"line":23,"status":"http_404","discovered":0}],"candidates":0,"approved":0,"rejected":[],"reason_counts":{}}
