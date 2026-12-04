@@ -25,11 +25,13 @@ def run(base):
     with F.ThreadPoolExecutor(max_workers=3) as pool:
         results=list(pool.map(check,due))
     log=base/"logs/source_health.log";log.parent.mkdir(exist_ok=True)
+    network_outage=bool(results) and all(event in ("dns","timeout","root_error") for event,_ in results)
     if log.exists() and log.stat().st_size>1024*1024:os.replace(log,log.with_suffix(".previous"))
     with log.open("a",encoding="utf-8") as f:
         for src,(event,reason) in zip(due,results):
             sid=src["id"];s=d["sources"][sid];before=s["state"]
-            if event=="root_error":s.update(checked_at=now,reason=reason)
+            if network_outage:s.update(checked_at=now,reason="shared_network_outage: "+reason)
+            elif event=="root_error":s.update(checked_at=now,reason=reason)
             else:s=source_state(s,event,now,reason)
             d["sources"][sid]=s
             f.write(json.dumps({"at":now,"source":sid,"from":before,"to":s["state"],"reason":reason},ensure_ascii=False)+"\n")
