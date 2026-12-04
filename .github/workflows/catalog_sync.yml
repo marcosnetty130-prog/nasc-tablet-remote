@@ -9,6 +9,8 @@ on:
       - 'scripts/validate_catalog.py'
       - 'scripts/tv_health_check.py'
       - 'scripts/test_validate_catalog.py'
+      - 'scripts/tablet_adapter.py'
+      - 'scripts/test_tablet_adapter.py'
       - 'channels.json'
       - 'movies.json'
       - 'sources.json'
@@ -36,7 +38,9 @@ jobs:
           ffmpeg -version
           ffprobe -version
       - name: Catalog unit tests
-        run: python scripts/test_validate_catalog.py
+        run: |
+          python scripts/test_validate_catalog.py
+          python scripts/test_tablet_adapter.py
       - name: Validate public sources in isolated network context
         shell: bash
         run: |
@@ -88,7 +92,8 @@ jobs:
               if name!="quarantine.json" and result["items"]:result["status"]="ready"
               p.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
           PY
-            git add channels_validated.json movies_validated.json quarantine.json
+            python scripts/tablet_adapter.py --native
+            git add channels_validated.json movies_validated.json quarantine.json cine_catalog_full.json cine_catalog.json cine_catalog_playable.jsonl cine_catalog_counts.json
             git diff --cached --quiet && exit 0
             git commit -m "Refresh compatibility checks"
             git push && exit 0

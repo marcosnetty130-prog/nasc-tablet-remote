@@ -21,6 +21,18 @@
   ],
   "movie_sources": [
     {
+      "id": "archive_public_domain",
+      "type": "json",
+      "url": "https://archive.org/advancedsearch.php?q=collection%3Afeature_films%20AND%20mediatype%3Amovies&output=json",
+      "enabled": true,
+      "filters": [],
+      "rights_reference": "https://archive.org/details/feature_films",
+      "description": "Acervo de descoberta; validador verifica licenca declarada por item e arquivo MP4.",
+      "allowed_media_hosts": [
+        "archive.org"
+      ]
+    },
+    {
       "id": "cinemaxx_reference",
       "type": "reference",
       "url": "https://cinemaxx.megaembed.com",
