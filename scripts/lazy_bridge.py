@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 from hls_variant import choose, copy_compatible
 from pathlib import Path
 from aiohttp import web
-from lazy_catalog import resolve, fetch, permitted
+from lazy_catalog import resolve, fetch, permitted, publisher_domains
 from stream_production_rc import Bridge
 class LazyBridge(Bridge):
     def __init__(self,*args,**kwargs):
@@ -42,7 +42,7 @@ class LazyBridge(Bridge):
         if row.get("resolver")=="tv" and ".m3u8" in urlsplit(u).path.lower():
             try:
                 body=await asyncio.wait_for(asyncio.to_thread(fetch,u),8)
-                u=choose(body.decode("utf-8-sig"),u,360,lambda v:permitted(v,self.cfg["tv"]["publisher_suffixes"]))
+                u=choose(body.decode("utf-8-sig"),u,360,lambda v:permitted(v,publisher_domains(self.cfg,row.get("source_id","iptv_org_br"))))
             except Exception:pass
         p=None
         try:
@@ -103,7 +103,10 @@ class LazyBridge(Bridge):
         @web.middleware
         async def health_override(req,handler):
             if req.path=="/health":return await status(req)
-            return await handler(req)
+            try:return await handler(req)
+            except web.HTTPServiceUnavailable as e:
+                if e.text=="busy":raise web.HTTPConflict(text="stream busy")
+                raise
         app.middlewares.append(health_override)
         from youtube_hls import register
         register(app,self)
