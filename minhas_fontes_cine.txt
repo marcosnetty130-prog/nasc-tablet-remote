@@ -21,3 +21,19 @@ https://iptv-org.github.io/iptv/movies.m3u
 # Fonte de Séries (JSON)
 # Estrutura padrão com season/episode.
 https://raw.githubusercontent.com/iptv-org/iptv/master/channels/br.json
+
+# Fonte 1: Agregador Global de Filmes (JSON)
+# Contém filmes recentes e clássicos com links para streams HLS públicos.
+https://raw.githubusercontent.com/iptv-org/iptv/master/index.json
+
+# Fonte 2: Catálogo de Séries Estruturado (JSON)
+# Foco em séries com metadados de temporada/episódio.
+https://raw.githubusercontent.com/Free-TV/IPTV/master/iptv.json
+
+# Fonte 3: Lista M3U de Filmes (Para conversão)
+# Sua IA pode converter este M3U para JSON.
+https://iptv-org.github.io/iptv/movies.m3u
+
+# Fonte 4: Lista M3U de Séries (Para conversão)
+# Contém séries populares e nicho.
+https://iptv-org.github.io/iptv/categories/movies.m3u
