@@ -14,6 +14,10 @@ on:
       - 'scripts/publish_vod.py'
       - 'scripts/test_transcode_vod.py'
       - 'scripts/test_source_translator.py'
+      - 'scripts/poster_optimizer.py'
+      - 'scripts/tmdb_enricher.py'
+      - 'scripts/catalog_artwork.py'
+      - 'scripts/test_artwork.py'
       - '.github/workflows/curate.yml'
 permissions:
   contents: write
@@ -91,6 +95,36 @@ jobs:
             git add cine_catalog_full.json cine_catalog_playable.jsonl cine_catalog.json cine_catalog_counts.json channels_validated.json translator_state.json translator_state_validated.json transcode_state.json transcode_pending.json
             git diff --cached --quiet && exit 0
             git commit -m 'Incremental universal source translation'
+            git push origin HEAD:refs/heads/main && exit 0
+          done
+          exit 1
+      - name: Optimize published artwork and optional TMDB metadata
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check 'Pillow>=10.4,<13'
+          python3 scripts/test_artwork.py
+          python3 scripts/catalog_artwork.py
+      - name: Publish optimized artwork atomically
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage=$(mktemp -d)
+          cp artwork_updates.json "$stage/"
+          if [ -d assets/posters_cache ]; then cp -a assets/posters_cache "$stage/"; fi
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p assets/posters_cache
+            if [ -d "$stage/posters_cache" ]; then cp -n "$stage/posters_cache/"*.jpg assets/posters_cache/ || true; fi
+            python3 scripts/catalog_artwork.py --apply "$stage/artwork_updates.json"
+            git add cine_catalog_full.json cine_catalog.json cine_catalog_playable.jsonl channels_validated.json assets/posters_cache
+            git diff --cached --quiet && exit 0
+            git commit -m 'Optimize Everest catalog artwork'
             git push origin HEAD:refs/heads/main && exit 0
           done
           exit 1
