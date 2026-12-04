@@ -33,3 +33,25 @@ https://iptv-org.github.io/iptv/categories/entertainment.m3u
 # Esta lista é mantida por uma comunidade e contém canais pagos (HBO, Warner, ESPN)
 # via streams HLS de baixa latência.
 https://raw.githubusercontent.com/Free-TV/IPTV/master/iptv.json
+
+# Fonte 1: Lista Mestre Brasil (Abertos + Puros)
+# A base oficial.
+https://iptv-org.github.io/iptv/countries/br.m3u
+
+# Fonte 2: Lista Comunitária Extensa (Nicho e Retransmissões)
+# Esta é a fonte que contém os canais "Todo Mundo Odeia o Chris", "Um Maluco no Pedaço", etc.
+# Eles aparecem como grupos de "Filmes" ou "Séries" com nomes específicos.
+https://raw.githubusercontent.com/Free-TV/IPTV/master/iptv.m3u
+
+# Fonte 3: Lista de Canais de Entretenimento e Desenhos
+# Foco em Cartoon Network, Nickelodeon (retransmissões), Gloob, Gloobinho.
+https://iptv-org.github.io/iptv/categories/entertainment.m3u
+https://iptv-org.github.io/iptv/categories/kids.m3u
+
+# Fonte 4: Lista de Esportes Ao Vivo
+# ESPN, Fox Sports, Premiere (retransmissões).
+https://iptv-org.github.io/iptv/categories/sports.m3u
+
+# Fonte 5: Lista de Notícias e Variedades
+# Record News, SBT News, Band News.
+https://iptv-org.github.io/iptv/categories/news.m3u
