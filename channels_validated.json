@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T23:44:04.234153+00:00",
+  "generated_utc": "2026-12-04T00:55:13.932548+00:00",
   "status": "ready",
   "items": [
     {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "title": "ElyTV (360p)",
-      "category": "entertainment",
+      "id": "custom_92146c9948770127a112",
+      "title": "Classique TV (360p)",
+      "category": "movies",
       "source": "manual_public",
       "description": "",
-      "poster": "https://i.imgur.com/1eHNe91.png",
-      "url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
-      "tvg_id": "ElyTV.br@SD",
+      "poster": "https://i.imgur.com/rHxcraT.png",
+      "url": "https://stmv1.srvif.com/classique/classique/playlist.m3u8",
+      "tvg_id": "ClassiqueTV.br@SD",
       "validation": "runner_probe",
       "width": 640,
       "height": 360,
@@ -19,7 +19,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "44100",
-      "selected_url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+      "selected_url": "https://stmv1.srvif.com/classique/classique/playlist.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "und"
     },
@@ -36,7 +36,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/fda9d967-11e0-4f9b-9ef6-9bfa8886b17e:DLS/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/54dd8ea9-0dea-43cd-b85d-19105bb4ce21:MRN2/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
     }
@@ -136,7 +136,7 @@
     },
     {
       "id": "custom_37a7aed7c676d34e58f0",
-      "reason": "http_404"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_7aa1e71b504e40876290",
@@ -152,7 +152,7 @@
     },
     {
       "id": "custom_97494615aecb2a2c838e",
-      "reason": "incompatible_native_codec"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_1fdc45b91073f306a4d7",
@@ -213,10 +213,6 @@
     {
       "id": "custom_c077066defefe3c3f797",
       "reason": "invalid_m3u_header"
-    },
-    {
-      "id": "custom_92146c9948770127a112",
-      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_234129f5fff04bf06a1e",
@@ -287,8 +283,12 @@
       "reason": "timeout_3s"
     },
     {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "reason": "incompatible_native_codec"
+    },
+    {
       "id": "custom_2c23308faf76abce07a5",
-      "reason": "timeout_3s"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_802fafd2af212d4dc5f5",
@@ -500,7 +500,7 @@
     },
     {
       "id": "custom_cd91f52d1be14f820413",
-      "reason": "http_530"
+      "reason": "invalid_m3u_header"
     },
     {
       "id": "custom_6870ea0c323e8e2f45d1",
@@ -948,7 +948,7 @@
     },
     {
       "id": "custom_3bc7f12af9c84dd5a500",
-      "reason": "incompatible_native_codec"
+      "reason": "http_404"
     },
     {
       "id": "custom_b26f3abd0ff8c9286c69",
@@ -1240,7 +1240,7 @@
     },
     {
       "id": "custom_c17c2ee54259789fc127",
-      "reason": "timeout_3s"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_9d3fd29e1e1ca219a5e9",
@@ -1309,89 +1309,9 @@
   ],
   "source_audit": [
     {
-      "line": 2,
+      "line": 3,
       "status": "discovered",
       "discovered": 314
-    },
-    {
-      "line": 13,
-      "status": "gaierror",
-      "discovered": 0
-    },
-    {
-      "line": 15,
-      "status": "gaierror",
-      "discovered": 0
-    },
-    {
-      "line": 17,
-      "status": "gaierror",
-      "discovered": 0
-    },
-    {
-      "line": 19,
-      "status": "gaierror",
-      "discovered": 0
-    },
-    {
-      "line": 21,
-      "status": "gaierror",
-      "discovered": 0
-    },
-    {
-      "line": 24,
-      "status": "duplicate_url",
-      "original_line": 17
-    },
-    {
-      "line": 26,
-      "status": "duplicate_url",
-      "original_line": 13
-    },
-    {
-      "line": 28,
-      "status": "duplicate_url",
-      "original_line": 15
-    },
-    {
-      "line": 30,
-      "status": "duplicate_url",
-      "original_line": 19
-    },
-    {
-      "line": 32,
-      "status": "duplicate_url",
-      "original_line": 21
-    },
-    {
-      "line": 35,
-      "status": "duplicate_url",
-      "original_line": 17
-    },
-    {
-      "line": 37,
-      "status": "duplicate_url",
-      "original_line": 13
-    },
-    {
-      "line": 39,
-      "status": "duplicate_url",
-      "original_line": 15
-    },
-    {
-      "line": 41,
-      "status": "duplicate_url",
-      "original_line": 19
-    },
-    {
-      "line": 44,
-      "status": "duplicate_url",
-      "original_line": 15
-    },
-    {
-      "line": 46,
-      "status": "duplicate_url",
-      "original_line": 13
     }
   ],
   "probe_count": 318

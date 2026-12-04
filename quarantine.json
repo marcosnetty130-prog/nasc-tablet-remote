@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-03T23:44:04.233387+00:00",
+  "generated_utc": "2026-12-04T00:55:13.931880+00:00",
   "items": [
     {
       "id": "tv_senado",
@@ -143,7 +143,7 @@
     {
       "id": "custom_37a7aed7c676d34e58f0",
       "title": "Boas Novas (1080p)",
-      "reason": "http_404",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -167,7 +167,7 @@
     {
       "id": "custom_97494615aecb2a2c838e",
       "title": "Canal 38 (720p)",
-      "reason": "incompatible_native_codec",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -258,12 +258,6 @@
       "id": "custom_c077066defefe3c3f797",
       "title": "Cinturao Verde",
       "reason": "invalid_m3u_header",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_92146c9948770127a112",
-      "title": "Classique TV (360p)",
-      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -369,9 +363,15 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "title": "ElyTV (360p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_2c23308faf76abce07a5",
       "title": "EUTV (720p)",
-      "reason": "timeout_3s",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -689,7 +689,7 @@
     {
       "id": "custom_cd91f52d1be14f820413",
       "title": "NickOnline Bob Esponja [Not 24/7]",
-      "reason": "http_530",
+      "reason": "invalid_m3u_header",
       "status": "QUARANTINE"
     },
     {
@@ -1361,7 +1361,7 @@
     {
       "id": "custom_3bc7f12af9c84dd5a500",
       "title": "TELE 6 (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "http_404",
       "status": "QUARANTINE"
     },
     {
@@ -1799,7 +1799,7 @@
     {
       "id": "custom_c17c2ee54259789fc127",
       "title": "TV+Pet",
-      "reason": "timeout_3s",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -1897,31 +1897,6 @@
       "title": "WooHoo (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
-    },
-    {
-      "source_line": 13,
-      "status": "QUARANTINE",
-      "reason": "gaierror"
-    },
-    {
-      "source_line": 15,
-      "status": "QUARANTINE",
-      "reason": "gaierror"
-    },
-    {
-      "source_line": 17,
-      "status": "QUARANTINE",
-      "reason": "gaierror"
-    },
-    {
-      "source_line": 19,
-      "status": "QUARANTINE",
-      "reason": "gaierror"
-    },
-    {
-      "source_line": 21,
-      "status": "QUARANTINE",
-      "reason": "gaierror"
     }
   ]
 }
