@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "iptv_org_br",
+      "type": "m3u_remote",
+      "category": "tv",
+      "policy": "publisher_review",
+      "unique_ids": 388,
+      "http": 200,
+      "status": "metadata_discovered"
+    },
+    {
+      "id": "brito219",
+      "type": "m3u_remote",
+      "category": "tv",
+      "policy": "discovery_only",
+      "unique_ids": 340,
+      "http": 200,
+      "status": "metadata_discovered"
+    },
+    {
+      "id": "ramys_cine",
+      "type": "m3u_remote",
+      "category": "cine",
+      "policy": "discovery_only",
+      "unique_ids": 0,
+      "http": null,
+      "status": "source_failed",
+      "error": "ValueError"
+    },
+    {
+      "id": "ramys_br01",
+      "type": "m3u_remote",
+      "category": "tv",
+      "policy": "discovery_only",
+      "unique_ids": 0,
+      "http": null,
+      "status": "source_failed",
+      "error": "ValueError"
+    },
+    {
+      "id": "ramys_br02",
+      "type": "m3u_remote",
+      "category": "tv",
+      "policy": "discovery_only",
+      "unique_ids": 0,
+      "http": 200,
+      "status": "metadata_discovered"
+    },
+    {
+      "id": "ramys_br03",
+      "type": "m3u_remote",
+      "category": "tv",
+      "policy": "discovery_only",
+      "unique_ids": 0,
+      "http": 200,
+      "status": "metadata_discovered"
+    },
+    {
+      "id": "ramys_br04",
+      "type": "m3u_remote",
+      "category": "tv",
+      "policy": "discovery_only",
+      "unique_ids": 0,
+      "http": 200,
+      "status": "metadata_discovered"
+    },
+    {
+      "id": "pluto",
+      "type": "m3u_remote",
+      "category": "tv",
+      "policy": "discovery_only",
+      "unique_ids": 2666,
+      "http": 200,
+      "status": "metadata_discovered"
+    },
+    {
+      "id": "free_tv",
+      "type": "m3u_remote",
+      "category": "tv",
+      "policy": "discovery_only",
+      "unique_ids": 2130,
+      "http": 200,
+      "status": "metadata_discovered"
+    },
+    {
+      "id": "samsung_br",
+      "type": "m3u_remote",
+      "category": "tv",
+      "policy": "discovery_only",
+      "unique_ids": 3,
+      "http": 200,
+      "status": "metadata_discovered"
+    },
+    {
+      "id": "archive_pt",
+      "type": "json_api",
+      "category": "cine",
+      "policy": "item_license_declared",
+      "unique_ids": 0,
+      "status": "handled_by_catalog_indexer"
+    }
+  ]
+}
