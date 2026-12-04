@@ -13,7 +13,7 @@ SEG=r"seg[0-9]{8}\.ts"
 LEGACY_PLAY=re.compile(r"/playlist/("+TOKEN+r")/(tv\.m3u|cine\.m3u|art\.png)")
 LEGACY_STREAM=re.compile(r"/stream/("+TOKEN+r")/("+ID+r")/(index\.m3u8|"+SEG+r"|bumper_(?:loading_cine|tuning_tv|fallback_offline)\.ts)")
 EVEREST=re.compile(r"/everest/("+TOKEN+r")/(tv\.json|cine\.json|queue\.json|art\.png|art/"+ID+r"\.jpg|media/"+ID+r"/(?:index\.m3u8|video\.mp4|"+SEG+r")|release/"+ID+r")")
-YT=re.compile(r"/yt/("+TOKEN+r")/([A-Za-z0-9_-]{11})/(index\.m3u8|"+SEG+r")")
+YT=re.compile(r"/yt/("+TOKEN+r")/([A-Za-z0-9_-]{11})/(index\.m3u8|video\.mp4|"+SEG+r")")
 RANGE=re.compile(r"bytes=(?:[0-9]{1,15}-[0-9]{0,15}|-[0-9]{1,15})")
 BUDGET={False:deque(),True:deque()}
 def same(a,b):return hmac.compare_digest(a,b)
