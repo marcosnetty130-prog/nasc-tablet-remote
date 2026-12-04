@@ -1,63 +1,8 @@
-# ========== FONTES GRATUITAS JA CADASTRADAS ==========
-https://commons.wikimedia.org/wiki/Category:Rafael_Baronesi
-https://commons.wikimedia.org/wiki/Category:Short_films_from_Brazil
-https://commons.wikimedia.org/wiki/Category:Videos_in_Brazilian_Portuguese
+# FONTES MANUAIS DE FILMES E SERIES
+# Lista limpa: nenhuma das fontes anteriores passou na validacao de reproducao.
+# O catalogo automatico de filmes e series continua independente e ativo.
+# Adicione uma URL por linha, ou Nome | URL.
+# Use MP4 direto ou catalogo publico autorizado com links diretos.
+# Series: indique S01E01 no titulo ou series/season/episode no JSON.
+# Nao inclua senhas, tokens ou chaves de API.
 
-https://archive.org/details/opensource_movies
-
-# ========== COLE SUAS FONTES DE FILMES E SERIES ABAIXO ==========
-# Uma URL pública HTTP(S) por linha (JSON, RSS, M3U ou MP4 direto).
-# Sem filtro de idioma nas fontes manuais. Séries: Nome S01E02 ou JSON com series/season/episode.
-# O acervo automático Commons/Archive é separado das fontes manuais.
-# Exemplo: https://exemplo.invalid/catalogo.json
-# Ou: https://exemplo.invalid/catalogo.json | serie | Series
-# Use fontes autorizadas; nao cole senhas ou tokens.
-# Portais HTML e formatos desconhecidos exigem adaptador.
-
-# ========== FONTES GRATUITAS JA CADASTRADAS ==========
-https://commons.wikimedia.org/wiki/Category:Rafael_Baronesi
-https://commons.wikimedia.org/wiki/Category:Short_films_from_Brazil
-https://commons.wikimedia.org/wiki/Category:Videos_in_Brazilian_Portuguese
-https://archive.org/details/opensource_movies
-
-# ========== FONTES DE FILMES E SÉRIES (CATÁLOGO AUTOMÁTICO) ==========
-# Formato: URL Raiz | Tipo | Categoria/Notas
-# O app deve usar estas URLs como base para chamadas de API (JSON).
-
-# --- Metadados e Descoberta (O "Cérebro" do Catálogo) ---
-# Use estas para buscar títulos, posters e IDs (TMDB ID) que serão usados nos embeds.
-https://api.themoviedb.org/3/discover/movie | filme | Descoberta (Lançamentos/Populares)
-https://api.themoviedb.org/3/discover/tv | serie | Descoberta (Top Séries)
-https://api.themoviedb.org/3/trending/all/week | filme/serie | Tendências da Semana
-https://api.themoviedb.org/3/movie/upcoming | filme | Lançamentos (Futuros)
-https://api.themoviedb.org/3/movie/top_rated | filme | Clássicos (Top Avaliados)
-https://api.themoviedb.org/3/movie/now_playing | filme | Em Cartaz (Lançamentos)
-https://api.themoviedb.org/3/tv/on_the_air | serie | Séries em Emissão
-https://api.themoviedb.org/3/tv/top_rated | serie | Séries Top Avaliadas
-
-# --- Fontes de Torrent/Magnet (Conteúdo Real) ---
-# Use estas para buscar os arquivos de vídeo (magnets) e links de streaming.
-# O app deve filtrar por idioma (pt) e qualidade (720p/1080p).
-
-https://torrentio.strema.fun | filme/serie | Agregador Torrentio (Todos os trackers)
-https://yts.lt/api/v2/list_movies.json | filme | YTS (Filmes em PT/EN, Alta Qualidade)
-https://cinemeta.com/api/search | filme/serie | Cinemeta (Agregador de Torrents)
-https://api.thetvdb.com/api/v4/series | serie | TheTVDB (Metadados de Séries)
-
-# --- Fontes de Embed (Streaming Direto por ID) ---
-# O app deve montar a URL final: {base_url}/movie/{tmdb_id}
-# Estas são as "raízes" dos provedores de embed que você mencionou.
-
-https://vidsrc.xyz/embed | filme/serie | VidSrc (Embed Principal)
-https://cinemaxx.megaembed.com/embed | filme/serie | Cinemaxx (Embed Premium)
-https://superembed.cc/embed | filme/serie | SuperEmbed (Agregador)
-https://megaembed.cc/embed | filme/serie | MegaEmbed (Agregador)
-https://2embed.cc/embed | filme/serie | 2Embed (Alternativa Leve)
-https://vidlink.pro/embed | filme/serie | Vidlink (Leve para Tablets Antigos)
-
-# --- Fontes de Arquivo Aberto (Domínio Público) ---
-# Para filmes clássicos e documentários que não exigem embed.
-
-https://archive.org/advanced_search.php?q=subject%3A%22feature+film%22&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=downloads&fl%5B%5D=licenseurl&so%5B%5D=downloads&page=1 | filme | Archive.org (Filmes de Domínio Público)
-https://archive.org/advanced_search.php?q=subject%3A%22documentary%22&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=downloads&fl%5B%5D=licenseurl&so%5B%5D=downloads&page=1 | filme | Archive.org (Documentários)
-https://commons.wikimedia.org/wiki/Category:Feature_films | filme | Wikimedia (Filmes em Domínio Público)

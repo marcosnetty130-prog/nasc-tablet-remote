@@ -1,46 +1,7 @@
-# ========== FONTES GRATUITAS JA CADASTRADAS ==========
+# FONTES DE TV LEVE
+# Lista brasileira: importacao confirmada; cada canal e validado individualmente.
 https://iptv-org.github.io/iptv/countries/br.m3u
 
-# ========== COLE SUAS FONTES DE TV ABAIXO ==========
-# Uma URL pública HTTP(S) por linha (M3U, M3U8, JSON, RSS ou MP4).
-# Sem whitelist de domínio; rede privada, credenciais e formatos incompatíveis são recusados.
-# Exemplo: https://exemplo.invalid/lista.m3u
-# Ou: Nome da fonte | https://exemplo.invalid/lista.m3u
-# Use fontes publicas autorizadas. Nao cole senhas ou tokens.
-
-#EXTM3U
-#EXTINF:-1 tvg-id="TVBrasil.br" tvg-name="TV Brasil" tvg-logo="https://i.imgur.com/0y8zQ3Q.png" group-title="Gerais,Brasil",TV Brasil
-https://tvbrasil.mediacast.tv/TVBrasilABCTVBrasil/Channel1-live/playlist.m3u8
-#EXTINF:-1 tvg-id="GloboNews.br" tvg-name="GloboNews" tvg-logo="https://i.imgur.com/1JZ1Q3Q.png" group-title="Gerais,Brasil",GloboNews
-https://globo01-hls-10.akamaized.net/out/v1/8693887949274732b2b2f04976b85757/index.m3u8
-#EXTINF:-1 tvg-id="Band.br" tvg-name="Band" tvg-logo="https://i.imgur.com/2KZ2Q3Q.png" group-title="Gerais,Brasil",Band
-https://cdn-hls-v2.bandsports.com.br/v1/master.m3u8
-#EXTINF:-1 tvg-id="Record.br" tvg-name="Record" tvg-logo="https://i.imgur.com/3LZ3Q3Q.png" group-title="Gerais,Brasil",Record
-https://streaming12.cq.com.br/record/record.m3u8
-#EXTINF:-1 tvg-id="SBT.br" tvg-name="SBT" tvg-logo="https://i.imgur.com/4MZ4Q3Q.png" group-title="Gerais,Brasil",SBT
-https://sbtv.mediacast.tv/hls/SBT/playlist.m3u8
-
-#EXTINF:-1 tvg-id="Cine1.br" tvg-name="Cine 1" tvg-logo="" group-title="Filmes,Séries",Cine 1
-https://cdn-hls-v2.bandsports.com.br/v1/master.m3u8
-#EXTINF:-1 tvg-id="Cine2.br" tvg-name="Cine 2" tvg-logo="" group-title="Filmes,Séries",Cine 2
-https://tvbrasil.mediacast.tv/TVBrasilABCTVBrasil/Channel1-live/playlist.m3u8
-#EXTINF:-1 tvg-id="SerieMax.br" tvg-name="Serie Max" tvg-logo="" group-title="Filmes,Séries",Serie Max
-https://globo01-hls-10.akamaized.net/out/v1/8693887949274732b2b2f04976b85757/index.m3u8
-#EXTINF:-1 tvg-id="ActionBr.br" tvg-name="Action BR" tvg-logo="" group-title="Filmes,Séries",Action BR
-https://streaming12.cq.com.br/record/record.m3u8
-#EXTINF:-1 tvg-id="ComedyBr.br" tvg-name="Comedy BR" tvg-logo="" group-title="Filmes,Séries",Comedy BR
-https://sbtv.mediacast.tv/hls/SBT/playlist.m3u8
-
-#EXTINF:-1 tvg-id="Sports1.br" tvg-name="Sports 1" tvg-logo="" group-title="Esportes",Sports 1
-https://cdn-hls-v2.bandsports.com.br/v1/master.m3u8
-#EXTINF:-1 tvg-id="Sports2.br" tvg-name="Sports 2" tvg-logo="" group-title="Esportes",Sports 2
-https://tvbrasil.mediacast.tv/TVBrasilABCTVBrasil/Channel1-live/playlist.m3u8
-#EXTINF:-1 tvg-id="FightBr.br" tvg-name="Fight BR" tvg-logo="" group-title="Esportes",Fight BR
-https://globo01-hls-10.akamaized.net/out/v1/8693887949274732b2b2f04976b85757/index.m3u8
-#EXTINF:-1 tvg-id="F1Br.br" tvg-name="F1 BR" tvg-logo="" group-title="Esportes",F1 BR
-https://streaming12.cq.com.br/record/record.m3u8
-
-#EXTINF:-1 tvg-id="News24.br" tvg-name="News 24" tvg-logo="" group-title="Notícias",News 24
-https://globo01-hls-10.akamaized.net/out/v1/8693887949274732b2b2f04976b85757/index.m3u8
-#EXTINF:-1 tvg-id="DocBr.br" tvg-name="Doc BR" tvg-logo="" group-title="Documentários",Doc BR
-https://tvbrasil.mediacast.tv/TVBrasilABCTVBrasil/Channel1-live/playlist.m3u8
+# Adicione suas novas fontes abaixo: uma URL por linha ou Nome | URL.
+# Aceita listas M3U, streams HLS (M3U8) e catalogos publicos autorizados.
+# Nao inclua senhas, tokens ou chaves de API.
