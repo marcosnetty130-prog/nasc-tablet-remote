@@ -1,76 +1,76 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T02:13:04.299238+00:00",
+  "generated_utc": "2026-12-04T03:37:36.532272+00:00",
   "status": "no_compatible_sources",
   "items": [],
   "rejected": [
     {
       "id": "everest_safety_in_offices",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_basic_typing_1",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_six_murderous_beliefs",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_forty_years_of_human_service",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_safety_harm_hides",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_pipeline_to_the_clouds",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_news_parade_of_1945",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_folgers_11",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_BoulderD1931",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_gilbert_slot_racers",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_soundie_4",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_FarSpeak1935",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_soundie_6",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_Careofth1949",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_ScottiesTiss",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_kentucky_pioneers",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "everest_ShowEmth1954",
-      "reason": "duration_below_cinema_minimum"
+      "reason": "audio_language_not_portuguese"
     }
   ],
   "source_audit": [
