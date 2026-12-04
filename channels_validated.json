@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:31:53.423908+00:00",
+  "generated_utc": "2026-12-04T02:13:01.444213+00:00",
   "status": "ready",
   "items": [
     {
@@ -39,7 +39,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://livea2cnn.digicom.al/live/smil:a2cnnweb.stream.smil/chunklist_w416820259_b864000_slalb.m3u8",
+      "selected_url": "https://livea2cnn.digicom.al/live/smil:a2cnnweb.stream.smil/chunklist_w1417515144_b864000_slalb.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "und"
     },
@@ -164,46 +164,6 @@
       "audio_language": "und"
     },
     {
-      "id": "custom_9add01ed25de77110b40",
-      "title": "Al Masirah (720p) [Not 24/7]",
-      "category": "news",
-      "source": "manual_public",
-      "description": "",
-      "poster": "https://i.imgur.com/V055t5e.png",
-      "url": "https://live.cdnbridge.tv/Almasirah/Almasirah_all/playlist.m3u8",
-      "tvg_id": "AlMasirah.ye@SD",
-      "validation": "runner_probe",
-      "width": 284,
-      "height": 160,
-      "profile": "Constrained Baseline",
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_sample_rate": "48000",
-      "selected_url": "https://live.cdnbridge.tv/Almasirah/Almasirah_all/Almasirah/Almasirah_160p/chunks.m3u8",
-      "display_aspect_ratio": "",
-      "audio_language": "und"
-    },
-    {
-      "id": "custom_05cebfbd89dba250f830",
-      "title": "Al Mayadeen TV (576p)",
-      "category": "news",
-      "source": "manual_public",
-      "description": "",
-      "poster": "https://i.imgur.com/GtQOKeW.png",
-      "url": "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8",
-      "tvg_id": "AlMayadeenTV.lb@SD",
-      "validation": "runner_probe",
-      "width": 424,
-      "height": 240,
-      "profile": "Constrained Baseline",
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_sample_rate": "24000",
-      "selected_url": "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/chunklist_b400000.m3u8",
-      "display_aspect_ratio": "53:30",
-      "audio_language": "und"
-    },
-    {
       "id": "custom_e4d734ba528aad1ac64a",
       "title": "Alarabiya (1080p)",
       "category": "news",
@@ -224,54 +184,14 @@
       "audio_language": "und"
     },
     {
-      "id": "custom_654d81eef1adf794ac92",
-      "title": "Camp Spoopy (576p)",
-      "category": "kids",
-      "source": "manual_public",
-      "description": "",
-      "poster": "https://img2.static-ottera.com/prod/tg/linear_channel/logo/640x360/camp-spoopy-2021_1920-x-1080_option-5.jpg",
-      "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=269",
-      "tvg_id": "CampSpoopy.us@SD",
-      "validation": "runner_probe",
-      "width": 640,
-      "height": 360,
-      "profile": "Constrained Baseline",
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_sample_rate": "44100",
-      "selected_url": "https://stream.ads.ottera.tv/cl/261204dc91fdmtmb4c73emub30/640x360_350000_2_f.m3u8?i=475_269",
-      "display_aspect_ratio": "16:9",
-      "audio_language": "und"
-    },
-    {
-      "id": "custom_92146c9948770127a112",
-      "title": "Classique TV (360p)",
-      "category": "movies",
-      "source": "manual_public",
-      "description": "",
-      "poster": "https://i.imgur.com/rHxcraT.png",
-      "url": "https://stmv1.srvif.com/classique/classique/playlist.m3u8",
-      "tvg_id": "ClassiqueTV.br@SD",
-      "validation": "runner_probe",
-      "width": 640,
-      "height": 360,
-      "profile": "Constrained Baseline",
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_sample_rate": "44100",
-      "selected_url": "https://stmv1.srvif.com/classique/classique/playlist.m3u8",
-      "display_aspect_ratio": "16:9",
-      "audio_language": "und"
-    },
-    {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "title": "ElyTV (360p)",
+      "id": "custom_809d7e78d6cd575beaf0",
+      "title": "Bonce TV (480p) [Not 24/7]",
       "category": "entertainment",
       "source": "manual_public",
       "description": "",
-      "poster": "https://i.imgur.com/1eHNe91.png",
-      "url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
-      "tvg_id": "ElyTV.br@SD",
+      "poster": "https://i.imgur.com/7cVkllH.png",
+      "url": "https://seswa.bonce.tv/hls/bonceswa.m3u8",
+      "tvg_id": "BonceTV.cw@SD",
       "validation": "runner_probe",
       "width": 640,
       "height": 360,
@@ -279,7 +199,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "44100",
-      "selected_url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+      "selected_url": "https://seswa.bonce.tv/hls/bonceswa_360p878kbs/index.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "und"
     },
@@ -296,7 +216,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/ff87931e-40a9-429c-875e-fc5d9df53bb7:TUL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/2793c286-4272-4d76-a24b-68d25ddf57b9:ATL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
     }
@@ -432,7 +352,7 @@
     },
     {
       "id": "custom_5a75dc06710d7ae155bd",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_088c9f1afa1a2d5ac547",
@@ -532,7 +452,7 @@
     },
     {
       "id": "custom_82b28cebfb98e38bdbe1",
-      "reason": "TimeoutExpired"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_80bc473acf36988bf228",
@@ -604,7 +524,7 @@
     },
     {
       "id": "custom_0506e6dec3e7b94e1bdd",
-      "reason": "StopIteration"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_ad74bc26b4c1c9763d48",
@@ -704,7 +624,7 @@
     },
     {
       "id": "custom_21d544b185a8f9b021e2",
-      "reason": "timeout_3s"
+      "reason": "http_404"
     },
     {
       "id": "custom_b1605f5f6baf5599a349",
@@ -728,7 +648,7 @@
     },
     {
       "id": "custom_7be5faf38433a25ebb45",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_f3f42ad2e4dea3700120",
@@ -760,7 +680,7 @@
     },
     {
       "id": "custom_e143fdf2beab83b7d5e2",
-      "reason": "invalid_m3u_header"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_1fdc45b91073f306a4d7",
@@ -828,7 +748,7 @@
     },
     {
       "id": "custom_af3b921148d3c925feb4",
-      "reason": "incompatible_native_codec"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_21d5b003297ff0a7235d",
@@ -844,7 +764,7 @@
     },
     {
       "id": "custom_d9b3a8ec951b76a597dd",
-      "reason": "StopIteration"
+      "reason": "CalledProcessError"
     },
     {
       "id": "custom_883101a4a4e113561199",
@@ -920,11 +840,11 @@
     },
     {
       "id": "custom_9186c6b52a6126cedc36",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_2152c8f10e633ecc9fac",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_056d75d677d930d3efce",
@@ -968,7 +888,7 @@
     },
     {
       "id": "custom_e03669e6cb26b32ef37f",
-      "reason": "incompatible_native_codec"
+      "reason": "invalid_m3u_header"
     },
     {
       "id": "custom_61e8361f4828947e26de",
@@ -1041,6 +961,14 @@
     {
       "id": "custom_795f2b311d3ea6b5bede",
       "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_654d81eef1adf794ac92",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_92146c9948770127a112",
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_2e38bf5e64815208bf03",
@@ -1264,7 +1192,7 @@
     },
     {
       "id": "custom_1ac452f9b33d9b07a70b",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_3ab429a2aa00222bfc4c",
@@ -1379,6 +1307,10 @@
       "reason": "CalledProcessError"
     },
     {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "reason": "incompatible_native_codec"
+    },
+    {
       "id": "custom_5ce59e3b579e0eae76da",
       "reason": "incompatible_native_codec"
     },
@@ -1464,7 +1396,7 @@
     },
     {
       "id": "custom_f2a618c8588e4062d247",
-      "reason": "TimeoutExpired"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_377da81af0ad4504578f",
@@ -1840,7 +1772,7 @@
     },
     {
       "id": "custom_850a4e03d4e7c7304b92",
-      "reason": "CalledProcessError"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_1b240c9bbcdb7005c30a",
@@ -1884,7 +1816,7 @@
     },
     {
       "id": "custom_f6dea3e229e0690654cc",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_32981b7bdeffded65269",
@@ -1980,7 +1912,7 @@
     },
     {
       "id": "custom_98a64b2715a8d72271f2",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_e874903b65fbf20028ee",
@@ -1996,7 +1928,7 @@
     },
     {
       "id": "custom_81d501aaa3772d9bf489",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_3ee13a1efe6ef7c632bf",
@@ -2016,7 +1948,7 @@
     },
     {
       "id": "custom_4cdfcc0cd288d2aa01be",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_c132399340fa230729a1",
@@ -2055,6 +1987,10 @@
       "reason": "CalledProcessError"
     },
     {
+      "id": "custom_9add01ed25de77110b40",
+      "reason": "incompatible_native_codec"
+    },
+    {
       "id": "custom_e48a56e6202a6cc0a52e",
       "reason": "incompatible_native_codec"
     },
@@ -2068,7 +2004,7 @@
     },
     {
       "id": "custom_2f7718ecd023050c2bf1",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_821683f24a206f187ac0",
@@ -2091,6 +2027,10 @@
       "reason": "incompatible_native_codec"
     },
     {
+      "id": "custom_05cebfbd89dba250f830",
+      "reason": "invalid_m3u_header"
+    },
+    {
       "id": "custom_e049958728ca44caf7f1",
       "reason": "incompatible_native_codec"
     },
@@ -2104,15 +2044,11 @@
     },
     {
       "id": "custom_786a7c5c1a4b4644357f",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_d2682de3dcc6b05792d8",
       "reason": "incompatible_native_codec"
-    },
-    {
-      "id": "custom_809d7e78d6cd575beaf0",
-      "reason": "black_or_silent_sample"
     },
     {
       "id": "custom_f470dec0af586e7b145c",
@@ -2124,7 +2060,7 @@
     },
     {
       "id": "custom_fc592a91c1a6c89ce376",
-      "reason": "incompatible_native_codec"
+      "reason": "CalledProcessError"
     },
     {
       "id": "custom_1c885224faea422b81aa",
@@ -2148,7 +2084,7 @@
     },
     {
       "id": "custom_495ed8e2f7545458159b",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_13f8ec28e04219df629a",
@@ -2164,7 +2100,7 @@
     },
     {
       "id": "custom_0f4a463093d0d9d72ebe",
-      "reason": "incompatible_native_codec"
+      "reason": "CalledProcessError"
     },
     {
       "id": "custom_d64846dd266c0824aecc",

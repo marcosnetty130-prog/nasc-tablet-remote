@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:31:53.422952+00:00",
+  "generated_utc": "2026-12-04T02:13:01.443386+00:00",
   "items": [
     {
       "id": "tv_senado",
@@ -197,7 +197,7 @@
     {
       "id": "custom_5a75dc06710d7ae155bd",
       "title": "3CatInfo (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -347,7 +347,7 @@
     {
       "id": "custom_82b28cebfb98e38bdbe1",
       "title": "13 Realities (1080p)",
-      "reason": "TimeoutExpired",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -455,7 +455,7 @@
     {
       "id": "custom_0506e6dec3e7b94e1bdd",
       "title": "30A Television Channel (720p)",
-      "reason": "StopIteration",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -605,7 +605,7 @@
     {
       "id": "custom_21d544b185a8f9b021e2",
       "title": "BR8 TV",
-      "reason": "timeout_3s",
+      "reason": "http_404",
       "status": "QUARANTINE"
     },
     {
@@ -641,7 +641,7 @@
     {
       "id": "custom_7be5faf38433a25ebb45",
       "title": "Astrahan.Ru Sport (720p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -689,7 +689,7 @@
     {
       "id": "custom_e143fdf2beab83b7d5e2",
       "title": "Balapan HD (1080p)",
-      "reason": "invalid_m3u_header",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -791,7 +791,7 @@
     {
       "id": "custom_af3b921148d3c925feb4",
       "title": "360° News (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -815,7 +815,7 @@
     {
       "id": "custom_d9b3a8ec951b76a597dd",
       "title": "beIN Sports 1 Turk (1080p)",
-      "reason": "StopIteration",
+      "reason": "CalledProcessError",
       "status": "QUARANTINE"
     },
     {
@@ -929,13 +929,13 @@
     {
       "id": "custom_9186c6b52a6126cedc36",
       "title": "Aaj Ki Khabar (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
       "id": "custom_2152c8f10e633ecc9fac",
       "title": "Alright! TV (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -1001,7 +1001,7 @@
     {
       "id": "custom_e03669e6cb26b32ef37f",
       "title": "Cartoon Network Latin America Brazil",
-      "reason": "incompatible_native_codec",
+      "reason": "invalid_m3u_header",
       "status": "QUARANTINE"
     },
     {
@@ -1110,6 +1110,18 @@
       "id": "custom_795f2b311d3ea6b5bede",
       "title": "American Crime Channel (720p)",
       "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_654d81eef1adf794ac92",
+      "title": "Camp Spoopy (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_92146c9948770127a112",
+      "title": "Classique TV (360p)",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -1445,7 +1457,7 @@
     {
       "id": "custom_1ac452f9b33d9b07a70b",
       "title": "ABN Andhra Jyoti (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -1617,6 +1629,12 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "title": "ElyTV (360p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_5ce59e3b579e0eae76da",
       "title": "DAZN Combat (684p)",
       "reason": "incompatible_native_codec",
@@ -1745,7 +1763,7 @@
     {
       "id": "custom_f2a618c8588e4062d247",
       "title": "ADN TV (720p)",
-      "reason": "TimeoutExpired",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2309,7 +2327,7 @@
     {
       "id": "custom_850a4e03d4e7c7304b92",
       "title": "Kuriakos Kids (1080p)",
-      "reason": "CalledProcessError",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2375,7 +2393,7 @@
     {
       "id": "custom_f6dea3e229e0690654cc",
       "title": "Eurosport 1 (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -2519,7 +2537,7 @@
     {
       "id": "custom_98a64b2715a8d72271f2",
       "title": "Al Jazeera Mubasher (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -2543,7 +2561,7 @@
     {
       "id": "custom_81d501aaa3772d9bf489",
       "title": "Eurosport 1 UK (720p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -2573,7 +2591,7 @@
     {
       "id": "custom_4cdfcc0cd288d2aa01be",
       "title": "Eurosport 2 (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -2631,6 +2649,12 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_9add01ed25de77110b40",
+      "title": "Al Masirah (720p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_e48a56e6202a6cc0a52e",
       "title": "Boligjakten",
       "reason": "incompatible_native_codec",
@@ -2651,7 +2675,7 @@
     {
       "id": "custom_2f7718ecd023050c2bf1",
       "title": "Eurosport 2 Italy (540p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -2685,6 +2709,12 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_05cebfbd89dba250f830",
+      "title": "Al Mayadeen TV (576p)",
+      "reason": "invalid_m3u_header",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_e049958728ca44caf7f1",
       "title": "Bollywood Masala (1080p)",
       "reason": "incompatible_native_codec",
@@ -2705,19 +2735,13 @@
     {
       "id": "custom_786a7c5c1a4b4644357f",
       "title": "Eurosport 2 UK (540p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
       "id": "custom_d2682de3dcc6b05792d8",
       "title": "Al Sharqiya News (1080p)",
       "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_809d7e78d6cd575beaf0",
-      "title": "Bonce TV (480p) [Not 24/7]",
-      "reason": "black_or_silent_sample",
       "status": "QUARANTINE"
     },
     {
@@ -2735,7 +2759,7 @@
     {
       "id": "custom_fc592a91c1a6c89ce376",
       "title": "Eurosport 3 Polska (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "CalledProcessError",
       "status": "QUARANTINE"
     },
     {
@@ -2771,7 +2795,7 @@
     {
       "id": "custom_495ed8e2f7545458159b",
       "title": "Al-Manar (576p) [Not 24/7]",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -2795,7 +2819,7 @@
     {
       "id": "custom_0f4a463093d0d9d72ebe",
       "title": "Eurosport 4 Polska (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "CalledProcessError",
       "status": "QUARANTINE"
     },
     {
