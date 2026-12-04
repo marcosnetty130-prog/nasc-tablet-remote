@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T04:19:36.960734+00:00",
+  "generated_utc": "2026-12-04T04:34:17.402264+00:00",
   "status": "ready",
   "items": [
     {
@@ -22,7 +22,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/26aca3f2-463e-485c-9cdd-7205dd1d7383:MRN2/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/e324efcd-7253-4961-9cf7-25c5a77110e3:DLS/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
     }
@@ -34,18 +34,23 @@
     },
     {
       "id": "tv_camara_senado",
-      "reason": "timeout_3s"
+      "reason": "http_404"
     },
     {
       "id": "tv_camara",
-      "reason": "timeout_3s"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "tvbrasil_ebc",
-      "reason": "TimeoutExpired"
+      "reason": "audio_language_not_portuguese"
     }
   ],
   "source_audit": [
+    {
+      "line": -103,
+      "status": "registry_rights_review",
+      "source_id": "tv_por_oficial"
+    },
     {
       "line": -102,
       "status": "registry_disabled",

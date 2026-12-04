@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T04:19:42.230656+00:00",
+  "generated_utc": "2026-12-04T04:34:25.592952+00:00",
   "status": "no_compatible_sources",
   "items": [],
   "rejected": [
@@ -74,6 +74,10 @@
     }
   ],
   "source_audit": [
+    {
+      "line": -103,
+      "status": "registry_invalid_entry"
+    },
     {
       "line": -102,
       "status": "registry_disabled",
