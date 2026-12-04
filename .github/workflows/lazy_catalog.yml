@@ -52,7 +52,9 @@ jobs:
           PY
           git add data/source_inventory.json data/catalog_*.json
           if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh lazy metadata indexes'
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh lazy metadata indexes'
             for attempt in 1 2 3; do
               if git push; then exit 0; fi
               git fetch origin main
