@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 BASE=Path.home()/"nasc-twist"
 API="https://api.github.com/repos/marcosnetty130-prog/nasc-tablet-remote/contents/server_discovery.json"
-HOST=re.compile(r"(?i)(?:[a-z0-9-]+\.(?:app\.lhr\.life|lhr\.life|lhr\.rocks|lhrtunnel\.link)|[a-f0-9]{10,40}\.localhost\.run)")
+HOST=re.compile(r"(?i)(?:[a-z0-9-]+\.(?:app\.lhr\.life|lhr\.life|lhr\.rocks|lhrtunnel\.link)|[a-f0-9]{10,40}\.localhost\.run|[a-z0-9-]+\.trycloudflare\.com)")
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kw):return None
 OP=urllib.request.build_opener(NoRedirect(),urllib.request.ProxyHandler({}))
