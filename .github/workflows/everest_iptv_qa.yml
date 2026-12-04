@@ -1,0 +1,65 @@
+name: Everest dedicated Brazilian IPTV QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/validate_everest_tv.py'
+      - 'playlists/historical_tv_names.txt'
+      - '.github/workflows/everest_iptv_qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: everest-iptv-qa
+  cancel-in-progress: false
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ensure tools
+        run: |
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 scripts/test_everest_playlists.py
+      - name: Validate public sources in isolated network context
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo useradd --system --no-create-home --shell /usr/sbin/nologin everestprobe
+          uid=$(id -u everestprobe)
+          tmp=$(mktemp -d)
+          cleanup() {
+            sudo iptables -D OUTPUT -m owner --uid-owner "$uid" -j EVEREST_PUBLIC || true
+            sudo iptables -F EVEREST_PUBLIC || true
+            sudo iptables -X EVEREST_PUBLIC || true
+            sudo ip6tables -D OUTPUT -m owner --uid-owner "$uid" -j REJECT || true
+            sudo rm -r "$tmp"
+          }
+          trap cleanup EXIT
+          sudo iptables -N EVEREST_PUBLIC
+          for proto in tcp udp; do
+            sudo iptables -A EVEREST_PUBLIC -d 127.0.0.53 -p "$proto" --dport 53 -j RETURN
+          done
+          for cidr in 0.0.0.0/8 10.0.0.0/8 100.64.0.0/10 127.0.0.0/8 169.254.0.0/16 172.16.0.0/12 192.0.0.0/24 192.0.2.0/24 192.168.0.0/16 198.18.0.0/15 198.51.100.0/24 203.0.113.0/24 224.0.0.0/4 240.0.0.0/4; do
+            sudo iptables -A EVEREST_PUBLIC -d "$cidr" -j REJECT
+          done
+          sudo iptables -A EVEREST_PUBLIC -j RETURN
+          sudo iptables -I OUTPUT 1 -m owner --uid-owner "$uid" -j EVEREST_PUBLIC
+          sudo ip6tables -I OUTPUT 1 -m owner --uid-owner "$uid" -j REJECT
+          cp scripts/validate_catalog.py scripts/cine_catalog_store.py scripts/tablet_adapter.py scripts/source_translator.py scripts/validator.py scripts/everest_playlists.py scripts/validate_everest_tv.py channels_validated.json "$tmp/"
+          cp playlists/historical_tv_names.txt "$tmp/"
+          sudo chown -R everestprobe "$tmp"
+          sudo -u everestprobe env -i PATH=/usr/bin:/bin HOME="$tmp" /bin/sh -c 'cd "$1" && exec /usr/bin/python3 validate_everest_tv.py' sh "$tmp"
+          sudo cp -r "$tmp/tv_fresh" .
+          sudo chown -R "$(id -u):$(id -g)" tv_fresh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: everest-tv-av-candidates
+          path: tv_fresh/
+          if-no-files-found: error
