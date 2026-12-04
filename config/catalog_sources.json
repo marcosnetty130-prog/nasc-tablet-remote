@@ -14,7 +14,8 @@
       "leg.br",
       "ebc.com.br",
       "tvcultura.com.br",
-      "tvcultura.com"
+      "tvcultura.com",
+      "player-tvcultura.stream.uol.com.br"
     ],
     "priority": [
       "TV Brasil",
@@ -26,6 +27,9 @@
       "TV Ceara",
       "TVE Bahia",
       "TV Parana Turismo"
+    ],
+    "alternate_roots": [
+      "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/br.m3u"
     ]
   },
   "cine": {
@@ -34,9 +38,10 @@
       "mediatype:movies AND collection:feature_films AND (language:por OR language:Portuguese)",
       "mediatype:movies AND (language:por OR language:Portuguese) AND (subject:\"cinema brasileiro\" OR title:\"faroeste dublado\" OR title:\"classico dublado\")",
       "mediatype:movies AND (language:por OR language:Portuguese) AND (subject:\"public domain\" OR licenseurl:creativecommons.org)",
-      "mediatype:movies AND (title:\"cinema brasileiro\" OR title:\"filme brasileiro\" OR title:\"faroeste dublado\" OR title:\"seriado dublado\" OR title:\"classico dublado\") AND (licenseurl:creativecommons.org OR collection:feature_films)"
+      "mediatype:movies AND (title:\"cinema brasileiro\" OR title:\"filme brasileiro\" OR title:\"faroeste dublado\" OR title:\"seriado dublado\" OR title:\"classico dublado\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"mazzaropi\" OR title:\"bang bang\" OR title:\"faroeste\" OR title:\"dublado em portugues\" OR subject:\"cinema brasileiro\") AND (licenseurl:creativecommons.org OR collection:feature_films)"
     ],
-    "max_metadata": 300,
+    "max_metadata": 500,
     "license_prefixes": [
       "https://creativecommons.org/publicdomain/",
       "https://creativecommons.org/licenses/by/",
