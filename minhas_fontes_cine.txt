@@ -1,39 +1,7 @@
 # FONTES MANUAIS DE FILMES E SERIES
-# Lista limpa: nenhuma das fontes anteriores passou na validacao de reproducao.
-# O catalogo automatico de filmes e series continua independente e ativo.
-# Adicione uma URL por linha, ou Nome | URL.
-# Use MP4 direto ou catalogo publico autorizado com links diretos.
-# Series: indique S01E01 no titulo ou series/season/episode no JSON.
-# Nao inclua senhas, tokens ou chaves de API.
+# Apenas MP4 direto ou catalogos autorizados com filmes e episodios individuais.
+# Listas IPTV de canais lineares nao sao catalogos de cinema.
+# Formato: Nome | URL, ou uma URL por linha. Series: Nome S01E01.
+# O catalogo automatico permanece independente.
+# Nunca inclua credenciais.
 
-# Catálogo Mestre - Agregador de Filmes (JSON)
-# Este JSON contém metadados e URLs para streams HLS/MP4 de filmes populares e lançamentos.
-https://raw.githubusercontent.com/iptv-org/iptv/master/index.json
-
-# Catálogo Alternativo - Filmes e Séries (JSON)
-# Foco em conteúdo de alta disponibilidade, atualizado via GitHub Actions.
-https://raw.githubusercontent.com/Free-TV/IPTV/master/iptv.json
-
-# Playlist M3U de Filmes (Formato M3U, mas com links diretos)
-# Algumas listas M3U contêm apenas filmes. O seu parser precisa extrair o título da tag #EXTINF.
-https://iptv-org.github.io/iptv/movies.m3u
-
-# Fonte de Séries (JSON)
-# Estrutura padrão com season/episode.
-https://raw.githubusercontent.com/iptv-org/iptv/master/channels/br.json
-
-# Fonte 1: Agregador Global de Filmes (JSON)
-# Contém filmes recentes e clássicos com links para streams HLS públicos.
-https://raw.githubusercontent.com/iptv-org/iptv/master/index.json
-
-# Fonte 2: Catálogo de Séries Estruturado (JSON)
-# Foco em séries com metadados de temporada/episódio.
-https://raw.githubusercontent.com/Free-TV/IPTV/master/iptv.json
-
-# Fonte 3: Lista M3U de Filmes (Para conversão)
-# Sua IA pode converter este M3U para JSON.
-https://iptv-org.github.io/iptv/movies.m3u
-
-# Fonte 4: Lista M3U de Séries (Para conversão)
-# Contém séries populares e nicho.
-https://iptv-org.github.io/iptv/categories/movies.m3u
