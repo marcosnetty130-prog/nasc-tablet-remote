@@ -16,13 +16,13 @@ def fingerprint(url):
     return hashlib.sha256(url.encode()).hexdigest()
 def http_ok(url):
     # GET, not a full download; close immediately after headers.
-    with urlopen(Request(url,headers={"User-Agent":"NASC probe/2"}),timeout=3) as r:
+    with urlopen(Request(url,headers={"User-Agent":"NASC probe/2"}),timeout=5) as r:
         return r.status==200 and urlsplit(r.geturl()).scheme=="https"
 def probe(url,row):
     now=time.time()
     try:
         if not http_ok(url):return {"ok":False,"reason":"http_not_200"}
-        p=subprocess.run(["ffprobe","-v","error","-rw_timeout","4000000","-analyzeduration","1200000","-probesize","500000","-read_intervals","%+2","-show_frames","-show_streams","-show_format","-show_entries","frame=media_type,stream_index:stream=index,codec_type,codec_name,width,height:stream_tags=language:format=duration","-of","json",url],capture_output=True,timeout=6)
+        p=subprocess.run(["nice","-n","19","ffprobe","-v","error","-threads","1","-rw_timeout","5000000","-analyzeduration","1200000","-probesize","500000","-read_intervals","%+2","-show_frames","-show_streams","-show_format","-show_entries","frame=media_type,stream_index:stream=index,codec_type,codec_name,width,height:stream_tags=language:format=duration","-of","json",url],capture_output=True,timeout=12)
         if p.returncode or p.stderr.strip():return {"ok":False,"reason":"ffprobe_error"}
         d=json.loads(p.stdout)
         v=next((s for s in d["streams"] if s["codec_type"]=="video"),None)
@@ -35,7 +35,7 @@ def probe(url,row):
         dur=lc.duration(d.get("format",{}).get("duration"))
         if row["kind"]=="cine" and dur<(900 if row["work_type"]=="episode" else 3000):return {"ok":False,"reason":"duration"}
         return {"ok":True,"http_status":200,"checked_at":now,"url_sha256":fingerprint(url),"video":v["codec_name"],"audio":a["codec_name"],"width":v["width"],"height":v["height"],"video_frames":frames[v["index"]],"audio_frames":frames[a["index"]],"audio_track_language":lang or "und","language_evidence":row.get("language_evidence"),"duration":dur,"scope":"decoded_av_sample_not_full_playback"}
-    except subprocess.TimeoutExpired:return {"ok":False,"reason":"timeout_6s"}
+    except subprocess.TimeoutExpired:return {"ok":False,"reason":"timeout_12s"}
     except Exception as e:return {"ok":False,"reason":type(e).__name__}
 def artwork_ok(url):
     try:
@@ -64,7 +64,7 @@ def check(row,cfg):
     except Exception as e:return row,[{"ok":False,"reason":type(e).__name__}]
 def authorized(r):
     return r.get("state")=="metadata_only" and r.get("language")=="pt-BR" and ((r.get("kind")=="tv" and r.get("country")=="BR" and r.get("resolver")=="tv" and r.get("authorization")=="official_publisher_candidate") or (r.get("kind")=="cine" and r.get("resolver")=="archive" and r.get("work_type") in ("film","episode") and r.get("authorization")=="item_license_declared"))
-def discover(base,cfg,existing,pages,max_metadata):
+def discover(base,cfg,existing,pages,max_metadata,offset=0):
     tv=[r for r in existing if authorized(r) and r["kind"]=="tv"]
     cine=[r for r in existing if authorized(r) and r["kind"]=="cine"]
     try:tv+=lc.tv_index(cfg)[0]
@@ -84,8 +84,11 @@ def discover(base,cfg,existing,pages,max_metadata):
     def metadata(i):
         try:return lc.archive_row(i,lc.archive_meta(i),cfg)
         except Exception:return None
-    with F.ThreadPoolExecutor(max_workers=2) as pool:
-        for row in pool.map(metadata,[i for i in ids if i not in known][:max_metadata]):
+    todo=[i for i in ids if i not in known]
+    if todo:
+        off=offset%len(todo);todo=todo[off:]+todo[:off]
+    with F.ThreadPoolExecutor(max_workers=3) as pool:
+        for row in pool.map(metadata,todo[:max_metadata]):
             if row:cine.append(row)
     return list({r["id"]:r for r in tv+cine if authorized(r)}.values())
 @contextlib.contextmanager
@@ -120,7 +123,8 @@ def apply(base,cfg,results):
                 if row["id"] in good:
                     link.update(state="verified",last_ok=time.time(),verification_scope="batch_decoded_av",batch_receipts=good[row["id"]])
                 elif link.get("verification_scope")=="batch_decoded_av":
-                    link.update(state="unavailable",batch_receipts=[])
+                    from source_ledger import batch_hashes
+                    if not batch_hashes(link):link.update(state="unavailable",batch_receipts=[])
         # Publish index before ledger; a crash cannot admit a link without its receipt.
         atomic(ip,merged);atomic(lp,d)
         atomic(cat/"batch_validation_latest.json",{"schema":1,"checked_at":time.time(),"physical_playback":False,"receipts":[{"id":r["id"],"kind":r["kind"],"probes":p} for r,p in results]})
@@ -134,7 +138,7 @@ def main():
         existing+=read(b/"data"/("catalog_"+kind+".json"),{"items":[]})["items"]
     rows=discover(b,cfg,existing,max(1,a.pages),max(0,a.max_metadata)) if not a.no_discovery else list({r["id"]:r for r in existing if authorized(r)}.values())
     results=[]
-    with F.ThreadPoolExecutor(max_workers=2) as pool:
+    with F.ThreadPoolExecutor(max_workers=3) as pool:
         for row,receipts in pool.map(lambda r:check(r,cfg),rows):
             results.append((row,receipts));print("PROBE",row["id"],[r.get("reason","ok") for r in receipts],flush=True)
     print("BATCH",len(results),"VALIDATED",apply(b,cfg,results),flush=True)
