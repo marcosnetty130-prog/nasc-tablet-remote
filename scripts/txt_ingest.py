@@ -93,8 +93,36 @@ def normalized_rows(raw,typ,page,api):
         vals=row.get("variants") or row.get("files")
         if isinstance(vals,list):row["variants"]=[{"url":x} if isinstance(x,str) else x for x in vals[:30]]
         yield row
+def resolve_archive(url,src,api):
+    """Metadata-only named extractor; no generic crawling, cookies, login, or DRM bypass."""
+    import subprocess
+    u=urlsplit(url)
+    if u.hostname!="archive.org" or not re.fullmatch(r"/details/[A-Za-z0-9._-]{1,120}/?",u.path):return []
+    api.public_url(url,src["allowed_hosts"])
+    # Verify the public endpoint using the same pinned policy before invoking the fixed extractor.
+    c,_=api.connection(url,src["allowed_hosts"]);c.close()
+    p=subprocess.run(["yt-dlp","--ignore-config","--no-cookies","--no-cache-dir","--no-playlist","--no-warnings","--socket-timeout","5","--retries","0","--extractor-retries","0","--use-extractors","archive.org","--skip-download","--dump-single-json",url],capture_output=True,timeout=22)
+    if p.returncode or len(p.stdout)>4*1024**2:return []
+    d=json.loads(p.stdout)
+    if d.get("extractor")!="archive.org" or d.get("_type") in ("playlist","multi_video"):return []
+    variants=[]
+    for f in d.get("formats",[])[:100]:
+        if not isinstance(f,dict) or f.get("has_drm"):continue
+        v=f.get("url","")
+        try:api.public_url(v,src["allowed_hosts"])
+        except (ValueError,TypeError):continue
+        if hint(v)!="media":continue
+        if f.get("vcodec")=="none" or f.get("acodec")=="none":continue
+        variants.append({"url":v,"height":f.get("height"),"codec":f.get("vcodec"),"language":f.get("language"),"bytes":f.get("filesize")})
+    if not variants:return []
+    return [{"title":d.get("title"),"description":d.get("description"),"language":d.get("language"),"year":str(d.get("release_date") or d.get("upload_date") or "")[:4],"variants":variants}]
 def resolve(url,src,api):
     hosts=src["allowed_hosts"];api.public_url(url,hosts)
+    if src["kind"]=="cine" and urlsplit(url).hostname=="archive.org":
+        try:
+            rows=resolve_archive(url,src,api)
+            if rows:return rows,url
+        except Exception:pass
     if hint(url)=="media":return [direct(url,media_type="media")],url
     # HEAD can detect extensionless direct media without loading a movie into memory.
     if hint(url)=="page":
