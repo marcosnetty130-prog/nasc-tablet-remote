@@ -1,7 +1,7 @@
 """Sync public metadata; local tokens and playlists never enter Git."""
 import json,os,re,urllib.request as R
 from pathlib import Path
-from lazy_catalog import atom,permitted,licensed
+from lazy_catalog import atom,permitted,licensed,publisher_domains
 from private_bridge_playlist import export
 from everest_playlists import atomic
 BASE=Path.home()/"nasc-twist"
@@ -32,7 +32,7 @@ def sync(base=BASE):
                 assert re.fullmatch(r"[A-Za-z0-9_-]{1,80}",r["id"])
                 if kind=="tv":
                     assert r["country"]=="BR" and r["resolver"]=="tv" and r["authorization"]=="official_publisher_candidate"
-                    assert r["urls"] and all(permitted(u,cfg["tv"]["publisher_suffixes"]) for u in r["urls"])
+                    assert r["urls"] and all(permitted(u,publisher_domains(cfg,r.get("source_id","iptv_org_br"))) for u in r["urls"])
                 else:
                     assert r["resolver"]=="archive" and r["authorization"]=="item_license_declared" and licensed(r,cfg)
             prior=merge_ids(prior,rows,cap)
