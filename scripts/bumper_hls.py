@@ -61,6 +61,8 @@ class Session:
     failed:bool=False
     final:object=None
     last_manifest:object=None
+    real_announced:bool=False
+    prefix_breaks:list=field(default_factory=list)
 
 class Bumpers:
     def __init__(self,bridge):
@@ -136,17 +138,18 @@ class Bumpers:
             elif s.failed:
                 # Startup failure only; don't claim media playback or retry indefinitely.
                 fallback=self.append(s,"fallback_offline")
-                body=render(0,s.prefix+fallback,(len(s.prefix),) if s.prefix else (),end=True)
+                body=render(0,s.prefix+fallback,tuple(s.prefix_breaks)+((len(s.prefix),) if s.prefix else ()),end=True)
                 s.final=body
             elif s.ready:
                 try:
-                    raw=await self.bridge.ready(ident)
+                    raw=s.last_manifest if not s.real_announced else await self.bridge.ready(ident)
                     seq,real,ended=parse_manifest(raw,REAL_SEG)
+                    s.real_announced=True
                     if seq<s.origin_seq:raise ValueError("source sequence reset")
                     if seq==s.origin_seq:
-                        body=render(0,s.prefix+real,(len(s.prefix),) if s.prefix else (),end=ended)
+                        body=render(0,s.prefix+real,tuple(s.prefix_breaks)+((len(s.prefix),) if s.prefix else ()),end=ended)
                     else:
-                        body=render(len(s.prefix)+seq-s.origin_seq,real,disc_seq=1 if s.prefix else 0,end=ended)
+                        body=render(len(s.prefix)+seq-s.origin_seq,real,disc_seq=len(s.prefix_breaks)+(1 if s.prefix else 0),end=ended)
                 except Exception:
                     # A running stream has its own timeline; never rewind to a startup clip.
                     raise web.HTTPServiceUnavailable(text="stream unavailable")
@@ -154,11 +157,11 @@ class Bumpers:
                 # The clip is static pre-rendered media, not a success receipt.
                 # Extend once if the initial clip is almost exhausted before VOD buffer is ready.
                 if s.row["group"]=="cine" and len(s.prefix)==len(self.assets["loading_cine"]) and time.monotonic()-s.started>=12:
+                    s.prefix_breaks.append(len(s.prefix))
                     s.prefix+=self.append(s,"loading_cine")
-                    body=render(0,s.prefix,(len(self.assets["loading_cine"]),))
+                    body=render(0,s.prefix,tuple(s.prefix_breaks))
                 else:
-                    breaks=(len(self.assets["loading_cine"]),) if s.row["group"]=="cine" and len(s.prefix)>len(self.assets["loading_cine"]) else ()
-                    body=render(0,s.prefix,breaks)
+                    body=render(0,s.prefix,tuple(s.prefix_breaks))
             return web.Response(body=body,content_type="application/vnd.apple.mpegurl",headers=HDR)
 
 def register(app,bridge):
