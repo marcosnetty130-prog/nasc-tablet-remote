@@ -35,12 +35,21 @@ def m3u(body):
     for line in body.decode("utf-8-sig").splitlines():
         if line.startswith("#EXTINF:"):
             a=dict(re.findall(r'([\w-]+)="([^"]*)"',line))
-            meta=dict(tvg_id=a.get("tvg-id","").split("@")[0].lower(),title=line.split(",",1)[-1],logo=a.get("tvg-logo",""),category=a.get("group-title","TV"))
+            meta=dict(tvg_id=a.get("tvg-id","").split("@")[0].lower(),title=re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)',line,maxsplit=1)[-1],logo=a.get("tvg-logo",""),category=a.get("group-title","TV"))
         elif meta and line.startswith(("https://","http://")):
             yield dict(meta,url=line.strip());meta=None
 def tv_index(cfg):
     tv=cfg["tv"];br=list(m3u(fetch(tv["roots"][0])));pt={r["tvg_id"] for r in m3u(fetch(tv["roots"][1]))}
     found={}
+    # Generated country playlist can omit alternate origins for the same channel.
+    # Join the upstream stream directory against the BR/PT metadata by stable ID.
+    meta={x["tvg_id"]:x for x in br if x["logo"]}
+    for root in tv.get("alternate_roots",[]):
+        try:
+            for x in m3u(fetch(root)):
+                if x["tvg_id"] in meta:
+                    br.append(dict(meta[x["tvg_id"]],url=x["url"]))
+        except Exception as e:print("TV_ALT_ERROR",type(e).__name__,flush=True)
     for x in br:
         i=x["tvg_id"]
         if not i.endswith(".br") or i not in pt or not x["logo"]:continue
@@ -66,7 +75,9 @@ def media_files(doc):
 def archive_row(i,doc,cfg):
     m=doc.get("metadata",{});t=m.get("title","")
     if not isinstance(t,str) or not t.strip() or BAD.search(t) or m.get("mediatype")!="movies" or not licensed(m,cfg):return None
-    if not any(str(v).casefold() in PT for v in strings(m.get("language"))):return None
+    explicit=any(str(v).casefold().strip() in PT for v in strings(m.get("language")))
+    evidence=" ".join([t]+[str(v) for k in ("subject","collection","description") for v in strings(m.get(k))])
+    if not explicit and not re.search(r"(?i)\b(?:dublado em portugu[eê]s|dublagem brasileira|[aá]udio (?:em )?portugu[eê]s|pt-br|cinema brasileiro)\b",evidence):return None
     # An individual episode needs explicit episode identity; no entire-season bundles.
     series=m.get("series");season=m.get("season");episode=m.get("episode")
     if series or season or episode:
@@ -80,7 +91,7 @@ def archive_row(i,doc,cfg):
     files=media_files(doc)
     eligible=[f for f in files if duration(f.get("length") or f.get("duration") or m.get("runtime"))>=minimum]
     if not eligible:return None
-    row=dict(id=stable_id("ia",i),kind="cine",title=t.strip(),poster="https://archive.org/services/img/"+U.quote(i,safe=""),category=category,work_type=work,duration=duration(eligible[0].get("length") or eligible[0].get("duration") or m.get("runtime")),language="pt-BR",language_evidence="archive item metadata",archive_identifier=i,source_type="archive",source_ref=i,resolver="archive",state="metadata_only",authorization="item_license_declared",licenseurl=m.get("licenseurl"))
+    row=dict(id=stable_id("ia",i),kind="cine",title=t.strip(),poster="https://archive.org/services/img/"+U.quote(i,safe=""),category=category,work_type=work,duration=duration(eligible[0].get("length") or eligible[0].get("duration") or m.get("runtime")),language="pt-BR",language_evidence="archive language field" if explicit else "archive Portuguese textual evidence",archive_identifier=i,source_type="archive",source_ref=i,resolver="archive",state="metadata_only",authorization="item_license_declared",licenseurl=m.get("licenseurl"))
     if work=="episode":row.update(series=series,season=season,episode=episode)
     return row
 def cine_index(cfg):
@@ -97,7 +108,7 @@ def cine_index(cfg):
         try:
             row=archive_row(i,archive_meta(i),cfg)
             if row:
-                identity=(re.sub(r"\\W+","",row["title"].casefold()),row.get("series"),row.get("season"),row.get("episode"))
+                identity=(re.sub(r"\W+","",row["title"].casefold()),row.get("series"),row.get("season"),row.get("episode"))
                 if identity not in seen:rows.append(row);seen.add(identity)
         except Exception:errors+=1
         if len(rows)>=cfg["limits"]["cine"]:break
