@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "description": "Only public HTTPS pages or feeds containing media you are authorized to download and redistribute. Never include credentials, signed URLs, cookies or private hosts in this public repository.",
+  "sources": [],
+  "example_disabled": {
+    "id": "meu_acervo",
+    "enabled": false,
+    "kind": "cine",
+    "url": "https://example.invalid/catalog.json",
+    "allowed_hosts": [
+      "example.invalid",
+      "media.example.invalid"
+    ],
+    "language": "pt-BR",
+    "authorization": "authorized_download",
+    "rights_reference": "URL pública ou referência da autorização do titular"
+  },
+  "supported_feed": {
+    "items": [
+      {
+        "title": "Título informado pelo titular",
+        "description": "Descrição original",
+        "year": 2026,
+        "genres": [
+          "Comédia"
+        ],
+        "language": "pt-BR",
+        "poster": "https://example.invalid/capa.jpg",
+        "variants": [
+          {
+            "url": "https://media.example.invalid/filme-480p.mp4",
+            "height": 480,
+            "codec": "h264",
+            "language": "pt-BR",
+            "bytes": 300000000
+          },
+          {
+            "url": "https://media.example.invalid/filme-720p.mkv",
+            "height": 720,
+            "codec": "hevc",
+            "language": "pt-BR",
+            "bytes": 700000000
+          }
+        ]
+      }
+    ]
+  }
+}
