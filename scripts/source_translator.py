@@ -142,10 +142,12 @@ def archive_search(url,page=1):
     if u.path.startswith("/details/"):return archive_item(urllib.parse.unquote(u.path.split("/")[2]))
     q=urllib.parse.parse_qs(u.query).get("q",[""])[0]
     if not q:return []
-    q="("+q+") AND mediatype:movies AND (licenseurl:*creativecommons.org/publicdomain/* OR licenseurl:*creativecommons.org/licenses/by/* OR licenseurl:*creativecommons.org/licenses/by-sa/*)"
+    q="("+q+") AND mediatype:movies AND licenseurl:*creativecommons.org*"
     params=urllib.parse.urlencode({"q":q,"fl[]":"identifier","rows":80,"page":page,"output":"json","sort[]":"identifier asc"})
     data=json.loads(fetch("https://archive.org/advancedsearch.php?"+params)[0])
-    ids=[x["identifier"] for x in data.get("response",{}).get("docs",[]) if x.get("identifier")]
+    response=data.get("response")
+    if not isinstance(response,dict) or not isinstance(response.get("docs"),list):raise ValueError("archive_search_invalid_response")
+    ids=[x["identifier"] for x in response["docs"] if x.get("identifier")]
     def work(i):
         try:return archive_item(i)
         except Exception:return []

@@ -26,4 +26,8 @@ class TestTranslator(unittest.TestCase):
   doc={"metadata":{"mediatype":"movies","licenseurl":"https://creativecommons.org/publicdomain/mark/1.0/","language":"por","title":"Filme","date":"1980"},"files":[{"name":"arquivo real.mp4","height":"360","width":"640","length":"3000","size":"1000"}]}
   with patch.object(t,"fetch",return_value=(json.dumps(doc),"https://archive.org/")):
    self.assertEqual(t.archive_item("filme")[0]["url"],"https://archive.org/download/filme/arquivo%20real.mp4")
+ def test_archive_search_error_not_empty(self):
+  with patch.object(t,"fetch",return_value=('{"error":"invalid query"}',"https://archive.org/")):
+   with self.assertRaisesRegex(ValueError,"archive_search_invalid_response"):
+    t.archive_search("https://archive.org/advancedsearch.php?q=language%3Apor")
 if __name__=="__main__":unittest.main()
