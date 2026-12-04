@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:01:29.724515+00:00",
+  "generated_utc": "2026-12-04T01:09:27.307547+00:00",
   "items": [
     {
       "id": "tv_senado",
@@ -749,7 +749,7 @@
     {
       "id": "custom_cdae1c8fb7fe3cc71a61",
       "title": "Plena TV (720p)",
-      "reason": "incompatible_native_codec",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -1421,7 +1421,7 @@
     {
       "id": "custom_f3443a2db2bed7101359",
       "title": "TV A Folha (720p)",
-      "reason": "http_404",
+      "reason": "CalledProcessError",
       "status": "QUARANTINE"
     },
     {
@@ -1481,7 +1481,7 @@
     {
       "id": "custom_06d0174691512ae8531e",
       "title": "TV Brasil Oeste (720p)",
-      "reason": "http_403",
+      "reason": "CalledProcessError",
       "status": "QUARANTINE"
     },
     {
@@ -1757,7 +1757,7 @@
     {
       "id": "custom_26f34869a8ee67dcffa6",
       "title": "TV Terceiro Anjo (360p)",
-      "reason": "incompatible_native_codec",
+      "reason": "CalledProcessError",
       "status": "QUARANTINE"
     },
     {
@@ -2045,7 +2045,7 @@
     {
       "id": "custom_2c634ea2e6e0c1b92e53",
       "title": "Bahrain Sports 2 (720p) [Not 24/7]",
-      "reason": "incompatible_native_codec",
+      "reason": "http_404",
       "status": "QUARANTINE"
     },
     {
@@ -2765,7 +2765,7 @@
     {
       "id": "custom_0239fbdd8cb5eb8af01d",
       "title": "IRIB 3 (1082p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -2808,6 +2808,12 @@
       "id": "custom_44e4b2823975eefd709c",
       "title": "Kozoom TV (1080p)",
       "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1f20bde3c6c30abc6157",
+      "title": "KTV Sport Plus (1080p)",
+      "reason": "invalid_m3u_header",
       "status": "QUARANTINE"
     },
     {
@@ -2933,7 +2939,7 @@
     {
       "id": "custom_52106023c29f25f73a50",
       "title": "MMA-TV.com (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -2971,21 +2977,6 @@
       "title": "Mpira TV (1080p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
-    },
-    {
-      "source_line": 15,
-      "status": "QUARANTINE",
-      "reason": "http_404"
-    },
-    {
-      "source_line": 20,
-      "status": "QUARANTINE",
-      "reason": "http_404"
-    },
-    {
-      "source_line": 35,
-      "status": "QUARANTINE",
-      "reason": "http_404"
     }
   ]
 }

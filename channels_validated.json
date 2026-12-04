@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:01:29.725352+00:00",
+  "generated_utc": "2026-12-04T01:09:27.308520+00:00",
   "status": "ready",
   "items": [
     {
@@ -64,26 +64,6 @@
       "audio_language": "und"
     },
     {
-      "id": "custom_1f20bde3c6c30abc6157",
-      "title": "KTV Sport Plus (1080p)",
-      "category": "sports",
-      "source": "manual_public",
-      "description": "",
-      "poster": "https://i.imgur.com/l4oX0gf.png",
-      "url": "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8",
-      "tvg_id": "KTVSportPlus.kw@SD",
-      "validation": "runner_probe",
-      "width": 426,
-      "height": 240,
-      "profile": "Constrained Baseline",
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_sample_rate": "48000",
-      "selected_url": "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8",
-      "display_aspect_ratio": "71:40",
-      "audio_language": "und"
-    },
-    {
       "id": "sbt_news",
       "title": "SBT News",
       "category": "TV Aberta",
@@ -96,7 +76,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/8a004085-1677-4951-ad11-29657b500938:CHS/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/6ea6342c-130e-4329-8920-df55d14223dd:TUL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
     }
@@ -600,7 +580,7 @@
     },
     {
       "id": "custom_cdae1c8fb7fe3cc71a61",
-      "reason": "incompatible_native_codec"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_6d184034600e86ad1830",
@@ -1048,7 +1028,7 @@
     },
     {
       "id": "custom_f3443a2db2bed7101359",
-      "reason": "http_404"
+      "reason": "CalledProcessError"
     },
     {
       "id": "custom_895b647fb91b0134835a",
@@ -1088,7 +1068,7 @@
     },
     {
       "id": "custom_06d0174691512ae8531e",
-      "reason": "http_403"
+      "reason": "CalledProcessError"
     },
     {
       "id": "custom_fd18b171d1fc2bdaefd1",
@@ -1272,7 +1252,7 @@
     },
     {
       "id": "custom_26f34869a8ee67dcffa6",
-      "reason": "incompatible_native_codec"
+      "reason": "CalledProcessError"
     },
     {
       "id": "custom_315e3adaa6422470b491",
@@ -1464,7 +1444,7 @@
     },
     {
       "id": "custom_2c634ea2e6e0c1b92e53",
-      "reason": "incompatible_native_codec"
+      "reason": "http_404"
     },
     {
       "id": "custom_d9b3a8ec951b76a597dd",
@@ -1944,7 +1924,7 @@
     },
     {
       "id": "custom_0239fbdd8cb5eb8af01d",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_15db0f534f6415456a70",
@@ -1973,6 +1953,10 @@
     {
       "id": "custom_44e4b2823975eefd709c",
       "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_1f20bde3c6c30abc6157",
+      "reason": "invalid_m3u_header"
     },
     {
       "id": "custom_01c7b1740f885e580ae0",
@@ -2056,7 +2040,7 @@
     },
     {
       "id": "custom_52106023c29f25f73a50",
-      "reason": "incompatible_native_codec"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_8300b1a07956ae00f43d",
@@ -2085,74 +2069,29 @@
   ],
   "source_audit": [
     {
-      "line": 3,
+      "line": 5,
       "status": "discovered",
       "discovered": 314
     },
     {
-      "line": 11,
-      "status": "duplicate_url",
-      "original_line": 3
-    },
-    {
-      "line": 15,
-      "status": "http_404",
-      "discovered": 0
-    },
-    {
-      "line": 20,
-      "status": "http_404",
-      "discovered": 0
-    },
-    {
-      "line": 25,
+      "line": 6,
       "status": "discovered",
       "discovered": 371
     },
     {
-      "line": 29,
+      "line": 7,
       "status": "discovered",
       "discovered": 500
     },
     {
-      "line": 30,
+      "line": 8,
       "status": "discovered",
       "discovered": 500
     },
     {
-      "line": 35,
-      "status": "http_404",
-      "discovered": 0
-    },
-    {
-      "line": 39,
-      "status": "duplicate_url",
-      "original_line": 3
-    },
-    {
-      "line": 44,
-      "status": "duplicate_url",
-      "original_line": 15
-    },
-    {
-      "line": 48,
-      "status": "duplicate_url",
-      "original_line": 30
-    },
-    {
-      "line": 49,
+      "line": 9,
       "status": "discovered",
       "discovered": 335
-    },
-    {
-      "line": 53,
-      "status": "duplicate_url",
-      "original_line": 25
-    },
-    {
-      "line": 57,
-      "status": "duplicate_url",
-      "original_line": 29
     }
   ],
   "probe_count": 500
