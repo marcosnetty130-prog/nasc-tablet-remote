@@ -1,0 +1,68 @@
+"""Free SSH tunnel supervisor: pinned server key, authenticated ingress, local state only."""
+import os,re,subprocess,time,threading,urllib.request,urllib.error,json
+from pathlib import Path
+BASE=Path.home()/"nasc-twist"
+CONF=BASE/"config"
+PIN="SHA256:pG6qrBxubYfWa1Zadu/V0NUgjEDiBds/7e2xzte/QNM"
+def pin():
+    path=CONF/"localhost-run-known-hosts"
+    data=subprocess.check_output(["ssh-keyscan","-T","5","-t","ed25519","localhost.run"],stderr=subprocess.DEVNULL,timeout=10)
+    fp=subprocess.check_output(["ssh-keygen","-lf","-"],input=data,timeout=5).decode()
+    if PIN not in fp:raise RuntimeError("host key mismatch")
+    path.write_bytes(data);path.chmod(0o600)
+    return path
+def verify(origin):
+    token=(CONF/"stream.key").read_text().strip()
+    req=urllib.request.Request(origin+"/health",headers={"X-Stream-Key":token})
+    with urllib.request.urlopen(req,timeout=12) as r:
+        if r.status!=200 or not json.load(r).get("authenticated"):raise RuntimeError("health failure")
+    try:urllib.request.urlopen(origin+"/health",timeout=8)
+    except urllib.error.HTTPError as e:
+        if e.code!=404:raise
+    else:raise RuntimeError("unauthenticated exposure")
+def publish(origin):
+    from private_bridge_playlist import export
+    from everest_playlists import atomic
+    ids=set(json.loads((CONF/"external_allowed.json").read_text())) if (CONF/"external_allowed.json").exists() else set()
+    rows=[r for r in json.loads((BASE/"catalog_index.json").read_text())["items"] if r["id"] in ids]
+    token=(CONF/"stream.key").read_text().strip()
+    for kind in ("tv","cine"):
+        data,n=export(rows,origin,token,kind,origin,metadata_only=True)
+        if n:
+            p=BASE/"catalog"/(kind+"_lazy_https.m3u");atomic(p,data);p.chmod(0o600)
+        print("TUNNEL_EXPORT",kind,n,flush=True)
+    p=CONF/"tunnel_origin";tmp=p.with_suffix(".incoming");tmp.write_text(origin+"\n");tmp.chmod(0o600);tmp.replace(p)
+def main():
+    os.umask(0o077)
+    while True:
+        p=None
+        try:
+            known=pin()
+            p=subprocess.Popen(["ssh","-T","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","UserKnownHostsFile="+str(known),"-o","GlobalKnownHostsFile=/dev/null","-o","HostKeyAlgorithms=ssh-ed25519","-o","IdentitiesOnly=yes","-o","IdentityFile=none","-o","ConnectTimeout=12","-o","ServerAliveInterval=20","-o","ServerAliveCountMax=2","-o","ExitOnForwardFailure=yes","-R","80:127.0.0.1:8791","nokey@localhost.run"],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+            origins=[]
+            def read():
+                for line in p.stdout:
+                    for m in re.findall(r"https://[a-zA-Z0-9-]+\.(?:lhr\.life|lhr\.rocks|localhost\.run)(?![a-zA-Z0-9.-])",line):
+                        origins.append(m)
+            threading.Thread(target=read,daemon=True).start()
+            for _ in range(15):
+                if p.poll() is not None or origins:break
+                time.sleep(2)
+            if not origins:raise RuntimeError("no public origin")
+            origin=origins[-1];verify(origin);publish(origin)
+            print("TUNNEL_HEALTH_OK",origin,flush=True)
+            while p.poll() is None:
+                time.sleep(20)
+                verify(origin)
+                if origins[-1]!=origin:
+                    origin=origins[-1];verify(origin)
+                publish(origin)
+        except Exception as e:print("TUNNEL_RETRY",type(e).__name__,flush=True)
+        finally:
+            if p and p.poll() is None:
+                p.terminate()
+                try:p.wait(timeout=5)
+                except subprocess.TimeoutExpired:p.kill();p.wait()
+            (CONF/"tunnel_origin").unlink(missing_ok=True)
+        time.sleep(20)
+if __name__=="__main__":main()
