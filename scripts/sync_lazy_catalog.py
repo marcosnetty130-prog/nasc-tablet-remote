@@ -6,6 +6,14 @@ from private_bridge_playlist import export
 from everest_playlists import atomic
 BASE=Path.home()/"nasc-twist"
 ROOT="https://raw.githubusercontent.com/marcosnetty130-prog/nasc-tablet-remote/main/data/"
+def merge_ids(prior,rows,cap,removed=()):
+    """Preserve IDs unless an explicit authoritative tombstone names them."""
+    removed=set(removed)
+    merged={r["id"]:r for r in prior if r["id"] not in removed}
+    for r in rows:
+        if r["id"] in removed:continue
+        if r["id"] in merged or len(merged)<cap:merged[r["id"]]=r
+    return list(merged.values())
 def sync(base=BASE):
     os.umask(0o077)
     cfg=json.loads((base/"catalog_sources.json").read_text())
@@ -27,10 +35,13 @@ def sync(base=BASE):
                     assert r["urls"] and all(permitted(u,cfg["tv"]["publisher_suffixes"]) for u in r["urls"])
                 else:
                     assert r["resolver"]=="archive" and r["authorization"]=="item_license_declared" and licensed(r,cfg)
-            if len(rows)>=len(prior):prior=rows
+            prior=merge_ids(prior,rows,cap)
         except Exception as e:print("SYNC_RETAIN",kind,type(e).__name__,flush=True)
         combined+=prior
-    if combined:atom(p,{"schema":1,"state":"metadata_only","items":combined})
+    if combined:
+        for kind in ("tv","cine"):
+            atom(base/"catalog"/("catalog_"+kind+".json"),{"schema":1,"state":"metadata_only","items":[r for r in combined if r["kind"]==kind]})
+        atom(p,{"schema":1,"state":"metadata_only","items":combined})
     key=(base/"config/stream.key").read_text().strip()
     origin_file=base/"config/https_origin"
     origin=origin_file.read_text().strip() if origin_file.exists() else "http://192.168.0.81:8787"
