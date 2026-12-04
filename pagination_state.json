@@ -3,22 +3,22 @@
   "collections": {
     "feature_films": {
       "page": 1,
-      "offset": 12,
+      "offset": 18,
       "done": false
     },
     "classic_tv": {
       "page": 1,
-      "offset": 12,
+      "offset": 18,
       "done": false
     },
     "moviesandfilms": {
       "page": 1,
-      "offset": 12,
+      "offset": 18,
       "done": false
     },
     "television": {
       "page": 1,
-      "offset": 12,
+      "offset": 18,
       "done": false
     }
   }
