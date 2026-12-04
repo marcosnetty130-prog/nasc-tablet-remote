@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:09:31.392902+00:00",
+  "generated_utc": "2026-12-04T01:17:30.532078+00:00",
   "status": "no_compatible_sources",
   "items": [],
   "rejected": [
@@ -73,6 +73,22 @@
       "reason": "duration_below_cinema_minimum"
     }
   ],
-  "source_audit": [],
+  "source_audit": [
+    {
+      "line": 11,
+      "status": "no_direct_media",
+      "discovered": 0
+    },
+    {
+      "line": 16,
+      "status": "http_404",
+      "discovered": 0
+    },
+    {
+      "line": 20,
+      "status": "http_404",
+      "discovered": 0
+    }
+  ],
   "probe_count": 17
 }

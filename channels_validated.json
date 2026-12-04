@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:09:27.308520+00:00",
+  "generated_utc": "2026-12-04T01:17:21.155872+00:00",
   "status": "ready",
   "items": [
     {
@@ -20,26 +20,6 @@
       "audio_codec": "aac",
       "audio_sample_rate": "44100",
       "selected_url": "https://stmv1.srvif.com/classique/classique/playlist.m3u8",
-      "display_aspect_ratio": "16:9",
-      "audio_language": "und"
-    },
-    {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "title": "ElyTV (360p)",
-      "category": "entertainment",
-      "source": "manual_public",
-      "description": "",
-      "poster": "https://i.imgur.com/1eHNe91.png",
-      "url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
-      "tvg_id": "ElyTV.br@SD",
-      "validation": "runner_probe",
-      "width": 640,
-      "height": 360,
-      "profile": "Constrained Baseline",
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_sample_rate": "44100",
-      "selected_url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "und"
     },
@@ -70,15 +50,15 @@
       "url": "https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8",
       "source": "public broadcaster stream",
       "validation": "runner_probe",
-      "width": 320,
-      "height": 180,
+      "width": 416,
+      "height": 234,
       "profile": "Constrained Baseline",
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/6ea6342c-130e-4329-8920-df55d14223dd:TUL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/221b678c-241e-4747-af95-0a923070c576:TUL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
-      "audio_language": "por"
+      "audio_language": "und"
     }
   ],
   "rejected": [
@@ -321,6 +301,10 @@
     {
       "id": "custom_f26c3ac543abce065f3f",
       "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_2c23308faf76abce07a5",
@@ -580,7 +564,7 @@
     },
     {
       "id": "custom_cdae1c8fb7fe3cc71a61",
-      "reason": "timeout_3s"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_6d184034600e86ad1830",
@@ -788,7 +772,7 @@
     },
     {
       "id": "custom_729c16cdb5653e846c14",
-      "reason": "incompatible_native_codec"
+      "reason": "CalledProcessError"
     },
     {
       "id": "custom_5b9b5659aaa4b2df08a8",
@@ -1040,7 +1024,7 @@
     },
     {
       "id": "custom_94ad9d7a2b279d8e0ee6",
-      "reason": "incompatible_native_codec"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_a8412e1baff4db0cf69b",
@@ -1252,7 +1236,7 @@
     },
     {
       "id": "custom_26f34869a8ee67dcffa6",
-      "reason": "CalledProcessError"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_315e3adaa6422470b491",
@@ -1372,7 +1356,7 @@
     },
     {
       "id": "custom_d513cdcfc18f8e2aa9ed",
-      "reason": "incompatible_native_codec"
+      "reason": "StopIteration"
     },
     {
       "id": "custom_60fd4b33c4aab41abe12",
@@ -1444,7 +1428,7 @@
     },
     {
       "id": "custom_2c634ea2e6e0c1b92e53",
-      "reason": "http_404"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_d9b3a8ec951b76a597dd",
@@ -1812,7 +1796,7 @@
     },
     {
       "id": "custom_f41ab190989693c3fe9a",
-      "reason": "incompatible_native_codec"
+      "reason": "invalid_m3u_header"
     },
     {
       "id": "custom_5628bddc8b529ad83e01",
@@ -1972,7 +1956,7 @@
     },
     {
       "id": "custom_61686056b6f7a515a1ac",
-      "reason": "incompatible_native_codec"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_c3e1483ebeef69fe5f62",
@@ -2040,7 +2024,7 @@
     },
     {
       "id": "custom_52106023c29f25f73a50",
-      "reason": "timeout_3s"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_8300b1a07956ae00f43d",

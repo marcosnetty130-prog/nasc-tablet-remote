@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:09:27.307547+00:00",
+  "generated_utc": "2026-12-04T01:17:21.155093+00:00",
   "items": [
     {
       "id": "tv_senado",
@@ -360,6 +360,12 @@
       "id": "custom_f26c3ac543abce065f3f",
       "title": "Elemental Channel (1080p)",
       "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "title": "ElyTV (360p)",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -749,7 +755,7 @@
     {
       "id": "custom_cdae1c8fb7fe3cc71a61",
       "title": "Plena TV (720p)",
-      "reason": "timeout_3s",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -1061,7 +1067,7 @@
     {
       "id": "custom_729c16cdb5653e846c14",
       "title": "RBATV (720p)",
-      "reason": "incompatible_native_codec",
+      "reason": "CalledProcessError",
       "status": "QUARANTINE"
     },
     {
@@ -1439,7 +1445,7 @@
     {
       "id": "custom_94ad9d7a2b279d8e0ee6",
       "title": "TV Alternativa (410p)",
-      "reason": "incompatible_native_codec",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -1757,7 +1763,7 @@
     {
       "id": "custom_26f34869a8ee67dcffa6",
       "title": "TV Terceiro Anjo (360p)",
-      "reason": "CalledProcessError",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -1937,7 +1943,7 @@
     {
       "id": "custom_d513cdcfc18f8e2aa9ed",
       "title": "30A Golf Kingdom (720p)",
-      "reason": "incompatible_native_codec",
+      "reason": "StopIteration",
       "status": "QUARANTINE"
     },
     {
@@ -2045,7 +2051,7 @@
     {
       "id": "custom_2c634ea2e6e0c1b92e53",
       "title": "Bahrain Sports 2 (720p) [Not 24/7]",
-      "reason": "http_404",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2597,7 +2603,7 @@
     {
       "id": "custom_f41ab190989693c3fe9a",
       "title": "FON TV (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "invalid_m3u_header",
       "status": "QUARANTINE"
     },
     {
@@ -2837,7 +2843,7 @@
     {
       "id": "custom_61686056b6f7a515a1ac",
       "title": "Lazio Style Channel HD (720p)",
-      "reason": "incompatible_native_codec",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -2939,7 +2945,7 @@
     {
       "id": "custom_52106023c29f25f73a50",
       "title": "MMA-TV.com (1080p)",
-      "reason": "timeout_3s",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
