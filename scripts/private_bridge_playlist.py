@@ -18,7 +18,7 @@ def export(receipts,base,token,kind,https_origin=None):
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}",ident) or ident in seen or r.get("kind")!=kind:continue
         if not all(r.get(k) is True for k in ("authorized","fresh_av_sample","language_verified","aspect_verified")):continue
         if not (r.get("rights_verified") is True or (r.get("owner_authorized") is True and r.get("private_source") is True)):continue
-        if r.get("audio_language") not in ("pt-BR","por","pt") or r.get("video_codec")!="h264" or r.get("profile") not in ("Baseline","Constrained Baseline","Main") or r.get("audio_codec")!="aac" or r.get("audio_sample_rate") not in (44100,"44100"):continue
+        if r.get("audio_language") not in ("pt-BR","por","pt") or r.get("video_codec")!="h264" or r.get("profile") not in ("Baseline","Constrained Baseline","Main") or r.get("audio_codec")!="aac" or r.get("audio_sample_rate") not in (44100,"44100",48000,"48000"):continue
         w,h=(640,360) if kind=="tv" else (854,480)
         if not (0<int(r.get("width",0))<=w and 0<int(r.get("height",0))<=h):continue
         if not r.get("title") or not (r.get("poster") or r.get("logo")):continue
@@ -27,7 +27,8 @@ def export(receipts,base,token,kind,https_origin=None):
         if kind=="cine" and r["category"]=="Séries" and not (r.get("series") and type(r.get("season")) is int and type(r.get("episode")) is int):continue
         endpoint=base.rstrip("/")+"/stream/"+token+"/"+ident+"/index.m3u8"
         rows.append(dict(r,url360=endpoint,selected_url=endpoint,origin_url=endpoint));seen.add(ident)
-    return m3u(rows[:49 if kind=="tv" else 300],kind),len(rows)
+    rows=rows[:49 if kind=="tv" else 300]
+    return m3u(rows,kind),len(rows)
 def main():
     p=argparse.ArgumentParser();p.add_argument("--receipts",required=True);p.add_argument("--base",required=True);p.add_argument("--kind",choices=["tv","cine"],required=True);p.add_argument("--output",required=True);a=p.parse_args()
     path=Path(a.output).resolve()
