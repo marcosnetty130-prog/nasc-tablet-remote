@@ -24,7 +24,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Test legacy adapter
-        run: python3 scripts/test_tablet_adapter.py
+        run: |
+          python3 scripts/test_tablet_adapter.py
+          python3 scripts/test_pt_catalog.py
       - name: Merge current validated inputs and publish
         env:
           GH_TOKEN: ${{ github.token }}

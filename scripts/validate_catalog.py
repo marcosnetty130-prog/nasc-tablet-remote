@@ -322,6 +322,8 @@ def probe(row,kind):
         url=compatible_variant(safe(row.get(key,"")))
         p=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","5000000","-analyzeduration","2500000","-probesize","524288","-show_streams","-show_format","-of","json",url],capture_output=True,text=True,timeout=15,check=True)
         d=json.loads(p.stdout);v=next(s for s in d["streams"] if s["codec_type"]=="video");a=next(s for s in d["streams"] if s["codec_type"]=="audio")
+        from cine_catalog_store import portuguese
+        if not portuguese(a.get("tags",{}).get("language","und")):return None,"audio_language_not_portuguese"
         if kind=="movies":
             duration=float(d.get("format",{}).get("duration",0))
             if not __import__("math").isfinite(duration) or duration<(900 if row.get("category")=="Séries" else 2700):return None,"duration_below_cinema_minimum"
@@ -401,7 +403,9 @@ def main():
             # Source entries remain untouched; no credentials or raw URLs are copied into the report.
             quarantine.extend({"source_line":a["line"],"status":"QUARANTINE","reason":a["status"]} for a in SOURCE_AUDIT.get(kind,[]) if a["status"] not in ("discovered","duplicate_url"))
             Path("quarantine.json").write_text(json.dumps({"schema":1,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":quarantine},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        from cine_catalog_store import curate_tv
         fresh={x["id"]:x for x,s in results if x is not None}
+        if kind=="channels":fresh={x["id"]:x for x in curate_tv(fresh.values())}
         # The tablet accepts at most 100 channel rows and 60 movie rows.
         fresh=dict(list(fresh.items())[:(100 if kind=="channels" else 60)])
         rejected=[{"id":r["id"],"reason":s} for r,(x,s) in zip(rows,results) if x is None]

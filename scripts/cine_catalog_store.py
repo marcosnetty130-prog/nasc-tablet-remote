@@ -76,6 +76,45 @@ def append_sanitized(rows,path="generated/cine_sanitized.json",source="minhas_fo
         return sorted(result,key=lambda x:0 if x.get("priority") in (1,100) else 1)
     except (ValueError,OSError,KeyError,TypeError):return rows
 
+def portuguese(lang):
+    return str(lang or "").strip().lower().replace("_","-") in ("por","pt","pt-br","pt-pt","pob","portuguese","português")
+def clean_title(value):
+    import html
+    value=html.unescape(re.sub(r"<[^>]+>"," ",str(value or "")))
+    value=re.sub(r"(?i)\s*[\[(]?(?:1080p|720p|480p|360p|h264|x264|web-dl|dvdrip|brrip|dublado|legendado)[\])]?\s*$","",value)
+    return re.sub(r"\s+"," ",value).strip(" -_.")[:150]
+def pt_cine(row):
+    if not portuguese(row.get("audio_language")):return False
+    if not accepted(row):return False
+    title=clean_title(row.get("title"))
+    if not title or re.search(r"(?i)\b(trailer|teaser|preview|sample|clip|entrevista|interview|ceremony|cerimônia|newsreel|excerpt|making.of|compilation|compilação|music video|videoclipe|full album|documentary|documentário)\b",title):return False
+    # Require a genuine film/episode classification; old untagged rows are quarantined.
+    return True
+def pt_tv(row):
+    return portuguese(row.get("audio_language"))
+def curate_cine(rows):
+    out=[]
+    for row in rows:
+        if not pt_cine(row):continue
+        x=dict(row)
+        x["title"]=clean_title(x["title"])
+        if x["category"]=="Séries":
+            x["series"]=clean_title(x["series"])
+            x["title"]=f'{x["series"]} — T{x["season"]:02d}E{x["episode"]:02d}'
+        # Preserve only a real image reference, never label generated placeholders as covers.
+        if not x.get("poster_origin") and str(x.get("poster","")).startswith(("https://","http://")):x["poster_origin"]=x["poster"]
+        out.append(x)
+    return out
+def curate_tv(rows):
+    cats={"news":"Notícias","news;general":"Notícias","sports":"Esportes","kids":"Infantil","entertainment":"Entretenimento","movies":"Filmes","series":"Séries","music":"Música","documentary":"Documentários","general":"TV Aberta","education":"Educação","legislative":"Legislativo","religious":"Religioso","religion":"Religioso"}
+    out=[]
+    for row in rows:
+        if not pt_tv(row):continue
+        x=dict(row);x["title"]=clean_title(x.get("title"))
+        c=str(x.get("category","")).strip();x["category"]=cats.get(c.casefold(),c if c in cats.values() else "Outros")
+        if x["title"]:out.append(x)
+    return out
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("mode",choices=["prepare","publish"])
@@ -86,8 +125,8 @@ def main():
     # Only independently validated direct media can enter; never convert metadata into playback claims.
     manual["items"]=[dict(x,priority=1,source_input="minhas_fontes_cine.txt") for x in manual["items"] if x.get("source")=="manual_public" or x.get("source")=="archive_org"]
     if a.mode=="prepare":
-        write("cine_catalog.json",payload(append_sanitized(merge(manual,master,prior)),"discovery_workspace"));return
-    rows=append_sanitized(merge(manual,master,prior,load(a.result)))
+        write("cine_catalog.json",payload(curate_cine(append_sanitized(merge(manual,master,prior))),"discovery_workspace"));return
+    rows=curate_cine(append_sanitized(merge(manual,master,prior,load(a.result))))
     write("cine_catalog_full.json",payload(rows,"master_validated"))
     p=Path("cine_catalog_playable.jsonl");tmp=p.with_suffix(".incoming")
     with tmp.open("wb") as f:

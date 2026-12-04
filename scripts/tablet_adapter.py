@@ -23,16 +23,17 @@ def from_catalog(row,registry):
     # Only an explicitly approved media origin with a declared rights reference.
     rights=source.get("rights_reference","")
     if not rights.startswith("https://") or row.get("rights_reference")!=rights or urllib.parse.urlsplit(url).hostname not in source.get("allowed_media_hosts",[]):return None
-    clean={k:row[k] for k in ("width","height","video_codec","audio_codec","profile","duration","display_aspect_ratio","season","episode","series") if k in row}
+    clean={k:row[k] for k in ("width","height","video_codec","audio_codec","audio_language","profile","duration","display_aspect_ratio","season","episode","series") if k in row}
     clean.update(id=identity(url),title=text(row.get("title"),150),category=text(row.get("category"),80),description=text(row.get("description"),450),poster="",source="manual_public",source_id=source["id"],rights_reference=rights,validation="runner_probe",direct_stream=True)
     if not clean["title"]:return None
     if kind=="cine":
         clean.update(origin_url=url,url360=url,stream_url=url,priority=1)
-        if store.accepted(clean):return kind,clean
+        if store.pt_cine(clean):return kind,clean
     else:
         try:
             if not (clean["video_codec"]=="h264" and clean["profile"] in ("Baseline","Constrained Baseline") and clean["audio_codec"]=="aac" and type(clean["width"]) is int and type(clean["height"]) is int and 0<clean["width"]<=640 and 0<clean["height"]<=360):return None
         except KeyError:return None
+        if not store.pt_tv(clean):return None
         clean.update(url=url,selected_url=url,category=clean["category"] or "Canais")
         return kind,clean
     return None
@@ -49,12 +50,12 @@ def require_load(path):
     return store.load(path)
 def make_cine(master,legacy,native,external):
     # Existing master first: preserve every original ID and URL or fail closed.
-    rows=store.merge(master,legacy,{"items":native+external})
+    rows=store.curate_cine(store.merge(master,legacy,{"items":native+external}))
     have={x["id"]:x["origin_url"] for x in rows}
-    if any(have.get(x["id"])!=(x.get("origin_url") or x.get("url360")) for x in master["items"]):raise ValueError("existing cinema index would shrink")
+    if any(have.get(x["id"])!=(x.get("origin_url") or x.get("url360")) for x in master["items"] if store.pt_cine(x)):raise ValueError("existing cinema index would shrink")
     return rows,store.project(rows,legacy)
 def make_tv(prior,external):
-    rows=list(prior["items"])
+    rows=store.curate_tv(prior["items"])
     ids={x["id"] for x in rows};urls={x["url"] for x in rows}
     for x in external:
         if x["id"] in ids or x["url"] in urls or len(rows)>=MAX_TV:continue
@@ -89,11 +90,11 @@ def main():
     if len(line_data)>4*1024*1024 or any(len(store.encoded(x))>12000 for x in rows):raise ValueError("device index bound")
     films=sum(x["category"]=="Filmes" for x in rows);episodes=len(rows)-films
     # Serialize and check all bounds before writing; Git publishes all files atomically.
-    if len(rows)>len(master["items"]):
+    if rows!=master["items"]:
         store.write("cine_catalog_full.json",store.payload(rows,"master_validated"))
         store.write("cine_catalog.json",store.payload(window,"legacy_device_window"))
         tmp=Path("cine_catalog_playable.jsonl.incoming");tmp.write_bytes(line_data);tmp.replace("cine_catalog_playable.jsonl")
         store.write("cine_catalog_counts.json",{"schema":1,"films":films,"episodes":episodes,"device_items":len(window),"target_films":200,"target_episodes":300,"target_reached":films>=200 and episodes>=300})
-    if len(updated_tv["items"])>len(tv["items"]):store.write("channels_validated.json",updated_tv)
+    if updated_tv["items"]!=tv["items"]:store.write("channels_validated.json",updated_tv)
     print("ADAPTER_OK", "cine",len(rows),"tv",len(updated_tv["items"]),"added_cine",len(rows)-len(master["items"]),"added_tv",len(updated_tv["items"])-len(tv["items"]),"rejected_external",rejected,flush=True)
 if __name__=="__main__":main()

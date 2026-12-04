@@ -1,7 +1,7 @@
 import unittest
 from tablet_adapter import from_catalog,make_cine,make_tv,identity
 def movie(url="https://media.example.org/a.mp4"):
- return dict(kind="cine",source_id="c",url360=url,title="Test film",category="Filmes",rights_reference="https://example.org/rights",validation="runner_probe",direct_stream=True,width=854,height=480,profile="Main",video_codec="h264",audio_codec="mp3",duration=3000)
+ return dict(kind="cine",source_id="c",url360=url,title="Test film",category="Filmes",rights_reference="https://example.org/rights",validation="runner_probe",direct_stream=True,width=854,height=480,profile="Main",video_codec="h264",audio_codec="mp3",audio_language="por",duration=3000)
 def tv():
  return dict(movie("https://media.example.org/a.m3u8"),kind="tv",source_id="t",profile="Baseline",audio_codec="aac",width=640,height=360,duration=None)
 def config():

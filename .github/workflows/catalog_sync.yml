@@ -11,6 +11,8 @@ on:
       - 'scripts/test_validate_catalog.py'
       - 'scripts/tablet_adapter.py'
       - 'scripts/test_tablet_adapter.py'
+      - 'scripts/test_pt_catalog.py'
+      - 'scripts/cine_catalog_store.py'
       - 'channels.json'
       - 'movies.json'
       - 'sources.json'
@@ -41,6 +43,7 @@ jobs:
         run: |
           python scripts/test_validate_catalog.py
           python scripts/test_tablet_adapter.py
+          python scripts/test_pt_catalog.py
       - name: Validate public sources in isolated network context
         shell: bash
         run: |
@@ -66,7 +69,7 @@ jobs:
           sudo iptables -A EVEREST_PUBLIC -j RETURN
           sudo iptables -I OUTPUT 1 -m owner --uid-owner "$uid" -j EVEREST_PUBLIC
           sudo ip6tables -I OUTPUT 1 -m owner --uid-owner "$uid" -j REJECT
-          cp scripts/validate_catalog.py scripts/tv_health_check.py channels.json movies.json minhas_fontes_tv.txt minhas_fontes_cine.txt sources.json "$tmp/"
+          cp scripts/validate_catalog.py scripts/cine_catalog_store.py scripts/tv_health_check.py channels.json movies.json minhas_fontes_tv.txt minhas_fontes_cine.txt sources.json "$tmp/"
           sudo chown -R everestprobe "$tmp"
           sudo -u everestprobe env -i PATH=/usr/bin:/bin HOME="$tmp" /bin/sh -c 'cd "$1" && exec /usr/bin/python3 validate_catalog.py' sh "$tmp"
           sudo cp "$tmp/channels_validated.json" "$tmp/movies_validated.json" "$tmp/quarantine.json" .

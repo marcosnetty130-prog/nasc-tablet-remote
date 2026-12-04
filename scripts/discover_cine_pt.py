@@ -48,6 +48,8 @@ def probe(row):
    if response.status!=206 or len(response.read(1025))!=1024:return None
   p=subprocess.run(["ffmpeg","-nostdin","-v","info","-rw_timeout","10000000","-ss","60","-i",u,"-t","4","-vf","blackdetect=d=2:pix_th=0.10","-af","silencedetect=n=-50dB:d=2","-f","null","-"],capture_output=True,text=True,timeout=30,check=True)
   if not re.search(r"frame=\s*[1-9]\d*",p.stderr) or "black_start:" in p.stderr or "silence_start:" in p.stderr:return None
+  from cine_catalog_store import portuguese
+  if not portuguese(a.get("tags",{}).get("language","und")):return None
   return dict(row,width=v["width"],height=v["height"],video_codec="h264",audio_codec=a["codec_name"],profile=v["profile"],direct_stream=True,validation="runner_probe",playback="verified",audio_language=a.get("tags",{}).get("language","und"))
  except Exception:return None
 def main():
@@ -59,7 +61,7 @@ def main():
  for series,collection in [(False,"feature_films"),(True,"classic_tv"),(False,"moviesandfilms"),(True,"television")]:
   cur=state["collections"][collection]
   if cur["done"]:continue
-  q="mediatype:movies AND collection:"+collection+" AND licenseurl:*publicdomain*"
+  q="mediatype:movies AND collection:"+collection+" AND (language:por OR language:Portuguese OR language:pt) AND licenseurl:*publicdomain*"
   params=urllib.parse.urlencode({"q":q,"fl[]":["identifier","title"],"rows":pagination.PAGE_SIZE,"page":cur["page"],"output":"json","sort[]":"identifier asc"},doseq=True)
   try:docs=read("https://archive.org/advancedsearch.php?"+params)["response"]["docs"]
   except Exception as e:print("PAGE_RETRY",collection,type(e).__name__,flush=True);continue

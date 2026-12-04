@@ -35,7 +35,9 @@ jobs:
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
       - name: Validate catalog store
-        run: python scripts/test_cine_catalog_store.py
+        run: |
+          python scripts/test_cine_catalog_store.py
+          python scripts/test_pt_catalog.py
       - run: python scripts/cine_catalog_store.py prepare
       - run: python scripts/discover_cine_pt.py
       - name: Discover new works with separate film and episode budgets
