@@ -85,5 +85,5 @@ class Test(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/"sources.json";p.write_text("[]")
    rows,a=m.registry_inputs("channels",p);self.assertFalse(rows);self.assertEqual(a[0]["status"],"registry_invalid")
-unittest.main()
-
+if __name__=="__main__":
+    unittest.main()

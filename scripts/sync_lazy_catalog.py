@@ -39,9 +39,19 @@ def sync(base=BASE):
         except Exception as e:print("SYNC_RETAIN",kind,type(e).__name__,flush=True)
         combined+=prior
     if combined:
-        for kind in ("tv","cine"):
-            atom(base/"catalog"/("catalog_"+kind+".json"),{"schema":1,"state":"metadata_only","items":[r for r in combined if r["kind"]==kind]})
-        atom(p,{"schema":1,"state":"metadata_only","items":combined})
+        from batch_validate_catalog import ledger_lock
+        with ledger_lock(base/"catalog/ledger_write.lock"):
+            latest=json.loads(p.read_text())["items"] if p.exists() else []
+            reconciled=[]
+            for kind,cap in (("tv",49),("cine",300)):
+                current=[r for r in latest if r["kind"]==kind]
+                fresh=[r for r in combined if r["kind"]==kind]
+                verified={r["id"]:r for r in current if "artwork_verified" in r}
+                reconciled.extend(merge_ids(current,[verified.get(r["id"],r) for r in fresh],cap))
+            combined=reconciled
+            for kind in ("tv","cine"):
+                atom(base/"catalog"/("catalog_"+kind+".json"),{"schema":1,"state":"metadata_only","items":[r for r in combined if r["kind"]==kind]})
+            atom(p,{"schema":1,"state":"metadata_only","items":combined})
     key=(base/"config/stream.key").read_text().strip()
     origin_file=base/"config/https_origin"
     origin=origin_file.read_text().strip() if origin_file.exists() else "http://192.168.0.81:8787"

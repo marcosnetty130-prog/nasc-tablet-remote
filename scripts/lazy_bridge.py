@@ -1,5 +1,5 @@
 """Authenticated lazy bridge adapter for the existing on-device HLS engine."""
-import argparse, asyncio, json, time, contextlib, os
+import argparse, asyncio, json, time, contextlib, os, hashlib
 from urllib.parse import urlsplit
 from hls_variant import choose, variants, manifest_copy_candidate, copy_compatible
 from pathlib import Path
@@ -58,10 +58,10 @@ class LazyBridge(Bridge):
                     left=self.session_deadline[ident]-time.monotonic()
                     if left<=0:break
                     urls=await asyncio.wait_for(asyncio.to_thread(resolve,r,self.cfg),min(8,left))
-                    self.pending[ident].extend((u,r) for u in urls[:3])
+                    self.pending[ident].extend((u,r) for u in (urls[:12] if "_batch_url_sha256" in r else urls[:3]))
                 except Exception:continue
-                if len(self.pending[ident])>=3:break
-            self.pending[ident]=self.pending[ident][:3]
+                if len(self.pending[ident])>=12:break
+            self.pending[ident]=self.pending[ident][:12]
             await self.next_source(ident)
     async def next_source(self,ident):
         reason="no_eligible_candidate"
@@ -76,6 +76,8 @@ class LazyBridge(Bridge):
                     body=await asyncio.wait_for(asyncio.to_thread(fetch,u),min(5,left))
                     u=choose(body.decode("utf-8-sig"),u,360,lambda v:permitted(v,publisher_domains(self.cfg,row.get("source_id","iptv_org_br"))))
                 except Exception:reason="manifest_fetch_failed";continue
+            if "_batch_url_sha256" in row and hashlib.sha256(u.encode()).hexdigest() not in row["_batch_url_sha256"]:
+                reason="url_not_batch_verified";continue
             p=None
             try:
                 left=self.session_deadline[ident]-time.monotonic()
@@ -195,6 +197,8 @@ class LazyBridge(Bridge):
             return web.json_response({"service":"nasc-twist","mode":"lazy_catalog","indexed":{k:sum(x["group"]==k for x in index) for k in ("tv","cine")},"max_concurrent":1,"playback_homologated":False,"wifi_keepalive_seconds":15,"variant_selection":True,"youtube_hls":True,"youtube_reviewed":len(__import__("youtube_hls").reviewed(self.base))})
         app.router.add_get("/catalog/{token}/{kind}",catalog)
         app.router.add_get("/lazy-health",status)
+        from network_playlists import register
+        register(app,self)
         @web.middleware
         async def health_override(req,handler):
             if req.path=="/health":return await status(req)
@@ -215,7 +219,8 @@ class LazyBridge(Bridge):
         register(app,self)
         if (self.base/"config/enable_bumpers").is_file():
             from bumper_hls import register as register_bumpers
-            register_bumpers(app,self)
+            try:register_bumpers(app,self)
+            except (OSError,ValueError):print("SEGMENTED_BUMPERS_UNAVAILABLE_USING_TS",flush=True)
         return app
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8787);p.add_argument("--bind",default="127.0.0.1");a=p.parse_args()

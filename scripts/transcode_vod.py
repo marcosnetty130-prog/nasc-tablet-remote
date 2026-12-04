@@ -23,7 +23,7 @@ def verify(path,duration):
     d=ffprobe(path);v=next(s for s in d["streams"] if s["codec_type"]=="video");a=next(s for s in d["streams"] if s["codec_type"]=="audio")
     actual=float(d["format"]["duration"])
     if not math.isfinite(actual) or abs(actual-duration)>max(2,duration*.015):raise ValueError("incomplete_conversion")
-    if v["codec_name"]!="h264" or v["profile"] not in ("Baseline","Constrained Baseline") or (v["width"],v["height"])!=(854,480) or v["pix_fmt"]!="yuv420p" or a["codec_name"]!="aac" or a.get("sample_rate")!="44100":raise ValueError("output_codec")
+    if v["codec_name"]!="h264" or v["profile"] not in ("Baseline","Constrained Baseline","66","578") or (v["width"],v["height"])!=(854,480) or v["pix_fmt"]!="yuv420p" or a["codec_name"]!="aac" or a.get("sample_rate")!="44100":raise ValueError("output_codec")
     if not 0<Path(path).stat().st_size<MAX_ASSET_BYTES:raise ValueError("output_size")
     subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(path),"-t","3","-f","null","-"],capture_output=True,check=True,timeout=15)
     return actual

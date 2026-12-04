@@ -29,10 +29,15 @@ async def guard(r):
         if not same(r.headers.get("X-Stream-Key",""),KEY):raise web.HTTPNotFound()
         limit()
         return web.json_response({"service":"nasc-twist","status":"ok","authenticated":True},headers={"Cache-Control":"no-store"})
-    m=re.fullmatch(r"/stream/([A-Za-z0-9_-]{43,128})/([A-Za-z0-9_-]{1,80})/(index\.m3u8|seg[0-9]{8}\.ts)",r.path)
-    if not m or not same(m.group(1),KEY):raise web.HTTPNotFound()
-    if not admitted(m.group(2)):raise web.HTTPNotFound()
-    limit(r.path.endswith(".ts"))
+    playlist=re.fullmatch(r"/playlist/([A-Za-z0-9_-]{43,128})/(?:tv\\.m3u|cine\\.m3u|art\\.png)",r.path)
+    if playlist:
+        if not same(playlist.group(1),KEY):raise web.HTTPNotFound()
+        limit()
+    m=re.fullmatch(r"/stream/([A-Za-z0-9_-]{43,128})/([A-Za-z0-9_-]{1,80})/(index\.m3u8|seg[0-9]{8}\.ts|bumper_(?:loading_cine|tuning_tv|fallback_offline)\.ts)",r.path)
+    if not playlist:
+        if not m or not same(m.group(1),KEY):raise web.HTTPNotFound()
+        if not admitted(m.group(2)):raise web.HTTPNotFound()
+        limit(r.path.endswith(".ts"))
     async with ClientSession(timeout=ClientTimeout(total=180),auto_decompress=False) as s:
         async with s.get("http://127.0.0.1:8787"+r.path,allow_redirects=False) as q:
             out=web.StreamResponse(status=q.status,headers={"Content-Type":q.headers.get("Content-Type","application/octet-stream"),"Cache-Control":"no-store"})

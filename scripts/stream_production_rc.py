@@ -4,6 +4,7 @@ import asyncio, contextlib, hmac, json, os, re, shutil, time, secrets
 from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
 from aiohttp import web
+from startup_bumpers import Startup
 BASE=Path.home()/"nasc-twist"
 CONF=BASE/"config"
 KEY=CONF/"stream.key"
@@ -21,7 +22,7 @@ class Bridge:
   self.base=base;self.conf=base/"config";self.work=base/"cache"/("qa_hls" if canary else "production_hls")
   self.work.mkdir(parents=True,exist_ok=True,mode=0o700);self.token=(self.conf/"stream.key").read_text().strip()
   if len(self.token)<32:raise ValueError("weak token")
-  self.canary=canary;self.lock=asyncio.Lock();self.proc=None;self.active=None;self.last=0;self.yt_active=False;self.epoch=0
+  self.canary=canary;self.lock=asyncio.Lock();self.proc=None;self.active=None;self.last=0;self.yt_active=False;self.epoch=0;self.startup=Startup(self)
  def rows(self):
   d=json.loads((self.conf/"sources.json").read_text());rows={}
   for kind,limit in (("tv",49),("cine",300),("youtube",300)):
@@ -79,6 +80,7 @@ class Bridge:
  async def cleanup(self):
   while True:
    await asyncio.sleep(1)
+   await self.startup.expire()
    async with self.lock:
     if self.active:
      size=sum(f.stat().st_size for f in self.work.iterdir() if f.is_file())
@@ -104,7 +106,15 @@ class Bridge:
    row=self.rows().get(i)
    if not row or row["group"]=="youtube":raise web.HTTPNotFound()
    if name=="index.m3u8":
-    await self.start(i,row);data=await self.ready(i);mime="application/vnd.apple.mpegurl"
+    if row.get("lazy"):
+     if not self.allowed_rows(i):raise web.HTTPServiceUnavailable(text="no_active_source")
+     data=await self.startup.manifest(i,row)
+    else:
+     await self.start(i,row);data=await self.ready(i)
+    mime="application/vnd.apple.mpegurl"
+   elif re.fullmatch(r"bumper_(loading_cine|tuning_tv|fallback_offline)\.ts",name):
+    if not row.get("lazy") or not self.allowed_rows(i):raise web.HTTPNotFound()
+    data=await self.startup.segment(i,name[7:-3]);mime="video/mp2t"
    elif SEG.fullmatch(name):
     async with self.lock:
      p=self.work/name
@@ -134,7 +144,7 @@ class Bridge:
   async def lifecycle(app):
    t=asyncio.create_task(self.cleanup());yield;t.cancel()
    with contextlib.suppress(asyncio.CancelledError):await t
-   await self.stop()
+   await self.startup.close();await self.stop()
   app.cleanup_ctx.append(lifecycle)
   app.router.add_get("/health",health);app.router.add_get("/stream/{token}/{id}/{name}",stream);app.router.add_get("/yt/{token}",yt)
   return app

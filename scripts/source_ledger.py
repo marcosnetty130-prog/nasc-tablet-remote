@@ -89,7 +89,16 @@ def seed(doc,cfg,old=None,now=None):
     return data
 def eligible(data,ident):
     w=data["works"].get(data["aliases"].get(ident,ident),{})
-    return [l for l in w.get("links",[]) if l["state"]=="verified" and data["sources"].get(l["source_id"],{}).get("state")=="active"][:3]
+    def admitted(l):
+        if l["state"]!="verified":return False
+        state=data["sources"].get(l["source_id"],{}).get("state")
+        if l.get("verification_scope")=="batch_decoded_av":
+            return state not in (None,"retired") and bool(batch_hashes(l))
+        return state=="active"
+    return [l for l in w.get("links",[]) if admitted(l)][:3]
+def batch_hashes(link,now=None):
+    now=time.time() if now is None else now
+    return [r["url_sha256"] for r in link.get("batch_receipts",[]) if r.get("ok") is True and r.get("http_status")==200 and r.get("video_frames",0)>0 and r.get("audio_frames",0)>0 and 0<=now-r.get("checked_at",0)<=DAY and re.fullmatch(r"[0-9a-f]{64}",r.get("url_sha256",""))]
 def active_rows(data,ident,rows):
     """Resolve only verified links whose source is active; preserve the public ID."""
     result=[]
@@ -97,7 +106,8 @@ def active_rows(data,ident,rows):
         row=rows.get(link["catalog_id"])
         if not row:continue
         sid=row.get("source_id") or ("archive_pt" if row.get("kind")=="cine" else "iptv_org_br")
-        if sid==link["source_id"]:result.append(row)
+        if sid==link["source_id"]:
+            result.append(dict(row,_batch_url_sha256=batch_hashes(link)) if link.get("verification_scope")=="batch_decoded_av" else row)
     return result
 def report(data):
     counts=Counter(s["state"] for s in data["sources"].values())
