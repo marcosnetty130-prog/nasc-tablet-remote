@@ -1,24 +1,29 @@
 {
-  "sources": [
+  "schema": 2,
+  "tv_sources": [
     {
-      "type": "m3u",
-      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
-      "description": "Lista comunitária de TV gratuita; verificar autorização e compatibilidade de cada canal",
-      "target": "tv",
-      "status": "candidate"
-    },
-    {
+      "id": "iptv_org_br",
       "type": "m3u",
       "url": "https://iptv-org.github.io/iptv/countries/br.m3u",
-      "description": "Lista IPTV Brasil; validação individual pelo pipeline de TV existente",
-      "target": "tv",
-      "status": "candidate"
+      "enabled": true,
+      "filters": [],
+      "scope": "existing_discovery"
     },
     {
+      "id": "free_tv",
+      "type": "m3u",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "enabled": false,
+      "filters": [],
+      "status": "review_required",
+      "description": "Lista ampla: revisar direitos e limite de importação antes de habilitar."
+    }
+  ],
+  "movie_sources": [
+    {
+      "id": "cinemaxx_reference",
       "type": "reference",
       "url": "https://cinemaxx.megaembed.com",
-      "description": "Referência solicitada; sem integração de reprodução",
-      "target": "cine",
       "enabled": false,
       "status": "unsupported_embed"
     }

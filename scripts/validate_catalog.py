@@ -190,6 +190,48 @@ def playlist_rows(body,base,kind,cat):
             name="";attrs={};pending=False
     return out[:MAX_TV_PROBES if kind=="channels" else MAX_ITEMS]
 
+def registry_inputs(kind,path="sources.json"):
+    """Explicitly enabled, typed public sources only; no embed or torrent resolution."""
+    p=Path(path)
+    if not p.is_file():return [],[]
+    audit=[];out=[]
+    try:
+        if p.stat().st_size>65536:raise ValueError("registry size")
+        doc=json.loads(p.read_text(encoding="utf-8-sig"))
+        if doc.get("schema")!=2:raise ValueError("registry schema")
+        key="tv_sources" if kind=="channels" else "movie_sources"
+        rows=doc.get(key,[])
+        if not isinstance(rows,list) or len(rows)>100:raise ValueError("registry entries")
+    except (OSError,ValueError,TypeError,AttributeError):
+        return [],[{"line":-1,"status":"registry_invalid"}]
+    ids=set()
+    for i,x in enumerate(rows,1):
+        line=-100-i
+        try:
+            if not isinstance(x,dict):raise ValueError("entry")
+            ident=x.get("id","")
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}",ident) or ident in ids:raise ValueError("id")
+            ids.add(ident)
+            if x.get("enabled") is not True:
+                audit.append({"line":line,"status":"registry_disabled","source_id":ident});continue
+            typ=x.get("type")
+            url=x.get("url","")
+            u=urllib.parse.urlsplit(url)
+            if u.scheme not in ("http","https") or not u.hostname or u.username or u.password or u.fragment:raise ValueError("url")
+            if typ not in (("m3u","json","rss","hls") if kind=="channels" else ("json","rss","mp4")):raise ValueError("type")
+            # Existing Brazil discovery is already configured in the TV importer.
+            # New sources require a declared rights reference; this is not independent proof.
+            if not (kind=="channels" and url==BR_PLAYLIST):
+                rights=urllib.parse.urlsplit(x.get("rights_reference",""))
+                if rights.scheme!="https" or not rights.hostname or rights.username or rights.password or rights.query or rights.fragment:
+                    audit.append({"line":line,"status":"registry_rights_review","source_id":ident});continue
+            filters=x.get("filters",[])
+            if not isinstance(filters,list) or len(filters)>50 or any(not isinstance(f,str) or not f.strip() or len(f)>100 for f in filters):raise ValueError("filters")
+            out.append((line,ident,url,"Canais" if kind=="channels" else "Filmes",{"_registry_filters":filters}))
+        except (ValueError,TypeError,AttributeError):
+            audit.append({"line":line,"status":"registry_invalid_entry"})
+    return out,audit
+
 def manual(kind):
     file="minhas_fontes_tv.txt" if kind=="channels" else "minhas_fontes_cine.txt"
     inputs=[];pending=None;audit=[]
@@ -218,6 +260,8 @@ def manual(kind):
             inputs.append((n,name,url,cat,extra))
         except Exception:audit.append({"line":n,"status":"invalid_format"})
         finally:pending=None
+    registry,registry_audit=registry_inputs(kind)
+    inputs.extend(registry);audit.extend(registry_audit)
     if kind=="channels" and not any(x[2]==BR_PLAYLIST for x in inputs):
         inputs.append((0,"Brasil",BR_PLAYLIST,"Canais",{}))
     # Manual direct sources take priority over the broad default collection.
@@ -233,6 +277,8 @@ def manual(kind):
             if kind=="movies" and any(t in cat.casefold() for t in ("torrent","embed","yts","thetvdb","descoberta","tendências","top avaliad","em cartaz","séries em emissão","séries top")) and not u.path.lower().endswith((".mp4",".m3u8")):
                 return [],"metadata_or_no_direct_media"
             rows=expand(name,url,kind,cat,extra)
+            filters=extra.get("_registry_filters",[])
+            if filters:rows=[row for row in rows if any(f.casefold() in row.get("title","").casefold() for f in filters)]
             return rows,"discovered" if rows else "no_direct_media"
         except Exception as exc:
             return [],("http_"+str(exc.code) if isinstance(exc,urllib.error.HTTPError) else type(exc).__name__)

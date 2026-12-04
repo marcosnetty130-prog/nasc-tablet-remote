@@ -67,5 +67,23 @@ class Test(unittest.TestCase):
   a=lambda i,line:{"id":str(i),"url":str(i),"_source_line":line}
   rows=m.fair_candidates([], [a(1,1),a(2,1),a(3,1),a(4,2),a(5,3)],"url",3)
   self.assertEqual([x["id"] for x in rows],["1","4","5"])
+ def test_registry_separation(self):
+  import tempfile,json
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d)/"sources.json"
+   p.write_text(json.dumps({"schema":2,"tv_sources":[{"id":"br","type":"m3u","url":m.BR_PLAYLIST,"enabled":True}],"movie_sources":[{"id":"ref","type":"reference","url":"https://example.org","enabled":False},{"id":"bad","type":"torrent","url":"https://example.org","enabled":True},{"id":"movie","type":"mp4","url":"https://example.org/test.mp4","enabled":True,"rights_reference":"https://example.org/license"}]}))
+   tv,a=m.registry_inputs("channels",p);self.assertEqual(len(tv),1)
+   cine,a=m.registry_inputs("movies",p);self.assertEqual(len(cine),1);self.assertEqual(cine[0][1],"movie")
+   self.assertEqual({x["status"] for x in a},{"registry_disabled","registry_invalid_entry"})
+ def test_registry_no_rights(self):
+  import tempfile,json
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d)/"sources.json";p.write_text(json.dumps({"schema":2,"movie_sources":[{"id":"x","type":"mp4","url":"https://example.org/x.mp4","enabled":True}]}))
+   rows,a=m.registry_inputs("movies",p);self.assertFalse(rows);self.assertEqual(a[0]["status"],"registry_rights_review")
+ def test_registry_invalid_schema(self):
+  import tempfile
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d)/"sources.json";p.write_text("[]")
+   rows,a=m.registry_inputs("channels",p);self.assertFalse(rows);self.assertEqual(a[0]["status"],"registry_invalid")
 unittest.main()
 
