@@ -33,6 +33,13 @@ def permitted(url,suffixes):
         p=U.urlsplit(url);host=p.hostname or ""
         return p.scheme=="https" and p.port in (None,443) and not(p.username or p.password or p.fragment or p.query) and any(host==s or host.endswith("."+s) for s in suffixes)
     except ValueError:return False
+def publisher_domains(cfg,source_id="iptv_org_br"):
+    sources=cfg.get("sources",[])
+    if sources:
+        src=next((s for s in sources if s["id"]==source_id and s.get("enabled")),None)
+        if not src or src.get("policy")!="publisher_review":return []
+        return src.get("allowed_domains",[])
+    return cfg["tv"]["publisher_suffixes"] if source_id=="iptv_org_br" else []
 def m3u(body):
     meta=None
     for line in body.decode("utf-8-sig").splitlines():
@@ -57,8 +64,8 @@ def tv_index(cfg):
         i=x["tvg_id"]
         if not i.endswith(".br") or i not in pt or not x["logo"]:continue
         # A directory listing alone does not authorize retransmission.
-        if not permitted(x["url"],tv["publisher_suffixes"]):continue
-        row=found.setdefault(i,dict(id=stable_id("tv",i),kind="tv",country="BR",language="pt-BR",language_evidence="BR/PT directory",title=re.sub(r"\s*\(\d+p\).*","",x["title"]),logo=x["logo"],category=x["category"],resolver="tv",urls=[],state="metadata_only",authorization="official_publisher_candidate"))
+        if not permitted(x["url"],publisher_domains(cfg)):continue
+        row=found.setdefault(i,dict(id=stable_id("tv",i),kind="tv",source_id="iptv_org_br",country="BR",language="pt-BR",language_evidence="BR/PT directory",title=re.sub(r"\s*\(\d+p\).*","",x["title"]),logo=x["logo"],category=x["category"],resolver="tv",urls=[],state="metadata_only",authorization="official_publisher_candidate"))
         if x["url"] not in row["urls"]:row["urls"].append(x["url"])
     rows=sorted(found.values(),key=lambda x:(not any(p.casefold() in x["title"].casefold() for p in tv["priority"]),x["title"]))
     return [dict(r,source_type="iptv",source_ref=r["urls"][0]) for r in rows[:cfg["limits"]["tv"]]],len(br),len(pt)
@@ -131,7 +138,7 @@ def cine_index(cfg):
     return rows,len(ids),errors
 def resolve(row,cfg):
     if row.get("resolver")=="tv":
-        return [u for u in row.get("urls",[]) if permitted(u,cfg["tv"]["publisher_suffixes"])]
+        return [u for u in row.get("urls",[]) if permitted(u,publisher_domains(cfg,row.get("source_id","iptv_org_br")))]
     if row.get("resolver")=="archive":
         i=row["archive_identifier"];doc=archive_meta(i)
         valid=archive_row(i,doc,cfg)
