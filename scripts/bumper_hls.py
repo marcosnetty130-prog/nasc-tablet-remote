@@ -170,5 +170,5 @@ def register(app,bridge):
     async def middleware(request,handler):return await bumpers.response(request,handler)
     async def cleanup(app):await bumpers.close()
     app.middlewares.append(middleware)
-    app.on_cleanup.append(cleanup)
+    app.on_shutdown.append(cleanup)
     return bumpers
