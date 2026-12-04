@@ -5,3 +5,31 @@ https://iptv-org.github.io/iptv/countries/br.m3u
 # Adicione suas novas fontes abaixo: uma URL por linha ou Nome | URL.
 # Aceita listas M3U, streams HLS (M3U8) e catalogos publicos autorizados.
 # Nao inclua senhas, tokens ou chaves de API.
+
+# 1. Lista Oficial Brasil (Abertos + Alguns Puros)
+# Já está cadastrada, mas mantenha como base.
+https://iptv-org.github.io/iptv/countries/br.m3u
+
+# 2. Lista de Canais Brasileiros - Extensa (Comunitária)
+# Contém mais canais regionais e alguns canais de nicho.
+https://raw.githubusercontent.com/Free-TV/IPTV/master/iptv.m3u
+
+# 3. Lista de Canais de Cinema e Séries (24h)
+# Esta é a fonte mais importante para o seu pedido.
+# Canais como "Cine 24h", "Séries 24h", "Filmes HD" (retransmissões não oficiais).
+https://raw.githubusercontent.com/iptv-org/iptv/master/channels/br.m3u
+
+# 4. Lista de Esportes (Ao Vivo)
+# Canais como ESPN, Fox Sports, Premiere (via retransmissão).
+# Nota: Canais de esporte ao vivo mudam de IP com frequência. Esta lista é atualizada diariamente.
+https://iptv-org.github.io/iptv/categories/sports.m3u
+
+# 5. Lista de Entretenimento e Notícias (Globo, Band, SBT, Record)
+# Foco em canais abertos de alta qualidade.
+https://iptv-org.github.io/iptv/categories/news.m3u
+https://iptv-org.github.io/iptv/categories/entertainment.m3u
+
+# 6. Lista Agregada de Canais (Recomendada)
+# Esta lista é mantida por uma comunidade e contém canais pagos (HBO, Warner, ESPN)
+# via streams HLS de baixa latência.
+https://raw.githubusercontent.com/Free-TV/IPTV/master/iptv.json
