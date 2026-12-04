@@ -14,8 +14,12 @@ def pin():
 def verify(origin):
     token=(CONF/"stream.key").read_text().strip()
     req=urllib.request.Request(origin+"/health",headers={"X-Stream-Key":token})
-    with urllib.request.urlopen(req,timeout=12) as r:
-        if r.status!=200 or not json.load(r).get("authenticated"):raise RuntimeError("health failure")
+    try:
+        with urllib.request.urlopen(req,timeout=12) as r:
+            if r.status!=200 or not json.load(r).get("authenticated"):raise RuntimeError("health failure")
+    except urllib.error.HTTPError as e:
+        print("TUNNEL_EDGE",e.code,"server",e.headers.get("Server","unknown"),"content_type",e.headers.get("Content-Type","unknown"),flush=True)
+        raise
     try:urllib.request.urlopen(origin+"/health",timeout=8)
     except urllib.error.HTTPError as e:
         if e.code!=404:raise
@@ -42,8 +46,9 @@ def main():
             origins=[]
             def read():
                 for line in p.stdout:
-                    for m in re.findall(r"https://[a-zA-Z0-9-]+\.(?:lhr\.life|lhr\.rocks|localhost\.run)(?![a-zA-Z0-9.-])",line):
-                        origins.append(m)
+                    m=re.search(r"([a-zA-Z0-9-]+\.(?:lhr\.life|lhr\.rocks|localhost\.run|lhrtunnel\.link))\s+tunneled with tls termination,\s+https://\1(?:\s|$)",line,re.I)
+                    if m:
+                        origins.append("https://"+m.group(1));print("TUNNEL_ASSIGNED_HOST",m.group(1),flush=True)
             threading.Thread(target=read,daemon=True).start()
             for _ in range(15):
                 if p.poll() is not None or origins:break
