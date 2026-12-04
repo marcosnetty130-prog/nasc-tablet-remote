@@ -44,5 +44,33 @@
         ]
       }
     ]
+  },
+  "txt_authorizations": [],
+  "txt_authorization_example_disabled": {
+    "id": "meu_dominio_autorizado",
+    "enabled": false,
+    "kind": "cine",
+    "url": "https://example.invalid/catalog.json",
+    "allowed_hosts": [
+      "example.invalid",
+      "media.example.invalid"
+    ],
+    "allow_txt_urls_on_hosts": true,
+    "language": "pt-BR",
+    "authorization": "authorized_download",
+    "rights_reference": "Referência verificável da licença ou autorização do titular"
+  },
+  "txt_tv_authorization_example_disabled": {
+    "id": "canal_autorizado",
+    "enabled": false,
+    "kind": "tv",
+    "url": "https://example.invalid/list.m3u8",
+    "allowed_hosts": [
+      "example.invalid"
+    ],
+    "allow_txt_urls_on_hosts": false,
+    "language": "pt-BR",
+    "authorization": "authorized_stream",
+    "rights_reference": "Autorização do titular; somente domínios de emissoras já revisados no servidor"
   }
 }
