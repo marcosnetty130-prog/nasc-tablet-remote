@@ -27,8 +27,11 @@ def verify(origin):
 def publish(origin):
     from private_bridge_playlist import export
     from everest_playlists import atomic
-    ids=set(json.loads((CONF/"external_allowed.json").read_text())) if (CONF/"external_allowed.json").exists() else set()
-    rows=[r for r in json.loads((BASE/"catalog_index.json").read_text())["items"] if r["id"] in ids]
+    from source_ledger import active_rows
+    index=json.loads((BASE/"catalog_index.json").read_text())["items"]
+    candidates={r["id"]:r for r in index if r.get("kind") in ("tv","cine") and r.get("language")=="pt-BR" and r.get("state")=="metadata_only" and r.get("authorization") in ("official_publisher_candidate","item_license_declared")}
+    ledger=json.loads((BASE/"catalog/source_ledger.json").read_text())
+    rows=[r for i,r in candidates.items() if active_rows(ledger,i,candidates)]
     token=(CONF/"stream.key").read_text().strip()
     for kind in ("tv","cine"):
         data,n=export(rows,origin,token,kind,origin,metadata_only=True)
