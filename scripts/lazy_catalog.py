@@ -28,7 +28,7 @@ def stable_id(prefix,s):return prefix+"_"+hashlib.sha256(s.encode()).hexdigest()
 def permitted(url,suffixes):
     try:
         p=U.urlsplit(url);host=p.hostname or ""
-        return p.scheme=="https" and p.port in (None,443) and not(p.username or p.password or p.fragment) and any(host==s or host.endswith("."+s) for s in suffixes)
+        return p.scheme=="https" and p.port in (None,443) and not(p.username or p.password or p.fragment or p.query) and any(host==s or host.endswith("."+s) for s in suffixes)
     except ValueError:return False
 def m3u(body):
     meta=None
@@ -49,7 +49,7 @@ def tv_index(cfg):
         row=found.setdefault(i,dict(id=stable_id("tv",i),kind="tv",country="BR",language="pt-BR",language_evidence="BR/PT directory",title=re.sub(r"\s*\(\d+p\).*","",x["title"]),logo=x["logo"],category=x["category"],resolver="tv",urls=[],state="metadata_only",authorization="official_publisher_candidate"))
         if x["url"] not in row["urls"]:row["urls"].append(x["url"])
     rows=sorted(found.values(),key=lambda x:(not any(p.casefold() in x["title"].casefold() for p in tv["priority"]),x["title"]))
-    return rows[:cfg["limits"]["tv"]],len(br),len(pt)
+    return [dict(r,source_type="iptv",source_ref=r["urls"][0]) for r in rows[:cfg["limits"]["tv"]]],len(br),len(pt)
 def licensed(meta,cfg):
     return any(str(v).replace("http://","https://",1).startswith(tuple(cfg["cine"]["license_prefixes"])) for v in strings(meta.get("licenseurl")))
 def archive_meta(i):
@@ -80,7 +80,7 @@ def archive_row(i,doc,cfg):
     files=media_files(doc)
     eligible=[f for f in files if duration(f.get("length") or f.get("duration") or m.get("runtime"))>=minimum]
     if not eligible:return None
-    row=dict(id=stable_id("ia",i),kind="cine",title=t.strip(),poster="https://archive.org/services/img/"+U.quote(i,safe=""),category=category,work_type=work,duration=duration(eligible[0].get("length") or eligible[0].get("duration") or m.get("runtime")),language="pt-BR",language_evidence="archive item metadata",archive_identifier=i,resolver="archive",state="metadata_only",authorization="item_license_declared",licenseurl=m.get("licenseurl"))
+    row=dict(id=stable_id("ia",i),kind="cine",title=t.strip(),poster="https://archive.org/services/img/"+U.quote(i,safe=""),category=category,work_type=work,duration=duration(eligible[0].get("length") or eligible[0].get("duration") or m.get("runtime")),language="pt-BR",language_evidence="archive item metadata",archive_identifier=i,source_type="archive",source_ref=i,resolver="archive",state="metadata_only",authorization="item_license_declared",licenseurl=m.get("licenseurl"))
     if work=="episode":row.update(series=series,season=season,episode=episode)
     return row
 def cine_index(cfg):
@@ -92,10 +92,13 @@ def cine_index(cfg):
                 i=x.get("identifier","")
                 if IDENT.fullmatch(i):ids.setdefault(i,None)
         except Exception:errors+=1
+    seen=set()
     for i in list(ids)[:c["max_metadata"]]:
         try:
             row=archive_row(i,archive_meta(i),cfg)
-            if row:rows.append(row)
+            if row:
+                identity=(re.sub(r"\\W+","",row["title"].casefold()),row.get("series"),row.get("season"),row.get("episode"))
+                if identity not in seen:rows.append(row);seen.add(identity)
         except Exception:errors+=1
         if len(rows)>=cfg["limits"]["cine"]:break
     return rows,len(ids),errors
