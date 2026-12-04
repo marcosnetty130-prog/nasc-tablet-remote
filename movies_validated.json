@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T03:55:05.071885+00:00",
+  "generated_utc": "2026-12-04T04:19:42.230656+00:00",
   "status": "no_compatible_sources",
   "items": [],
   "rejected": [
@@ -81,8 +81,8 @@
     },
     {
       "line": -101,
-      "status": "registry_disabled",
-      "source_id": "archive_public_domain"
+      "status": "no_direct_media",
+      "discovered": 0
     }
   ],
   "probe_count": 17
