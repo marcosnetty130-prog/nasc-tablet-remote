@@ -57,6 +57,11 @@ class LazyBridge(Bridge):
             return web.json_response({"service":"nasc-twist","mode":"lazy_catalog","indexed":{k:sum(x["group"]==k for x in index) for k in ("tv","cine")},"max_concurrent":1,"playback_homologated":False})
         app.router.add_get("/catalog/{token}/{kind}",catalog)
         app.router.add_get("/lazy-health",status)
+        @web.middleware
+        async def health_override(req,handler):
+            if req.path=="/health":return await status(req)
+            return await handler(req)
+        app.middlewares.append(health_override)
         return app
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8787);p.add_argument("--bind",default="127.0.0.1");a=p.parse_args()
