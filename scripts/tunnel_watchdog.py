@@ -49,7 +49,14 @@ def main():
                 if p.poll() is not None or origins:break
                 time.sleep(2)
             if not origins:raise RuntimeError("no public origin")
-            origin=origins[-1];verify(origin);publish(origin)
+            origin=origins[-1]
+            for attempt in range(5):
+                try:verify(origin);break
+                except (urllib.error.HTTPError,urllib.error.URLError,RuntimeError) as e:
+                    print("TUNNEL_HEALTH_ATTEMPT",attempt+1,type(e).__name__,getattr(e,"code",""),flush=True)
+                    if attempt==4:raise
+                    time.sleep(3)
+            publish(origin)
             print("TUNNEL_HEALTH_OK",origin,flush=True)
             while p.poll() is None:
                 time.sleep(20)
@@ -57,7 +64,7 @@ def main():
                 if origins[-1]!=origin:
                     origin=origins[-1];verify(origin)
                 publish(origin)
-        except Exception as e:print("TUNNEL_RETRY",type(e).__name__,flush=True)
+        except Exception as e:print("TUNNEL_RETRY",type(e).__name__,getattr(e,"code",""),flush=True)
         finally:
             if p and p.poll() is None:
                 p.terminate()
