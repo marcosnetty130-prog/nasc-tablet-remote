@@ -5,7 +5,7 @@ from hls_variant import choose, variants, manifest_copy_candidate, copy_compatib
 from pathlib import Path
 from aiohttp import web
 from lazy_catalog import resolve, fetch, permitted, publisher_domains
-from stream_production_rc import Bridge
+from stream_production_rc import Bridge, manifest_buffer_ready
 from source_ledger import active_rows
 class LazyBridge(Bridge):
     def __init__(self,*args,**kwargs):
@@ -50,7 +50,7 @@ class LazyBridge(Bridge):
             if self.active==ident:
                 async with self.lock:await self.stop()
             self.session_started={ident:time.monotonic()}
-            self.session_deadline={ident:self.session_started[ident]+25}
+            self.session_deadline={ident:self.session_started[ident]+(65 if row.get("group")=="cine" else 25)}
             self.pending={ident:[]}
             self.attempts={ident:row}
             for r in allowed:
@@ -115,7 +115,8 @@ class LazyBridge(Bridge):
                 path=self.work/"index.m3u8"
                 if path.is_file():
                     body=path.read_bytes()
-                    if body.count(b"#EXTINF:")>=2 or (b"#EXT-X-ENDLIST" in body and b"#EXTINF:" in body):
+                    vod=self.attempts.get(ident,{}).get("group")=="cine"
+                    if manifest_buffer_ready(body,min_seconds=25 if vod else 0,min_segments=6 if vod else 2):
                         return body
                 if not self.proc or self.proc.returncode is not None:break
             await asyncio.sleep(.25)
