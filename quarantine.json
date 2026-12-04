@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T00:55:13.931880+00:00",
+  "generated_utc": "2026-12-04T01:01:29.724515+00:00",
   "items": [
     {
       "id": "tv_senado",
@@ -167,7 +167,7 @@
     {
       "id": "custom_97494615aecb2a2c838e",
       "title": "Canal 38 (720p)",
-      "reason": "timeout_3s",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -360,12 +360,6 @@
       "id": "custom_f26c3ac543abce065f3f",
       "title": "Elemental Channel (1080p)",
       "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "title": "ElyTV (360p)",
-      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -1427,7 +1421,7 @@
     {
       "id": "custom_f3443a2db2bed7101359",
       "title": "TV A Folha (720p)",
-      "reason": "CalledProcessError",
+      "reason": "http_404",
       "status": "QUARANTINE"
     },
     {
@@ -1487,7 +1481,7 @@
     {
       "id": "custom_06d0174691512ae8531e",
       "title": "TV Brasil Oeste (720p)",
-      "reason": "CalledProcessError",
+      "reason": "http_403",
       "status": "QUARANTINE"
     },
     {
@@ -1897,6 +1891,1101 @@
       "title": "WooHoo (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2c1bf1a6fb96ed13ba41",
+      "title": "5Gold (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_a52b15042fe568bce52f",
+      "title": "5Live (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ef8030211d277b3e3f39",
+      "title": "5Max (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_52fd2ad5e979a5d2ff80",
+      "title": "5Plus (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_68345066853546df54ad",
+      "title": "5Sport 4K (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_929f8c922d6b1804f161",
+      "title": "5Sport",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1db961c9bea0b9844943",
+      "title": "5Stars (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d513cdcfc18f8e2aa9ed",
+      "title": "30A Golf Kingdom (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_60fd4b33c4aab41abe12",
+      "title": "A Spor SD (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c4dc51617bef8577ae0f",
+      "title": "ACC Digital Network (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0b4b169b87388228534f",
+      "title": "ACI Sport TV SD (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8a9c183cdd88acea00fe",
+      "title": "ACL Cornhole TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fd84247f3e68846b62b3",
+      "title": "ADO TV (720p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ee5ad5f8cb3d9e192e7a",
+      "title": "Africa 24 Sport (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e696acb5eed894c4e274",
+      "title": "Al Iraqia Sport (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_20e3fbd5f8cb71f36f8e",
+      "title": "American Ninja Warrior (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c44ae5b0645c05c7d146",
+      "title": "AntenaPlay Events (576p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_60276cba3a6aa459a5da",
+      "title": "AntenaSport",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b714938e342762caf6e3",
+      "title": "Arena4",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e9999dab9c7ec91b71cf",
+      "title": "Arena Sport 1",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b1605f5f6baf5599a349",
+      "title": "Arena Sport 2",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7be5faf38433a25ebb45",
+      "title": "Astrahan.Ru Sport (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3e0efc2fa73a9727624d",
+      "title": "ATG Live (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_56185849c73fba0da35c",
+      "title": "Awapa Sports TV (1080p) [Not 24/7]",
+      "reason": "http_400",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_21a7974f76800aa9294b",
+      "title": "Bahrain Sports 1 (720p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2c634ea2e6e0c1b92e53",
+      "title": "Bahrain Sports 2 (720p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d9b3a8ec951b76a597dd",
+      "title": "beIN Sports 1 Turk (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_22df189cf89a2c4e777f",
+      "title": "beIN Sports USA (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6cbb62ac3ee0eae38e0c",
+      "title": "beIN SPORTS XTRA (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6ae7fe147f9e5382ae79",
+      "title": "beIN SPORTS XTRA en Espanol (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c230347cbf5068416c23",
+      "title": "BEK Sports West (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_dc0a24f8725bcc88bd57",
+      "title": "Belarus-5 (1080p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_389d09c82e71c7e50f7e",
+      "title": "Belarus-5 Internet (1080p) [Not 24/7]",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_61e8361f4828947e26de",
+      "title": "Bellator MMA",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_24e7a9a004c2e7b49b5e",
+      "title": "Bicolor+ (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8879d8e99241ebecb136",
+      "title": "Bicolor+ Premium 2 (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2d8127aad13655bbd151",
+      "title": "Bicolor+ Premium 3 (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2e38bf5e64815208bf03",
+      "title": "Bicolor+ Premium [Geo-blocked]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d255a36a969f755aad62",
+      "title": "Billiard TV (1080p) [Geo-blocked]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_98d4a88cbf9dcf0911e1",
+      "title": "Boks TV (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_dd7bd290be4165cc2399",
+      "title": "Brondby TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0ac64e1347a2d064d942",
+      "title": "Canal Showsport (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_66a581f5df4f3cc953be",
+      "title": "Canal+ Golf",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4c7138894083af509775",
+      "title": "Canal+ Sport (1080p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5ef3a21a408253c7ef9f",
+      "title": "CBC Sport [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_28b86585a45142193557",
+      "title": "CBS Sports Golazo Network (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_056592c7786df5b6dda4",
+      "title": "CBS Sports HQ (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_62478a5680f8070d4574",
+      "title": "CCTV-5+ (1080p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4863cf4c00f7e6408234",
+      "title": "CDN Deportes (720p) [Not 24/7]",
+      "reason": "http_401",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7dec9f03d6c17f34b8f2",
+      "title": "Cricket Gold (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f9036fdbff38d9141603",
+      "title": "CRTV (Chile) (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_be49b7c703ee22c1c405",
+      "title": "CT Sport (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b552cef561a10c4dc287",
+      "title": "DAZN 1 Germany",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3d718be2bcb844345f23",
+      "title": "DAZN 2 Germany",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5ce59e3b579e0eae76da",
+      "title": "DAZN Combat (684p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b57352f9c0e8573e5a30",
+      "title": "DAZN Darts x Pluto TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8d7542221fd32ba9fddf",
+      "title": "DAZN Heldinnen x Pluto TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1223a50aa1a7bdeda97c",
+      "title": "DD Sports (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9cae771b7084b47a1d4a",
+      "title": "DD Sports HD (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_065f6ae591908a5b4361",
+      "title": "Diema Sport (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fc1579d86bd16e71e8a1",
+      "title": "Digi Sport 1 (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_a5a8bcd73011b7d32c25",
+      "title": "Digi Sport 2 (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_358a84a14c6f6cf2e444",
+      "title": "Digi Sport 3 (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4478b518bb0c7de5181a",
+      "title": "Digi Sport 4 (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_39906b480d53fe0b4edd",
+      "title": "DiviSport (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_a6133a18361c8e623efc",
+      "title": "Dong Nai TV 2 (1080p)",
+      "reason": "ValueError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2731fa89e99d66625214",
+      "title": "DraftKings Network (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0d1d46603e41fff9a05e",
+      "title": "Dynamo Kyiv TV (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6f127db5f96dbef15c5e",
+      "title": "Equalympic (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_cbc223438b2d79d67b91",
+      "title": "Equidia (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c61fd747d866b86879b0",
+      "title": "ESPN 3 Latin America (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_27968d415719f5581e15",
+      "title": "ESPN 4 Latin America (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_a1737e33cc459bd18da3",
+      "title": "ESPN 6 Latin America (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f8c6dc1447d4f4e92883",
+      "title": "ESPN 7 Latin America (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_74267ca89e2fb5b5d6b7",
+      "title": "ESPN8: The Ocho (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5c69d155d512d4d66a3f",
+      "title": "ESPN (United States) (432p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ea98c5344cd20856deac",
+      "title": "ESPN Latin America (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9f65f0e632f17d5b2f19",
+      "title": "ESPN Latin America Mexico",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1b240c9bbcdb7005c30a",
+      "title": "Esport3 (1080p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_36fd372609123383682d",
+      "title": "Esport3 Originals (1080p) [Not 24/7]",
+      "reason": "TimeoutExpired",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f6dea3e229e0690654cc",
+      "title": "Eurosport 1 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c6ec7967655aae01f32e",
+      "title": "Eurosport 1 Czechia",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_72c290d74d37d25a64e4",
+      "title": "Eurosport 1 Hungary",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9b8e0d3d0705e76e9370",
+      "title": "Eurosport 1 Italy (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d08633a316cd1a5d6716",
+      "title": "Eurosport 1 Russia (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_12bdbb57011614a6e6ab",
+      "title": "Eurosport 1 Turkiye (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_81d501aaa3772d9bf489",
+      "title": "Eurosport 1 UK (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4cdfcc0cd288d2aa01be",
+      "title": "Eurosport 2 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8496dcd4d255e1992a13",
+      "title": "Eurosport 2 Czechia",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6b54fd1d1c6730ed19da",
+      "title": "Eurosport 2 Hungary",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2f7718ecd023050c2bf1",
+      "title": "Eurosport 2 Italy (540p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f273ef33d07a978f4548",
+      "title": "Eurosport 2 Russia (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_786a7c5c1a4b4644357f",
+      "title": "Eurosport 2 UK (540p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fc592a91c1a6c89ce376",
+      "title": "Eurosport 3 Polska (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c0244e864c076af4d329",
+      "title": "Eurosport 4K Czechia",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0f4a463093d0d9d72ebe",
+      "title": "Eurosport 4 Polska (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ceb3797b37b5bde32076",
+      "title": "Eurovision Sport (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2f1746475035f7a883d9",
+      "title": "Extreme Sports Channel (576p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c373a16ab60858ebbfe9",
+      "title": "F1 Channel (1080p) [Geo-blocked]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4d9a5cad12ec524e1925",
+      "title": "Fast Sports 1 (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8bd8eff744efe1a7102a",
+      "title": "Fast&FunBox",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d972e6442fb0375e7594",
+      "title": "FB TV (720p)",
+      "reason": "invalid_m3u_header",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_cbd1b00e7410f9c22218",
+      "title": "FCK Lovinderne",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_49fee1b35d5e12c83a06",
+      "title": "FIFA+ (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d692edd111fce07a18ce",
+      "title": "FIFA+ French (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7d7615defcd6b6007723",
+      "title": "FIFA+ German (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_627b4e3b8725d3086c93",
+      "title": "FIFA+ Hispanic America (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_76a7edc0259161f11d59",
+      "title": "FIFA+ Italy (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_113002c998414f1060bc",
+      "title": "FIFA+ Spain (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0fa160448d54cd948e6b",
+      "title": "FIFA+ United States (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fb2605860cbbe6cbf111",
+      "title": "FIFA+ Women (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d0993fdec5a634976f0c",
+      "title": "Fight Network (1080p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_a9315891bbd400cc750d",
+      "title": "FightBox (720p)",
+      "reason": "TimeoutExpired",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9b7fb683ac25f07a8ad0",
+      "title": "FightBox HD",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_88d9e4fe8d2c138e89a5",
+      "title": "FITE 24/7 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e10aee0ef6935a2f23d8",
+      "title": "FloHockey (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_28283a1615550316606a",
+      "title": "FloRacing (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f41ab190989693c3fe9a",
+      "title": "FON TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5628bddc8b529ad83e01",
+      "title": "Formula 1 AntenaPlay (576p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ca2ad0471e3bb879ffb5",
+      "title": "Formula 2 AntenaPlay (576p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2981861f30e70d82e147",
+      "title": "Fox Deportes (720p)",
+      "reason": "ValueError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_620037899dc5217996fc",
+      "title": "Fox Sports 2 (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6d8c84a0f93fc54d2f2b",
+      "title": "Fox Sports HD",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9c67a87ef5a95b80a877",
+      "title": "Fox Sports News (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5fd06d0c37a9981ae4eb",
+      "title": "FTF Sports (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_35add3c24d4fbd52c52b",
+      "title": "FTV (Bolivia) (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1cc83336001b68af9a13",
+      "title": "Fubo Sports Network (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_857114f3f69e30bc8a1b",
+      "title": "FUEL TV (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2b30d5b1be35679e8748",
+      "title": "FUEL TV AU (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9b31f8475457c227a060",
+      "title": "FUEL TV US (1080p) [Geo-blocked]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_daa3aa00184dde6607e1",
+      "title": "Futbol TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_bc0e5374a2acc7f4e3f0",
+      "title": "Game+ (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_285b2f51b808a87aade4",
+      "title": "Glory Kickboxing Poland (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_317b6d833e23b70a294e",
+      "title": "Go3 Sport 1 (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_71311f63ce67194bb0a5",
+      "title": "Golazo Network (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d51ed098a006a1efd165",
+      "title": "Golf + (1080p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_278499947d0c82e7050c",
+      "title": "Golf Channel (Czech Republic)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2439b65ae0c2a99cdd9b",
+      "title": "Golf Channel (United States) (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_cd88fffa691c9d4e20a0",
+      "title": "Hard Knocks (1080p) [Not 24/7]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_770e7bf52787c9c0acc1",
+      "title": "HBCU-GO Sports (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1707be173e849dcd9e3a",
+      "title": "Horse TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_afed15fe93b673ada569",
+      "title": "HTSpor TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_05739d5fdc7d6f3bd0e9",
+      "title": "HTV Sports (1080p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6839b39a79da9c36794a",
+      "title": "Inter TV (Italy) (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c4cec42c768cd86e3fb8",
+      "title": "InTrouble (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0239fbdd8cb5eb8af01d",
+      "title": "IRIB 3 (1082p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_15db0f534f6415456a70",
+      "title": "ITV Deportes (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_deb778fb40cb772df209",
+      "title": "Jiangsu Sports & Leisure Channel (576p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4b437a3f9873095ce6e2",
+      "title": "Jordan Sport (1080p) [Geo-blocked]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8943923f493b9a6d72d3",
+      "title": "K19",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6cce23d3881cf69340e5",
+      "title": "Kabaddi 24x7 (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e82683e1019c1e9c4c52",
+      "title": "KHL (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_44e4b2823975eefd709c",
+      "title": "Kozoom TV (1080p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_01c7b1740f885e580ae0",
+      "title": "L1 Max (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2757b44360a35916a650",
+      "title": "L'Equipe (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_342ab3653ae0ab3dc7c1",
+      "title": "Lacrosse TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_61686056b6f7a515a1ac",
+      "title": "Lazio Style Channel HD (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c3e1483ebeef69fe5f62",
+      "title": "LRT Plius (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2c388977d6cbafd9c961",
+      "title": "M4 Sport (1080p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_31ae77baed4cc773fe97",
+      "title": "M Sports (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fc60bcd8953056c4c508",
+      "title": "M-Net Sport (720p)",
+      "reason": "invalid_m3u_header",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c1ad497576c806867549",
+      "title": "MadeinBO TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b35f9037e6467097294f",
+      "title": "Maincast Cybersport (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5899867007476fcc5ff1",
+      "title": "Maincast Sport (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_923476e0b5da1d6a4f59",
+      "title": "Marquee Sports Network (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c38ffc01c7ce66366bd9",
+      "title": "Match4 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_cddae3d533651d9992ad",
+      "title": "Match! Arena (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_833c096081c0422f8bf5",
+      "title": "Match! Boets (576p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9e216b63991e3bd81b9a",
+      "title": "Match! Igra (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ced3f1e6a107723bac64",
+      "title": "Match! Strana (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_426d08642cf14be0b374",
+      "title": "Match! Ultra (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7545baec34bddcca8d09",
+      "title": "MLB (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_527abc5fa0f430dd78a1",
+      "title": "MMA TV (576p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_52106023c29f25f73a50",
+      "title": "MMA-TV.com (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8300b1a07956ae00f43d",
+      "title": "MNB Sport (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e9378b3fd3e1b0189703",
+      "title": "Monster Jam (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_25ec11ce9c78a5a970da",
+      "title": "Monterrico TV",
+      "reason": "ValueError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5909051a30c37414993a",
+      "title": "More Than Sports TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f7aa62aa4a23d0345c65",
+      "title": "Movistar Deportes (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ebc74f476e249d24102d",
+      "title": "Mpira TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "source_line": 15,
+      "status": "QUARANTINE",
+      "reason": "http_404"
+    },
+    {
+      "source_line": 20,
+      "status": "QUARANTINE",
+      "reason": "http_404"
+    },
+    {
+      "source_line": 35,
+      "status": "QUARANTINE",
+      "reason": "http_404"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T00:55:19.892003+00:00",
+  "generated_utc": "2026-12-04T01:02:56.126292+00:00",
   "status": "no_compatible_sources",
   "items": [],
   "rejected": [
@@ -71,6 +71,406 @@
     {
       "id": "everest_ShowEmth1954",
       "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_ed71c515c190956c7a15",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_a80db43c64652a7af5dd",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_759a3dd403bac6eb0f91",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_3ec05cbd39a5c0b30b3b",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_1fa68ea4ad9fab8c885e",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_a97526b1be73dc101277",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_2a592855b75e74b088cb",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_87fccc085e503f0ba64f",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_fdb77c17d53eafe89081",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_c7571e93071d3da123de",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_d51239b5f0bffa2bf156",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_a6fa69afecb6797a0dc9",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_d8fb8ae3d06b544fde33",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_5b2bf8255ca98e3c24af",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_8bcc17735bf47a533a36",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_7a14bd3281a71731590a",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_15589eb6717594885e28",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_511227302f2bf6f45b60",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_14faa03a0f42f49298e0",
+      "reason": "StopIteration"
+    },
+    {
+      "id": "custom_dcd7d0a0d33b650b58f5",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_7ec6f82d07d4ae568eaa",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_8d6c0d26f96249c59216",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_edff273f8ea96fc5c938",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_2ce18c5d7271d3d7141b",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_659c6077a6eafb5bc61d",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_57916cdc9ddfc9c40c1a",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_6db0e1732cf58e9cd550",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_8ba80b39b7f526737081",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_fb14234582e22ef9c4ec",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_f38068b1a64619abd365",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_b3433ce817aa13324d70",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_00e83bbf11d8c35c7cfe",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_463437fe7538ba9663bc",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_4ee7dd581ecc77b1939f",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_d4deba28b7affbf01164",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_94ff3f02db16d18d7dde",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_435a26074d1a61759c95",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_6b223ce7fcffca6cfa16",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_c1199425c5dc07179b9d",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_2c92ba846250629ba1a7",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_12897c0c07888070c822",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_0ec5eb0408cae47967ea",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_8697447da76d967e9825",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_9b2b715b8cbe9e4aab9f",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_5fd42f4f09660f03dcbe",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_e3ad72f56449bb2faecc",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_607f9848865d55f043e2",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_aea68b75a54c833abfdd",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_5f107a6c7122c49abe95",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_3e52bbc0366a8f2eefd8",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_350497285a3b27f142e0",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_99823e8c2f612d0c6693",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_d5110b61d2634308f6ec",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_df0c5262154ac8db5006",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_6873df5da26888c2556b",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_8d55bba503a79e7a8d97",
+      "reason": "TimeoutExpired"
+    },
+    {
+      "id": "custom_62e310fc052e64bb37c0",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_82b33d65a6f2de513f86",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_feb2365fe30e4ce167f7",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_543d8e7141643fb787b2",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_772f76c25668c5b73cd3",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_8f12561a7500b6671fde",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_75e119fe0ad1a56ee148",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_43a27f1934833cf89187",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_b0c6a0035a6943b0ae26",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_ed8eb06a00e70e716149",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_be1f5923aa82f3d494f3",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_97229f79ba2162fa342f",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_431f43c13778b58ca843",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_d42157c2d954f7013433",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_820823311d9bf935e749",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_76b200202f667f2ca15a",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_c49406457336a67f500b",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_83c100674700fd56d8a6",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_7141a6e721955fa2daf2",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_2809893186123ee07681",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_bae8f562b4754fdb6e20",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_3c4746f82b0a1105b76a",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_3a2d7c783b61eb94ff31",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_ce51a0b87c8e9e2661e6",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_b829a036c32e53e9281d",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_477c3c7fa482b0517d6c",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_9012478af9e3cc37c40a",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_d51fe8c03a9d644ce5b5",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_58688920bf62debec538",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_b71bb6be83b50215377c",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_2640332b2bd38a937f37",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_293f9d6938d54a1afd9e",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_162aa25e9220acd24681",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_58aec2ad88f629594f3f",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_ad1708b07e1cfde4f21e",
+      "reason": "StopIteration"
+    },
+    {
+      "id": "custom_f699a027e7ae1c16108b",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_620e1e160c2d3f84ecfe",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_28c88ddb9b951f0520ee",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_2e3a73909631a8fa892d",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_814974855e33bb6e2ec1",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_322586aabe544d9611ee",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_6a2eb40a71517a4ed5df",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_663892a69ad12e80ce84",
+      "reason": "duration_below_cinema_minimum"
+    },
+    {
+      "id": "custom_b5584fc0332495444fc8",
+      "reason": "CalledProcessError"
     }
   ],
   "source_audit": [
@@ -93,7 +493,27 @@
       "line": 23,
       "status": "http_404",
       "discovered": 0
+    },
+    {
+      "line": 27,
+      "status": "duplicate_url",
+      "original_line": 11
+    },
+    {
+      "line": 31,
+      "status": "duplicate_url",
+      "original_line": 15
+    },
+    {
+      "line": 35,
+      "status": "duplicate_url",
+      "original_line": 19
+    },
+    {
+      "line": 39,
+      "status": "discovered",
+      "discovered": 100
     }
   ],
-  "probe_count": 17
+  "probe_count": 117
 }

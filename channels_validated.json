@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T00:55:13.932548+00:00",
+  "generated_utc": "2026-12-04T01:01:29.725352+00:00",
   "status": "ready",
   "items": [
     {
@@ -24,6 +24,66 @@
       "audio_language": "und"
     },
     {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "title": "ElyTV (360p)",
+      "category": "entertainment",
+      "source": "manual_public",
+      "description": "",
+      "poster": "https://i.imgur.com/1eHNe91.png",
+      "url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+      "tvg_id": "ElyTV.br@SD",
+      "validation": "runner_probe",
+      "width": 640,
+      "height": 360,
+      "profile": "Constrained Baseline",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "44100",
+      "selected_url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+      "display_aspect_ratio": "16:9",
+      "audio_language": "und"
+    },
+    {
+      "id": "custom_a234138a13720881507c",
+      "title": "KTV Sport (1080p)",
+      "category": "sports",
+      "source": "manual_public",
+      "description": "",
+      "poster": "https://i.imgur.com/R1hGX1d.png",
+      "url": "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8",
+      "tvg_id": "KTVSport.kw@SD",
+      "validation": "runner_probe",
+      "width": 426,
+      "height": 240,
+      "profile": "Constrained Baseline",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "48000",
+      "selected_url": "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b350000_t64MjQwcA==.m3u8",
+      "display_aspect_ratio": "71:40",
+      "audio_language": "und"
+    },
+    {
+      "id": "custom_1f20bde3c6c30abc6157",
+      "title": "KTV Sport Plus (1080p)",
+      "category": "sports",
+      "source": "manual_public",
+      "description": "",
+      "poster": "https://i.imgur.com/l4oX0gf.png",
+      "url": "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8",
+      "tvg_id": "KTVSportPlus.kw@SD",
+      "validation": "runner_probe",
+      "width": 426,
+      "height": 240,
+      "profile": "Constrained Baseline",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "48000",
+      "selected_url": "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8",
+      "display_aspect_ratio": "71:40",
+      "audio_language": "und"
+    },
+    {
       "id": "sbt_news",
       "title": "SBT News",
       "category": "TV Aberta",
@@ -36,7 +96,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/54dd8ea9-0dea-43cd-b85d-19105bb4ce21:MRN2/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/8a004085-1677-4951-ad11-29657b500938:CHS/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
     }
@@ -152,7 +212,7 @@
     },
     {
       "id": "custom_97494615aecb2a2c838e",
-      "reason": "timeout_3s"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_1fdc45b91073f306a4d7",
@@ -281,10 +341,6 @@
     {
       "id": "custom_f26c3ac543abce065f3f",
       "reason": "timeout_3s"
-    },
-    {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_2c23308faf76abce07a5",
@@ -992,7 +1048,7 @@
     },
     {
       "id": "custom_f3443a2db2bed7101359",
-      "reason": "CalledProcessError"
+      "reason": "http_404"
     },
     {
       "id": "custom_895b647fb91b0134835a",
@@ -1032,7 +1088,7 @@
     },
     {
       "id": "custom_06d0174691512ae8531e",
-      "reason": "CalledProcessError"
+      "reason": "http_403"
     },
     {
       "id": "custom_fd18b171d1fc2bdaefd1",
@@ -1305,6 +1361,726 @@
     {
       "id": "custom_5fce0631462394047397",
       "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_2c1bf1a6fb96ed13ba41",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_a52b15042fe568bce52f",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_ef8030211d277b3e3f39",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_52fd2ad5e979a5d2ff80",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_68345066853546df54ad",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_929f8c922d6b1804f161",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_1db961c9bea0b9844943",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_d513cdcfc18f8e2aa9ed",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_60fd4b33c4aab41abe12",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_c4dc51617bef8577ae0f",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_0b4b169b87388228534f",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_8a9c183cdd88acea00fe",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_fd84247f3e68846b62b3",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_ee5ad5f8cb3d9e192e7a",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_e696acb5eed894c4e274",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_20e3fbd5f8cb71f36f8e",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_c44ae5b0645c05c7d146",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_60276cba3a6aa459a5da",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_b714938e342762caf6e3",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_e9999dab9c7ec91b71cf",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_b1605f5f6baf5599a349",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_7be5faf38433a25ebb45",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_3e0efc2fa73a9727624d",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_56185849c73fba0da35c",
+      "reason": "http_400"
+    },
+    {
+      "id": "custom_21a7974f76800aa9294b",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_2c634ea2e6e0c1b92e53",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_d9b3a8ec951b76a597dd",
+      "reason": "StopIteration"
+    },
+    {
+      "id": "custom_22df189cf89a2c4e777f",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_6cbb62ac3ee0eae38e0c",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_6ae7fe147f9e5382ae79",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_c230347cbf5068416c23",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_dc0a24f8725bcc88bd57",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_389d09c82e71c7e50f7e",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_61e8361f4828947e26de",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_24e7a9a004c2e7b49b5e",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_8879d8e99241ebecb136",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_2d8127aad13655bbd151",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_2e38bf5e64815208bf03",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_d255a36a969f755aad62",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_98d4a88cbf9dcf0911e1",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_dd7bd290be4165cc2399",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_0ac64e1347a2d064d942",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_66a581f5df4f3cc953be",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_4c7138894083af509775",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_5ef3a21a408253c7ef9f",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_28b86585a45142193557",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_056592c7786df5b6dda4",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_62478a5680f8070d4574",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_4863cf4c00f7e6408234",
+      "reason": "http_401"
+    },
+    {
+      "id": "custom_7dec9f03d6c17f34b8f2",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_f9036fdbff38d9141603",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_be49b7c703ee22c1c405",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_b552cef561a10c4dc287",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_3d718be2bcb844345f23",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_5ce59e3b579e0eae76da",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_b57352f9c0e8573e5a30",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_8d7542221fd32ba9fddf",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_1223a50aa1a7bdeda97c",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_9cae771b7084b47a1d4a",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_065f6ae591908a5b4361",
+      "reason": "StopIteration"
+    },
+    {
+      "id": "custom_fc1579d86bd16e71e8a1",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_a5a8bcd73011b7d32c25",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_358a84a14c6f6cf2e444",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_4478b518bb0c7de5181a",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_39906b480d53fe0b4edd",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_a6133a18361c8e623efc",
+      "reason": "ValueError"
+    },
+    {
+      "id": "custom_2731fa89e99d66625214",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_0d1d46603e41fff9a05e",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_6f127db5f96dbef15c5e",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_cbc223438b2d79d67b91",
+      "reason": "StopIteration"
+    },
+    {
+      "id": "custom_c61fd747d866b86879b0",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_27968d415719f5581e15",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_a1737e33cc459bd18da3",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_f8c6dc1447d4f4e92883",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_74267ca89e2fb5b5d6b7",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_5c69d155d512d4d66a3f",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_ea98c5344cd20856deac",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_9f65f0e632f17d5b2f19",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_1b240c9bbcdb7005c30a",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_36fd372609123383682d",
+      "reason": "TimeoutExpired"
+    },
+    {
+      "id": "custom_f6dea3e229e0690654cc",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_c6ec7967655aae01f32e",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_72c290d74d37d25a64e4",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_9b8e0d3d0705e76e9370",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_d08633a316cd1a5d6716",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_12bdbb57011614a6e6ab",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_81d501aaa3772d9bf489",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_4cdfcc0cd288d2aa01be",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_8496dcd4d255e1992a13",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_6b54fd1d1c6730ed19da",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_2f7718ecd023050c2bf1",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_f273ef33d07a978f4548",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_786a7c5c1a4b4644357f",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_fc592a91c1a6c89ce376",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_c0244e864c076af4d329",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_0f4a463093d0d9d72ebe",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_ceb3797b37b5bde32076",
+      "reason": "StopIteration"
+    },
+    {
+      "id": "custom_2f1746475035f7a883d9",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_c373a16ab60858ebbfe9",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_4d9a5cad12ec524e1925",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_8bd8eff744efe1a7102a",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_d972e6442fb0375e7594",
+      "reason": "invalid_m3u_header"
+    },
+    {
+      "id": "custom_cbd1b00e7410f9c22218",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_49fee1b35d5e12c83a06",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_d692edd111fce07a18ce",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_7d7615defcd6b6007723",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_627b4e3b8725d3086c93",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_76a7edc0259161f11d59",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_113002c998414f1060bc",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_0fa160448d54cd948e6b",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_fb2605860cbbe6cbf111",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_d0993fdec5a634976f0c",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_a9315891bbd400cc750d",
+      "reason": "TimeoutExpired"
+    },
+    {
+      "id": "custom_9b7fb683ac25f07a8ad0",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_88d9e4fe8d2c138e89a5",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_e10aee0ef6935a2f23d8",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_28283a1615550316606a",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_f41ab190989693c3fe9a",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_5628bddc8b529ad83e01",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_ca2ad0471e3bb879ffb5",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_2981861f30e70d82e147",
+      "reason": "ValueError"
+    },
+    {
+      "id": "custom_620037899dc5217996fc",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_6d8c84a0f93fc54d2f2b",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_9c67a87ef5a95b80a877",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_5fd06d0c37a9981ae4eb",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_35add3c24d4fbd52c52b",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_1cc83336001b68af9a13",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_857114f3f69e30bc8a1b",
+      "reason": "StopIteration"
+    },
+    {
+      "id": "custom_2b30d5b1be35679e8748",
+      "reason": "StopIteration"
+    },
+    {
+      "id": "custom_9b31f8475457c227a060",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_daa3aa00184dde6607e1",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_bc0e5374a2acc7f4e3f0",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_285b2f51b808a87aade4",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_317b6d833e23b70a294e",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_71311f63ce67194bb0a5",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_d51ed098a006a1efd165",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_278499947d0c82e7050c",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_2439b65ae0c2a99cdd9b",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_cd88fffa691c9d4e20a0",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_770e7bf52787c9c0acc1",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_1707be173e849dcd9e3a",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_afed15fe93b673ada569",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_05739d5fdc7d6f3bd0e9",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_6839b39a79da9c36794a",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_c4cec42c768cd86e3fb8",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_0239fbdd8cb5eb8af01d",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_15db0f534f6415456a70",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_deb778fb40cb772df209",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_4b437a3f9873095ce6e2",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_8943923f493b9a6d72d3",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_6cce23d3881cf69340e5",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_e82683e1019c1e9c4c52",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_44e4b2823975eefd709c",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_01c7b1740f885e580ae0",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_2757b44360a35916a650",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_342ab3653ae0ab3dc7c1",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_61686056b6f7a515a1ac",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_c3e1483ebeef69fe5f62",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_2c388977d6cbafd9c961",
+      "reason": "CalledProcessError"
+    },
+    {
+      "id": "custom_31ae77baed4cc773fe97",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_fc60bcd8953056c4c508",
+      "reason": "invalid_m3u_header"
+    },
+    {
+      "id": "custom_c1ad497576c806867549",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_b35f9037e6467097294f",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_5899867007476fcc5ff1",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_923476e0b5da1d6a4f59",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_c38ffc01c7ce66366bd9",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_cddae3d533651d9992ad",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_833c096081c0422f8bf5",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_9e216b63991e3bd81b9a",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_ced3f1e6a107723bac64",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_426d08642cf14be0b374",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_7545baec34bddcca8d09",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_527abc5fa0f430dd78a1",
+      "reason": "timeout_3s"
+    },
+    {
+      "id": "custom_52106023c29f25f73a50",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_8300b1a07956ae00f43d",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_e9378b3fd3e1b0189703",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_25ec11ce9c78a5a970da",
+      "reason": "ValueError"
+    },
+    {
+      "id": "custom_5909051a30c37414993a",
+      "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_f7aa62aa4a23d0345c65",
+      "reason": "http_403"
+    },
+    {
+      "id": "custom_ebc74f476e249d24102d",
+      "reason": "incompatible_native_codec"
     }
   ],
   "source_audit": [
@@ -1312,7 +2088,72 @@
       "line": 3,
       "status": "discovered",
       "discovered": 314
+    },
+    {
+      "line": 11,
+      "status": "duplicate_url",
+      "original_line": 3
+    },
+    {
+      "line": 15,
+      "status": "http_404",
+      "discovered": 0
+    },
+    {
+      "line": 20,
+      "status": "http_404",
+      "discovered": 0
+    },
+    {
+      "line": 25,
+      "status": "discovered",
+      "discovered": 371
+    },
+    {
+      "line": 29,
+      "status": "discovered",
+      "discovered": 500
+    },
+    {
+      "line": 30,
+      "status": "discovered",
+      "discovered": 500
+    },
+    {
+      "line": 35,
+      "status": "http_404",
+      "discovered": 0
+    },
+    {
+      "line": 39,
+      "status": "duplicate_url",
+      "original_line": 3
+    },
+    {
+      "line": 44,
+      "status": "duplicate_url",
+      "original_line": 15
+    },
+    {
+      "line": 48,
+      "status": "duplicate_url",
+      "original_line": 30
+    },
+    {
+      "line": 49,
+      "status": "discovered",
+      "discovered": 335
+    },
+    {
+      "line": 53,
+      "status": "duplicate_url",
+      "original_line": 25
+    },
+    {
+      "line": 57,
+      "status": "duplicate_url",
+      "original_line": 29
     }
   ],
-  "probe_count": 318
+  "probe_count": 500
 }
