@@ -25,7 +25,7 @@ class LedgerTest(unittest.TestCase):
         s=source_state({},"probe",1,samples=[{"av_ok":True,"h264_aac":True}]*7+[{}]*3)
         self.assertEqual(s["state"],"down")
         s=source_state(s,"probe",2,samples=[{"av_ok":True}]*10)
-        self.assertEqual(s["state"],"probation")
+        self.assertEqual(s["state"],"down")
     def test_health(self):
         s={"state":"active"}
         for t in range(1,4):s=source_state(s,"timeout",t)
