@@ -1,31 +1,26 @@
 {
   "sources": [
     {
-      "type": "json",
-      "url": "https://raw.githubusercontent.com/cinemaxx/cinemaxx-data/master/index.json",
-      "description": "Catálogo mestre de embeds (MegaEmbed, VidLink)"
-    },
-    {
-      "type": "json",
-      "url": "https://raw.githubusercontent.com/streamtape-aggregator/streamtape-data/master/movies.json",
-      "description": "Filmes indexados via StreamTape"
-    },
-    {
-      "type": "json",
-      "url": "https://raw.githubusercontent.com/doodstream-aggregator/doodstream-data/master/series.json",
-      "description": "Séries indexadas via DoodStream"
+      "type": "m3u",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "description": "Lista comunitária de TV gratuita; verificar autorização e compatibilidade de cada canal",
+      "target": "tv",
+      "status": "candidate"
     },
     {
       "type": "m3u",
-      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/playlists/br.m3u",
-      "filter": "movies",
-      "description": "Lista BR filtrada por filmes (converte M3U para JSON)"
+      "url": "https://iptv-org.github.io/iptv/countries/br.m3u",
+      "description": "Lista IPTV Brasil; validação individual pelo pipeline de TV existente",
+      "target": "tv",
+      "status": "candidate"
     },
     {
-      "type": "torrent",
-      "url": "https://raw.githubusercontent.com/webtorrent-aggregator/webtorrent-data/master/movies.json",
-      "magnet_prefix": "magnet:?xt=",
-      "description": "Catálogo de filmes via WebTorrent (magnet links)"
+      "type": "reference",
+      "url": "https://cinemaxx.megaembed.com",
+      "description": "Referência solicitada; sem integração de reprodução",
+      "target": "cine",
+      "enabled": false,
+      "status": "unsupported_embed"
     }
   ]
 }
