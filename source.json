@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "type": "json",
+      "url": "https://raw.githubusercontent.com/cinemaxx/cinemaxx-data/master/index.json",
+      "description": "Catálogo mestre de embeds (MegaEmbed, VidLink)"
+    },
+    {
+      "type": "json",
+      "url": "https://raw.githubusercontent.com/streamtape-aggregator/streamtape-data/master/movies.json",
+      "description": "Filmes indexados via StreamTape"
+    },
+    {
+      "type": "json",
+      "url": "https://raw.githubusercontent.com/doodstream-aggregator/doodstream-data/master/series.json",
+      "description": "Séries indexadas via DoodStream"
+    },
+    {
+      "type": "m3u",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/playlists/br.m3u",
+      "filter": "movies",
+      "description": "Lista BR filtrada por filmes (converte M3U para JSON)"
+    }
+  ]
+}
