@@ -53,6 +53,12 @@ def atomic(path,d):
     with os.fdopen(fd,"w") as f:json.dump(d,f,ensure_ascii=True,indent=2);f.write("\n");f.flush();os.fsync(f.fileno())
     os.replace(tmp,path)
 def publish(base,m):
+    if not (base/"config/github_discovery.token").is_file():
+        from discovery_git_publish import publish_git
+        commit=publish_git(base,m)
+        atomic(base/"config/discovery_published.json",m)
+        print("DISCOVERY_PUBLISHED_DEPLOY_KEY",commit[:12],flush=True)
+        return
     token=secret(base/"config/github_discovery.token")
     if not token or not re.fullmatch(r"[A-Za-z0-9_]{20,255}",token):raise ValueError("invalid_publisher_credential")
     headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"}
@@ -72,7 +78,7 @@ def tick(base,manual=False):
             old=json.loads(p.read_text())
             if old["origin"]==o and old["expires_at"]>time.time()+3*3600:return
         except Exception:pass
-    if not manual and not (base/"config/github_discovery.token").is_file():raise ValueError("publisher_credential_missing")
+    if not manual and not ((base/"config/github_discovery.token").is_file() or (base/"config/github_discovery_deploy").is_file()):raise ValueError("publisher_credential_missing")
     verify_health(base,o);m=manifest(base,o)
     if manual:
         atomic(base/"config/discovery_manifest_local.json",m);print(json.dumps(m),flush=True)
