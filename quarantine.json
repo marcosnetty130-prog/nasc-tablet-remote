@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:17:21.155093+00:00",
+  "generated_utc": "2026-12-04T01:25:56.544352+00:00",
   "items": [
     {
       "id": "tv_senado",
@@ -39,1868 +39,32 @@
       "status": "QUARANTINE"
     },
     {
-      "id": "custom_5b2bf8255ca98e3c24af",
-      "title": "Adrenalina Pura TV Brazil",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d3d512286dcc031d04fc",
-      "title": "AgroMais (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2753c87b53e5faea97d8",
-      "title": "Amazon Sat (1080p)",
-      "reason": "StopIteration",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_be9efc69d6fd9bcd5d36",
-      "title": "Angel TV Portuguese (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_118dd281fa2f9a9ca893",
-      "title": "Araruna TV (614p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e95bbb2ba9c6149364dd",
-      "title": "Aratu On (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8aac758eac26d0a82d5d",
-      "title": "Arte 1 (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_93c75da1e37ab9d9c9a5",
-      "title": "Avatar: A lenda de Aang",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f6bb9b92ec9a87ef48f3",
-      "title": "AWTV (1080p) [Geo-blocked]",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4ee7dd581ecc77b1939f",
-      "title": "AXN (Brazil) (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_df0ca81759ddd2f13b14",
-      "title": "Band (720p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1a5292a9e83ebc337b0a",
-      "title": "Band Sports (1080p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9074659e5ea4997e8482",
-      "title": "BandNews (1080p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5f840e6560f408a914f1",
-      "title": "Bem Mais TV (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c23ec785498c2334bf1c",
-      "title": "BET Pluto TV BR",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ab79a35921c4811058e7",
-      "title": "Blitstv",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0626466bce3502dd112e",
-      "title": "BM&C News (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_37a7aed7c676d34e58f0",
-      "title": "Boas Novas (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7aa1e71b504e40876290",
-      "title": "Bob Esponja Calca Quadrada (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_21d544b185a8f9b021e2",
-      "title": "BR8 TV",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_28e419ec7e2181fa439a",
-      "title": "Canal 25 Jundiai (404p) [Not 24/7]",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_97494615aecb2a2c838e",
-      "title": "Canal 38 (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1fdc45b91073f306a4d7",
-      "title": "Canal do Boi (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_088a497f27b728aa3c54",
-      "title": "Canal do Criador (1080p)",
-      "reason": "network_error",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8db3b56356e4fe30144f",
-      "title": "Canal Educacao (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_68925252a915dfcb2415",
-      "title": "Canal FDR (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1a5b35b52f33ef18ff72",
-      "title": "Canal Futura (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_43f5419fd8696c3bb246",
-      "title": "Canal Gov (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4cbb5b5b9fc2a6f982ea",
-      "title": "Canal Libras (720p)",
-      "reason": "http_400",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e5eebd6a25b149b87901",
-      "title": "Canal Metropolitano de Noticias",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_673ffab3c8f6393bc995",
-      "title": "Canal Ricos (480p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_06cb59ea523d74a0a613",
-      "title": "Canal Saude",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c080e6f47119d33191ac",
-      "title": "Canal UOL (1080p)",
-      "reason": "StopIteration",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e03669e6cb26b32ef37f",
-      "title": "Cartoon Network Latin America Brazil",
-      "reason": "invalid_m3u_header",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ff6f64e379cc9d1c5009",
-      "title": "Chroma TV (480p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_293f9d6938d54a1afd9e",
-      "title": "Cine Terror BR",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c077066defefe3c3f797",
-      "title": "Cinturao Verde",
-      "reason": "invalid_m3u_header",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_234129f5fff04bf06a1e",
-      "title": "CNN Brasil (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ee55f1810a4b9a81840f",
-      "title": "COM Brasil (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_cb9a0e6acda562063f93",
-      "title": "Combate (720p)",
-      "reason": "network_error",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_deba9580c76b1125473a",
-      "title": "Comedy Central Brasil (480p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0ca2de5b604c16e197bd",
-      "title": "Comedy Central Pluto TV BR",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4e2e69d5264beb857df5",
-      "title": "Comedy Central South Park",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6522c41891583f276383",
-      "title": "Conecta Mais TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1acc2615c69fbee5676e",
-      "title": "ConecTV Brasil (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c2bc23e6ad4d0929f06b",
-      "title": "Conexao TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7677ae2c4aae76775561",
-      "title": "CSI: Miami BR",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_95ff7d93374d757ec46b",
-      "title": "Cultura Para (720p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e4d9e8c292cc41402825",
-      "title": "Demais TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_fe1ca920197fbb10485a",
-      "title": "Despertar TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_89863d95cc191b7d00f9",
-      "title": "Detetives Medicos",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7fe07ddf3846d20fb99d",
-      "title": "Diff'rent Strokes Arnold",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_626eef4b334f1ae79997",
-      "title": "DumDum (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f26c3ac543abce065f3f",
-      "title": "Elemental Channel (1080p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "title": "ElyTV (360p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2c23308faf76abce07a5",
-      "title": "EUTV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_802fafd2af212d4dc5f5",
-      "title": "FailArmy Brazil",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c8c6441900987a714f50",
-      "title": "Fala Litoral (480p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4c910fe544708aecf5a1",
-      "title": "FIFA+ Portuguese (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_21e7fcd262db4dc70f1b",
-      "title": "Filmes Suspense",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d3884e33377c97f0c745",
-      "title": "Fonte TV",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e4dcbbe79525b480484f",
-      "title": "Fora Tedio TV (720p)",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e249feba38e284583221",
-      "title": "Ghost TV (712p) [Not 24/7]",
-      "reason": "network_error",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_dce383a5567842897e2b",
-      "title": "Gloob (576p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c5058e463a3f2db28766",
-      "title": "Gloob Web [Not 24/7]",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8cc37494267890d747b6",
-      "title": "GNT (1080p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_12817064bb9bd5b35661",
-      "title": "Gospel Cartoon (360p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_105f0789d8aff291aa39",
-      "title": "Gospel Movie TV (360p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_549322ec0f9767e09554",
-      "title": "History 2 Latin America Brazil (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6be843d16e1c2f96a543",
-      "title": "History (Brazil) (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_3a36cf05bdfd156cd9a9",
-      "title": "iCarly",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_556030d1c1d48c0c76ae",
-      "title": "ISTV (Brazil) (720p) [Not 24/7]",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_15d10fc7ca212d736835",
-      "title": "J3NEWS TV",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_48e1ff2c11875f93cfd7",
-      "title": "Jornada nas Estrelas: A Nova Geracao",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5696e010fb7a16eb3601",
-      "title": "Jornada nas Estrelas: Deep Space Nine",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e2830bb45d7a92b42dac",
-      "title": "Jornada nas Estrelas: Voyager",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_70567c9279af683d5473",
-      "title": "Kenan & Kel BR",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_52ac618aeaf94c1e78ff",
-      "title": "KpopTV Play (576p)",
-      "reason": "network_error",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_850a4e03d4e7c7304b92",
-      "title": "Kuriakos Kids (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ca06b9a2cf7ca1132775",
-      "title": "L!ke (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6ae65b51180be295b501",
-      "title": "Lamore Rock Show WebTV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2d47bdf21b3bde05294b",
-      "title": "Lifetime Latin America Brazil (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8928f13f6e491817683d",
-      "title": "Loading (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_fec1fd856880bdd0e3ba",
-      "title": "MacGyver",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_99606a23b67c122be43f",
-      "title": "MasterChef",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4011463ab4653fe83cf7",
-      "title": "MBC Brasil TV",
-      "reason": "invalid_m3u_header",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_50bca35344e9aeffbeaa",
-      "title": "MKK Web TV (720p) [Not 24/7]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_122f2474672fa65fda9b",
-      "title": "MTV Are you the One?",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2c53b607e4239c51e256",
-      "title": "MTV Biggest Pop BR (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_200d7a95eb7acfb18a49",
-      "title": "MTV Catfish BR (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2dc532908fba5a3a0342",
-      "title": "MTV Classic BR (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9a68a4d0c3241f71bf53",
-      "title": "MTV Com o Ex",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ef9acd7964f9d9f2428f",
-      "title": "MTV Dating",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_fe89b9fc771f32a2e7e1",
-      "title": "MTV Drag",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8076b6649f8b4ee7d66c",
-      "title": "MTV Jovens e Maes (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7a5a1dad511142dfb045",
-      "title": "MTV Pluto TV BR",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e22123327d19dcaf760c",
-      "title": "MTV Reality (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1e5f7041e17dba33f2ca",
-      "title": "MTV Rocks",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0a32f09ce565258abc16",
-      "title": "MTV Shore",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6f009b88ae70f618aeb8",
-      "title": "MyTime Movie Network (Brazil) (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6ad5b4cf37bed8a1128a",
-      "title": "Naruto Brazil",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_a98bd22a0d3b22c3f79e",
-      "title": "NCIS",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9113123753ca461094a8",
-      "title": "Nick Jr. Club (United States) BR (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d8f26310c4112450bd3f",
-      "title": "Nickelodeon (Brazil) (480p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9cd9d8badcc83f51f01b",
-      "title": "Nickelodeon Classico (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2ead6f4d63d3665cf671",
-      "title": "Nickelodeon Teen (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_48526dd66e304c625bae",
-      "title": "Nickelodeon Toons (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_49d0aa68dab84b1f77e9",
-      "title": "NickOnline HD (720p)",
-      "reason": "invalid_m3u_header",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_cd91f52d1be14f820413",
-      "title": "NickOnline Bob Esponja [Not 24/7]",
-      "reason": "invalid_m3u_header",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6870ea0c323e8e2f45d1",
-      "title": "Novo Tempo (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_192a5265a7865caf9502",
-      "title": "NTV (Brazil) (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_a746fae33d6541c2fa0c",
-      "title": "Numbers",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_892ddda1a8d09618d774",
-      "title": "O Dia TV (450p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f71ff72e35b572bb2653",
-      "title": "O Encantador de Caes",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_129f5e4a3c78ac2c5a7f",
-      "title": "O Reino Infantil",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0259a3a00a9cbcd70c50",
-      "title": "Oggy e as Baratas Tontas",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ce8a07ab8b2d7174585b",
-      "title": "One Piece BR",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_58ef6442dd1593eeab80",
-      "title": "Petlovers TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c1258aa020e4de815a0b",
-      "title": "Play TV (Brazil) (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_cdae1c8fb7fe3cc71a61",
-      "title": "Plena TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6d184034600e86ad1830",
-      "title": "Plenitude TV (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2cedc5160bf0db62dd02",
-      "title": "Pluto TV Aliens",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7208c31d7829b70c41dd",
-      "title": "Pluto TV Animais",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b3a704c743a238ce9f48",
-      "title": "Pluto TV Anime BR",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e815a5f42b39a80c792b",
-      "title": "Pluto TV Anime Acao",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9d9665cdab77f13b09e7",
-      "title": "Pluto TV Bang Bang",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b5ec3a16c7c32ec75d09",
-      "title": "Pluto TV Canal UOL (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_44535735d46868263f67",
-      "title": "Pluto TV Cine Classicos",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_91be4bdb46df7305f742",
-      "title": "Pluto TV Cine Comedia (United States) BR",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b64379c6339f3113ce4f",
-      "title": "Pluto TV Cine Comedia Romantica",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c91b2518ee63d9582abc",
-      "title": "Pluto TV Cine Crime",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_df9a524fb94887263bb1",
-      "title": "Pluto TV Cine Drama",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2224e819bd8fbee722ee",
-      "title": "Pluto TV Cine Familia",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d3ec19071405843a8be0",
-      "title": "Pluto TV Cine Inspiracao",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_27ebc29d7fdc639da006",
-      "title": "Pluto TV Cine Romance",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_548f575ee3020f4c0086",
-      "title": "Pluto TV Cine Sucessos",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2003df644ff5cecb3329",
-      "title": "Pluto TV Cozinha",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_da4d9e4156aa2afd4782",
-      "title": "Pluto TV Desenhos Classicos",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_136e65f2c3bfa2e8a0a5",
-      "title": "Pluto TV Esportes",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_649b18c024205cc5fe24",
-      "title": "Pluto TV Ficcao Cientifica",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_77b07a6513df30a53d8e",
-      "title": "Pluto TV Filmes Acao",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6bc10a404d9369ddc5ad",
-      "title": "Pluto TV Filmes Aventura",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_07f61cf5c3469338fee1",
-      "title": "Pluto TV Filmes de Luta",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7b1c9c1e9f05e7114694",
-      "title": "Pluto TV Filmes Nacionais",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_96ca5805970271e39d92",
-      "title": "Pluto TV Historia (United States)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_419a3ac60143ecec9496",
-      "title": "Pluto TV Investigacao",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_65285975a5ae7b7ded11",
-      "title": "Pluto TV Junior",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d9d74d0851d729642e69",
-      "title": "Pluto TV KFOOD",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_87ccdde74b9fcb1968cf",
-      "title": "Pluto TV Kids",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_69b4e4f0111a57554ea7",
-      "title": "Pluto TV Kids Club",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_53c282ef6910b381a920",
-      "title": "Pluto TV Misterios",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_37274945cfb971771bdc",
-      "title": "Pluto TV Natureza",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_916f2f91a6e30bc9624c",
-      "title": "Pluto TV Negocio Fechado",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_feb935eca0d8fa271c92",
-      "title": "Pluto TV Netmovies",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6a5d393a7b32a2b8b3f1",
-      "title": "Pluto TV Novelas BR",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_3b287c1f6ed0c8400290",
-      "title": "Pluto TV Paisagens por Stingray (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7785b22c82b7a8444252",
-      "title": "Pluto TV Policial",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_84dc21f2e727eee0262c",
-      "title": "Pluto TV Record News (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_21c496719dc10ec87ff7",
-      "title": "Pluto TV Retro",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_066135aaa8d4504fdea8",
-      "title": "Pluto TV Series Acao",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e7748eeb2bdb9e504796",
-      "title": "Pluto TV Series Comedia",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_53857d84808c48e9d2ed",
-      "title": "Pluto TV Series Criminais",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2ab4da707f6e71850a15",
-      "title": "Pluto TV Series Drama",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d11bcd610285286483f6",
-      "title": "Pluto TV Series Novelescas",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f9f568461ea819634fcb",
-      "title": "Pluto TV Series Sci-Fi",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0ccb420a300a49ab2311",
-      "title": "Pluto TV Shows por Stingray (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e34677bb779ab534edfd",
-      "title": "Pluto TV Terror Trash",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_29a267b6d27364cf1cdf",
-      "title": "Pluto TV Turbo",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_cf6d2b9617754b99f6fe",
-      "title": "Pluto TV Viagens",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_fa436348923c05351d22",
-      "title": "Pluto TV Vida Real",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9342187cda0eb6e0231f",
-      "title": "Pronto-socorro: Historias De Emergencia",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_729c16cdb5653e846c14",
-      "title": "RBATV (720p)",
-      "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5b9b5659aaa4b2df08a8",
-      "title": "RCTV Brasil",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d8af384667d0a09836c6",
-      "title": "Record (720p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_dea824ffce17523bcf2f",
-      "title": "Record News (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_38b5dfd69d1df4991a46",
-      "title": "Record RS (720p) [Geo-blocked]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_dd22f09dc2e973ce8f4f",
-      "title": "RecordTV Belem (720p) [Geo-blocked]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_a486185b1092dd8ddd82",
-      "title": "RecordTV Brasilia (720p) [Geo-blocked]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5eedc687d42e820a5f8b",
-      "title": "RecordTV Goias (720p) [Geo-blocked]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6df1aea86d921d5d3732",
-      "title": "RecordTV Itapoan (720p) [Geo-blocked]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_57fa437135ab7b8edb3a",
-      "title": "RecordTV Rio (720p) [Geo-blocked]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_bdd32717178677320fdc",
-      "title": "RecordTV Sao Paulo (720p) [Geo-blocked]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_604cf0f59fcfcf541f71",
-      "title": "Red Bull TV BR (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ba130ad3ee6cd886e580",
-      "title": "Rede Brasil (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_dd51bc7cf232c4f71c54",
-      "title": "Rede Familia (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ff41194afbef87f2fc5e",
-      "title": "Rede Gospel (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_613fa4a8bb6e55152621",
-      "title": "Rede Meio Norte (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_327e8e2357b9993006ba",
-      "title": "Rede Minas (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_fad26124a5e5d4bd514c",
-      "title": "Rede NGT (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e56c9eb8c222927beced",
-      "title": "Rede Seculo 21 (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_621ebb5d40548bc84487",
-      "title": "Rede SPTV (360p)",
-      "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f9e75f009d9b5b1de51b",
-      "title": "Rede TV! SD (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_49cbfdf69c75279e40c3",
-      "title": "Rede TV! Mais (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6945c28f8a5b5a7a564f",
-      "title": "Retro Cartoon (720p)",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_927355d30c2aae509803",
-      "title": "Santa Cecilia TV (1080p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_66e7fa07d23086ef53b4",
-      "title": "SBT Cuiaba (818p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1362e59e24bdda60b6ba",
-      "title": "SBT Interior (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2a16cb1c549a3658816e",
-      "title": "SBT Kids (1080p) [Geo-blocked]",
-      "reason": "http_504",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_27675dcd97034e3a4733",
-      "title": "SBT Nacional (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_3e302171a448c7ec9389",
-      "title": "SBT Nova Mutum (818p)",
-      "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e42a0e8fe1b1613f17de",
-      "title": "SBT Rondonopolis (720p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_79fd3aa6fcaeb18cc7b6",
-      "title": "Sertao TV (720p)",
-      "reason": "RemoteDisconnected",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8f6b09a90b97b22d4ec4",
-      "title": "SESC TV (1080p)",
-      "reason": "http_400",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_77a813d77829eedf008f",
-      "title": "Show do Milhao (1080p) [Geo-blocked]",
-      "reason": "http_504",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b9a393c00653427c5224",
-      "title": "SIC TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d62ba8170c699d5d99fc",
-      "title": "Smithsonian Channel Pluto TV",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7d49d426895f612538fd",
-      "title": "Sony Channel (Brazil) (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f47b392fc1754ee38f93",
-      "title": "Sony Movies (Brazil) (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d962e0b8280d35e2ee73",
-      "title": "SOU TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_a212f365c3aeea315d2d",
-      "title": "South Park: Colecao Cartman",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2f3666e4a3d1dd6dbe07",
-      "title": "South Park: Colecao Kenny",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b8a7c8ce86525363cdd7",
-      "title": "South Park: Colecao Kyle",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d81a5bdcbc25aabc7aa3",
-      "title": "South Park: Colecao Stan",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2e7d712d34eb30580375",
-      "title": "SporTV 2 (1080p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c672d20e840f380f3b54",
-      "title": "SporTV 3 (1080p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b9d01f0fa171a254673d",
-      "title": "Star Trek",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5c095b5810ef5c15e0f9",
-      "title": "Studio Universal Latin America Brazil (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_11dbffabbd31e21f8ce6",
-      "title": "STZ TV (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_14d9157c8ef178298cca",
-      "title": "Tastemade Brasil (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f4ffb48a7934886a5fba",
-      "title": "TCM 10 HD (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_3bc7f12af9c84dd5a500",
-      "title": "TELE 6 (1080p)",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b26f3abd0ff8c9286c69",
-      "title": "Terra Viva (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_39fa80eca987ff388ec3",
-      "title": "The Pet Collective Brazil (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_46dbeee74c7b110ae45c",
-      "title": "TikTok Radio Brasil (1080p)",
-      "reason": "http_400",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4cc9aa65f56931a515ab",
-      "title": "Times Brasil (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b7995d6a347cad097649",
-      "title": "Tokusato",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_a9757df7dd7e25d50588",
-      "title": "Tooncast Brazil (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d9025b79a323c3744cd6",
-      "title": "Trace Brazuca HD (1080p)",
-      "reason": "StopIteration",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_878885c619802425d583",
-      "title": "Turma da Monica (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1fea7e369c4896f93556",
-      "title": "TV 3 Curitiba (720p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b0f7e2d15d85a844a3fa",
-      "title": "TV A Critica (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f3443a2db2bed7101359",
-      "title": "TV A Folha (720p)",
-      "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_895b647fb91b0134835a",
-      "title": "TV Aldeia (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4734bee51a3f31e6210f",
-      "title": "TV Alianca Catarinense (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_94ad9d7a2b279d8e0ee6",
-      "title": "TV Alternativa (410p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_a8412e1baff4db0cf69b",
-      "title": "TV Aparecida (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_3203293089a6f1695a00",
-      "title": "TV Arapuan (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_71f23970d3b8947a9f99",
-      "title": "TV Assembleia Ceara (720p)",
-      "reason": "http_503",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2526c44e5afe894ed3e1",
-      "title": "TV Assembleia Piaui",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_31f55d560c0bf9a22c2b",
-      "title": "TV Bahia (1080i)",
-      "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f0d4ee05fb483d289974",
-      "title": "TV Brasil (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_06d0174691512ae8531e",
-      "title": "TV Brasil Oeste (720p)",
-      "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_fd18b171d1fc2bdaefd1",
-      "title": "TV BRICS Portuguese (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5e739d8fe41d841e392a",
-      "title": "TV Brusque (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b1be09782953a3ba38ac",
-      "title": "TV CAJUI WEB (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ea63e4e845fd25d13910",
-      "title": "TV Camara 2 (1080p) [Not 24/7]",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_cf5fb35170532ea9575a",
-      "title": "TV Camara Salvador (288p) [Not 24/7]",
-      "reason": "network_error",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7e84bdfca2cd28d4f09b",
-      "title": "TV Cancao Nova (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e192525a14f6f501c8fd",
-      "title": "TV Caravelas (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7115dcf0bda9fbb3f44a",
-      "title": "TV Cidade Verde Cuiaba",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0a25394ec724c5e15a30",
-      "title": "TV Clube (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_cc7719acc1ccc79e70f1",
-      "title": "TV Comunitaria (360p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b1e46f321bc4f4870bd2",
-      "title": "TV Cultura (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6c042c9797a962fcd1e4",
-      "title": "TV Curuca (360p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1c6910847ae6018495bd",
-      "title": "TV Diario Macapa (1080p) [Not 24/7]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_fe59f8b08ff77d1d3eea",
-      "title": "TV Difusao (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8516f3997ca405ee1fb9",
-      "title": "TV Empire (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_46615c8dd12c5a91a799",
-      "title": "TV Encontro das Aguas",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_166afa61ee7253ee5935",
-      "title": "TV Evangelizar (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d3ed1656bcfd9d62b51e",
-      "title": "TV Fronteira (480i)",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0d02473e3dea53b6c08b",
-      "title": "TV Gazeta (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b61355c548e109ac1f0d",
-      "title": "TV Gideoes (1080p) [Not 24/7]",
-      "reason": "network_error",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7948be26c6ab6f8475b9",
-      "title": "TV Globo Sao Paulo (720p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9edace3a72467d6c1974",
-      "title": "TV Guara (720p) [Not 24/7]",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0261d9a806f60f02e68c",
-      "title": "TV Guarapari (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_112cdcb019c39ac6fa17",
-      "title": "TV Justica (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e3031e49ca680fc6b030",
-      "title": "TV Life America (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e6186d1504969d0adfd7",
-      "title": "TV Litoral RN (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c7f978d9f41dbba64b12",
-      "title": "TV Mais Marica (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8068dfa80fed3353d88c",
-      "title": "TV Mana Brasil (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_cec63ee3a754fa7a3f45",
-      "title": "TV Mega Brejo (1080i)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b5a00c62f11ad0a0772b",
-      "title": "TV Padre Cicero (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_3aa3223264d35df14a02",
-      "title": "TV Pai Eterno (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c0eb017b1725ba9f5441",
-      "title": "TV Pantanal MS (360p) [Not 24/7]",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_64543b7e5698926228ee",
-      "title": "TV Paraense (720p)",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4b19ab3d84c03a2015a3",
-      "title": "TV Parana Turismo (720p) [Not 24/7]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f533321f0f64a0780e54",
-      "title": "TV Passo Fundo (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_126413e85b6b50c2728a",
-      "title": "TV Petropolis (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_db6a3f6eb3c4005fdb72",
-      "title": "TV Profissao",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_46c905d1e9e4f30c799b",
-      "title": "TV Ra Tim Bum (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1fbe658f43891694c9c7",
-      "title": "TV Sao Raimundo (268p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b5a47d7041d4e406f76b",
-      "title": "TV Senado (Brazil) (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8115eaf1d20ae07b8689",
-      "title": "TV Series (480p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4728d49bfe1a78eb4649",
-      "title": "TV Sim Cachoeiro (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1cd961f391836f1b94ca",
-      "title": "TV Sim Sao Mateus (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c8b18a9be97aecbf517d",
-      "title": "TV Sul Bahia (320p)",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_02eefa6f9e57965686db",
-      "title": "TV Sul de Minas (720p)",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_26f34869a8ee67dcffa6",
-      "title": "TV Terceiro Anjo (360p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_315e3adaa6422470b491",
-      "title": "TV UFOP (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_fbf4b0c1a6e9bb113efb",
-      "title": "TV Universal (480p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f9ef913ad994513b8988",
-      "title": "TV Vicosa (480p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e07c956ab9e9542486ae",
-      "title": "TV Vila Real (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d135cc08226138d4b60c",
-      "title": "TV Zoom (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c17c2ee54259789fc127",
-      "title": "TV+Pet",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9d3fd29e1e1ca219a5e9",
-      "title": "TVC-Rio",
-      "reason": "http_404",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ace64c90926ef92b37b3",
-      "title": "TVCOM Maceio (480p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e30ae6da0bc3afc0895e",
-      "title": "TVideoNews (720p) [Not 24/7]",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9266c9dd3f63e18f1b0d",
-      "title": "TVitape (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4e8bfd4392e16e5c7c25",
-      "title": "TVLatinaSat (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_59640baa657a2e3c5cfb",
-      "title": "TVMatic Comedy (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0b2f4219b3c5b008e1fa",
-      "title": "TVMatic Crafts (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ee147989e2bd7b89b672",
-      "title": "TVMatic Facebook (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c0e73174d4930928540b",
-      "title": "TVMatic Fight (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_3c68ae144134715dbd78",
-      "title": "TVMatic Funny (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_3ce27af67e71fd1da749",
-      "title": "TVMatic TikTok (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8961c4890527a850a9a1",
-      "title": "TVNBN (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8d3488bac8ec3b8d61b3",
-      "title": "UMA TV",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_32ed11638ed60d191a33",
-      "title": "Unisul TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2fe5147c222ca433f44c",
-      "title": "VEJA+ TV (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5fce0631462394047397",
-      "title": "WooHoo (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
       "id": "custom_2c1bf1a6fb96ed13ba41",
       "title": "5Gold (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c85d4089f6f75c1e573e",
+      "title": "2GB (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9934f80007e1ebb7d099",
+      "title": "2x2 (576p)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3e6d656b299f34b95a7c",
+      "title": "3ABN Kids (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5b2bf8255ca98e3c24af",
+      "title": "Adrenalina Pura TV Brazil",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -1911,14 +75,86 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_c2e60b5e2c34642e7279",
+      "title": "3AW (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_91bcdf376a91e3ecd2fd",
+      "title": "4ever Theater (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e40dedcd5bc6a9b5b583",
+      "title": "9Go! (720p) [Geo-blocked]",
+      "reason": "http_400",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d3d512286dcc031d04fc",
+      "title": "AgroMais (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_ef8030211d277b3e3f39",
       "title": "5Max (1080p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_83e4f0f7f366b72e760d",
+      "title": "3Cat Exclusiu 1 (1080p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_17de203d858346c7672e",
+      "title": "4U TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d9c62510b1e3fd8173df",
+      "title": "13 Kids (1080p)",
+      "reason": "TimeoutExpired",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2753c87b53e5faea97d8",
+      "title": "Amazon Sat (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_52fd2ad5e979a5d2ff80",
       "title": "5Plus (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e7cf282a53c6b9d10166",
+      "title": "3Cat Exclusiu 2 (1080p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ec3f5ed7074213c1809b",
+      "title": "5 Plus (720p)",
+      "reason": "http_530",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ee2528e45b80df7a2637",
+      "title": "90's Kids",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_be9efc69d6fd9bcd5d36",
+      "title": "Angel TV Portuguese (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -1929,8 +165,56 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_0da56ebba5a6aff9d595",
+      "title": "3Cat Exclusiu 3 (1080p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f8a1315cf666177c8115",
+      "title": "6ter (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b129f51add21bb245fbf",
+      "title": "90s Kids TV 2",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_118dd281fa2f9a9ca893",
+      "title": "Araruna TV (614p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_929f8c922d6b1804f161",
       "title": "5Sport",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5a75dc06710d7ae155bd",
+      "title": "3CatInfo (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_088c9f1afa1a2d5ac547",
+      "title": "7 Gold (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9c371292eb14cc8086b8",
+      "title": "ABC Entertains (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e95bbb2ba9c6149364dd",
+      "title": "Aratu On (1080p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -1941,32 +225,38 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_4262b57320c55bcadb8b",
+      "title": "4Dmas Noticias TV (1080p) [Not 24/7]",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3544cd66d4e48b03c050",
+      "title": "9Gem (720p) [Geo-blocked]",
+      "reason": "http_400",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ff6a5e33464b5c607f73",
+      "title": "ABC Kids",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8aac758eac26d0a82d5d",
+      "title": "Arte 1 (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_d513cdcfc18f8e2aa9ed",
       "title": "30A Golf Kingdom (720p)",
-      "reason": "StopIteration",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_60fd4b33c4aab41abe12",
-      "title": "A Spor SD (1080p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
-      "id": "custom_c4dc51617bef8577ae0f",
-      "title": "ACC Digital Network (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0b4b169b87388228534f",
-      "title": "ACI Sport TV SD (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8a9c183cdd88acea00fe",
-      "title": "ACL Cornhole TV (1080p)",
+      "id": "custom_d239c4c1201524d8ba67",
+      "title": "4TV News (576p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -1977,8 +267,176 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_93c75da1e37ab9d9c9a5",
+      "title": "Avatar: A lenda de Aang",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_60fd4b33c4aab41abe12",
+      "title": "A Spor SD (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_38419601c37de2f9c0a6",
+      "title": "6PR (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d2715787eaf195c405fd",
+      "title": "13E (720p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8818eb2f0c11c8218dd4",
+      "title": "Afarin Baxcha (1080p)",
+      "reason": "network_error",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f6bb9b92ec9a87ef48f3",
+      "title": "AWTV (1080p) [Geo-blocked]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c4dc51617bef8577ae0f",
+      "title": "ACC Digital Network (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_aeff7c6923e448cebd5e",
+      "title": "6 TV Telugu (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_97e27eeca7c78a8e28f2",
+      "title": "13eme Rue",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4796f1c3cb71c43c4f45",
+      "title": "Afarin TV (720p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4ee7dd581ecc77b1939f",
+      "title": "AXN (Brazil) (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0b4b169b87388228534f",
+      "title": "ACI Sport TV SD (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4e4b4e0f72ecbb6ba1b0",
+      "title": "7 News (720p)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_82b28cebfb98e38bdbe1",
+      "title": "13 Realities (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_80bc473acf36988bf228",
+      "title": "Akili Kids! (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_df0ca81759ddd2f13b14",
+      "title": "Band (720p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8a9c183cdd88acea00fe",
+      "title": "ACL Cornhole TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_03cbe46be002754b12c8",
+      "title": "9 Plus News (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_abdb1b638ab6e778262f",
+      "title": "16 Anni e Incinta",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d145e58c2dc07fb1fb19",
+      "title": "Ani (576p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1a5292a9e83ebc337b0a",
+      "title": "Band Sports (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_69c67136cbea45deb90a",
+      "title": "10 TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5df43ae89acdeb595221",
+      "title": "30A Georgia Hollywood Review (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c09ca210ac985d62e881",
+      "title": "Aqlvoy (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9074659e5ea4997e8482",
+      "title": "BandNews (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_ee5ad5f8cb3d9e192e7a",
       "title": "Africa 24 Sport (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0da454cdac96098b4260",
+      "title": "30A Sidewalks (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_693d11ad313049c5bd3c",
+      "title": "Arutz HaYeladim (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5f840e6560f408a914f1",
+      "title": "Bem Mais TV (1080p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -1989,14 +447,86 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_9b7e677983e70cc6148f",
+      "title": "24 Horas (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0506e6dec3e7b94e1bdd",
+      "title": "30A Television Channel (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ad74bc26b4c1c9763d48",
+      "title": "Atfal & Mawaheb TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c23ec785498c2334bf1c",
+      "title": "BET Pluto TV BR",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_20e3fbd5f8cb71f36f8e",
       "title": "American Ninja Warrior (1080p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_b275064c34e155597d4d",
+      "title": "24 Horas Catalunya (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4e889d31cdfcfbb59c01",
+      "title": "247 Box TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7b95070d639bef0fc617",
+      "title": "Avatar (Germany)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ab79a35921c4811058e7",
+      "title": "Blitstv",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_c44ae5b0645c05c7d146",
       "title": "AntenaPlay Events (576p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_21f8e3941343fb0542ea",
+      "title": "24 Kanal (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_a02043931d8c0f8cc681",
+      "title": "¡OPA! (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2b2e7f6ca40e10792237",
+      "title": "Avatar (Sweden)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0626466bce3502dd112e",
+      "title": "BM&C News (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2007,9 +537,51 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_920dad2ae7e13795a72c",
+      "title": "24 News (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_44c2c648e8955516bc3c",
+      "title": ".black (576p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_37a7aed7c676d34e58f0",
+      "title": "Boas Novas (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_b714938e342762caf6e3",
       "title": "Arena4",
       "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_97fbe73c66eede2ec150",
+      "title": "24 TV (720p)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ca4db8aee0706fb2cd2d",
+      "title": "A&E (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7b9444506791cb9fe384",
+      "title": "Avatar: La Leyenda de Aang",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7aa1e71b504e40876290",
+      "title": "Bob Esponja Calca Quadrada (720p)",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2019,8 +591,50 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_7bc74fa6dd815eef9f2c",
+      "title": "Aakaash Aath (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_40dd42dfbe574100740e",
+      "title": "Baby Shark TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_21d544b185a8f9b021e2",
+      "title": "BR8 TV",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_b1605f5f6baf5599a349",
       "title": "Arena Sport 2",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f1a1fa415a9a9e8f1455",
+      "title": "30A Lionel Nation",
+      "reason": "TimeoutExpired",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f82f136ff1e5664345b8",
+      "title": "Aathavan TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_91a7270a752e65fcc5b6",
+      "title": "BabyFirst (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_28e419ec7e2181fa439a",
+      "title": "Canal 25 Jundiai (404p) [Not 24/7]",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2031,8 +645,56 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_f3f42ad2e4dea3700120",
+      "title": "30A Loomered TV",
+      "reason": "TimeoutExpired",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4380a058c1822eae9872",
+      "title": "AB1 (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e00c56aab8aab89f19e7",
+      "title": "BabyTV Turkiye [Geo-blocked]",
+      "reason": "http_401",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_97494615aecb2a2c838e",
+      "title": "Canal 38 (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_3e0efc2fa73a9727624d",
       "title": "ATG Live (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9d0ebbf0f8b515bdab5b",
+      "title": "92 News HD (720p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4512ea8715d74cc23856",
+      "title": "ABC TV Plus (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e143fdf2beab83b7d5e2",
+      "title": "Balapan HD (1080p)",
+      "reason": "TimeoutExpired",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1fdc45b91073f306a4d7",
+      "title": "Canal do Boi (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2043,14 +705,110 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_8dd1d2b6360d15f6defd",
+      "title": "99TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0214b40a8f56f4ba916f",
+      "title": "AbejalesTV (720p)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_42a9302469c102a4936c",
+      "title": "Balapan International (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_088a497f27b728aa3c54",
+      "title": "Canal do Criador (1080p)",
+      "reason": "network_error",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_21a7974f76800aa9294b",
       "title": "Bahrain Sports 1 (720p) [Not 24/7]",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_25b185b570f730a31a4d",
+      "title": "101tv Malaga (720p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b169f91a854e3c24419f",
+      "title": "Absolute Reality by WE TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_a77942ed5885ee76b60d",
+      "title": "BeJoy.kids (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8db3b56356e4fe30144f",
+      "title": "Canal Educacao (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_2c634ea2e6e0c1b92e53",
       "title": "Bahrain Sports 2 (720p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9e8a98634c8b7bf2fcd7",
+      "title": "360 (720p) [Not 24/7]",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_37c814f05e3618a87ecb",
+      "title": "Acces Direct (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3978f78c128924ee0ac3",
+      "title": "Benin TV Junior (720p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_68925252a915dfcb2415",
+      "title": "Canal FDR (1080p)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_af3b921148d3c925feb4",
+      "title": "360° News (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_21d5b003297ff0a7235d",
+      "title": "Ace TV (480p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e7c2d71780a7cb710fcb",
+      "title": "Bob Esponja (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1a5b35b52f33ef18ff72",
+      "title": "Canal Futura (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2061,14 +819,74 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_883101a4a4e113561199",
+      "title": ":24 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b20414866a982cd30f3c",
+      "title": "Ace TV KCKS-LD (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_43f5419fd8696c3bb246",
+      "title": "Canal Gov (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_22df189cf89a2c4e777f",
       "title": "beIN Sports USA (576p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_5ef4e835567249f66eed",
+      "title": "Adult Swim West [Not 24/7;Geo-blocked]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1edfd31a854607835f49",
+      "title": "Bob Esponja Pantalones Cuadrados (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4cbb5b5b9fc2a6f982ea",
+      "title": "Canal Libras (720p)",
+      "reason": "http_400",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_6cbb62ac3ee0eae38e0c",
       "title": "beIN SPORTS XTRA (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_547980b9c8e880e79599",
+      "title": "A24 Paraguay (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_22afc55b45bbd9c5335d",
+      "title": "AfroLandTV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_427d168c1c9b83ee0a2b",
+      "title": "Bob l'eponge (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e5eebd6a25b149b87901",
+      "title": "Canal Metropolitano de Noticias",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2079,9 +897,57 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_094b43ac2e8184923d75",
+      "title": "A Haber (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_de053d6ca86396a830df",
+      "title": "ALLBLK Gems (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9fb854d0d99ce5bdb3e6",
+      "title": "Boing (Italy) HD (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_673ffab3c8f6393bc995",
+      "title": "Canal Ricos (480p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_c230347cbf5068416c23",
       "title": "BEK Sports West (720p)",
       "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9186c6b52a6126cedc36",
+      "title": "Aaj Ki Khabar (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2152c8f10e633ecc9fac",
+      "title": "Alright! TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_056d75d677d930d3efce",
+      "title": "Bolajon (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_06cb59ea523d74a0a613",
+      "title": "Canal Saude",
+      "reason": "http_403",
       "status": "QUARANTINE"
     },
     {
@@ -2091,14 +957,80 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_07e7b346e5476fabe6b6",
+      "title": "Aaj Tak (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7ec6f82d07d4ae568eaa",
+      "title": "AlternaTV (720p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c49d28ffff3f08e696c3",
+      "title": "Boom (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c080e6f47119d33191ac",
+      "title": "Canal UOL (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_389d09c82e71c7e50f7e",
       "title": "Belarus-5 Internet (1080p) [Not 24/7]",
       "reason": "CalledProcessError",
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_da352bcf306e2de80cef",
+      "title": "Amarin TV (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2502b74eac0e6269084d",
+      "title": "Boomerang (France) HD (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e03669e6cb26b32ef37f",
+      "title": "Cartoon Network Latin America Brazil",
+      "reason": "invalid_m3u_header",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_61e8361f4828947e26de",
       "title": "Bellator MMA",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0501d88a2e4c2ad3943a",
+      "title": "Abante TV (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_62976c17dbac5851d85e",
+      "title": "AMC en Espanol (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d349ff182e9443881e83",
+      "title": "Brat TV (1080p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ff6f64e379cc9d1c5009",
+      "title": "Chroma TV (480p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2109,9 +1041,57 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_6250248a9386318e205b",
+      "title": "ABC News (Australia) (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f40af73e8c04f10435ff",
+      "title": "America's Next Top Model",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3bf7e5df45e8fa3a2eec",
+      "title": "Bravo! Kids TV",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_293f9d6938d54a1afd9e",
+      "title": "Cine Terror BR",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_8879d8e99241ebecb136",
       "title": "Bicolor+ Premium 2 (720p)",
       "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_a443d2757dfdc50964ec",
+      "title": "ABC News (India) (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_cde5c44f04bc557d28e8",
+      "title": "America's Next Top Model CA",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_aefcdec3c400b2cd6064",
+      "title": "BRTV Kaku Childrens Channel",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c077066defefe3c3f797",
+      "title": "Cinturao Verde",
+      "reason": "invalid_m3u_header",
       "status": "QUARANTINE"
     },
     {
@@ -2121,8 +1101,44 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_cdd6542eac8a214f1bb9",
+      "title": "ABC News Live 1 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_795f2b311d3ea6b5bede",
+      "title": "American Crime Channel (720p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_2e38bf5e64815208bf03",
       "title": "Bicolor+ Premium [Geo-blocked]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9bbaa20d9c9d2c6b6bc2",
+      "title": "ABC News Live 2 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4e24d4f807009a82b0ae",
+      "title": "Amrita TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_aac5fe94f2de57a9c222",
+      "title": "Canal J (1080p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_234129f5fff04bf06a1e",
+      "title": "CNN Brasil (1080p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2133,14 +1149,86 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_3fda3a710073e61fdecd",
+      "title": "ABC News Live 3 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c787dc0e98946eacbfa5",
+      "title": "Ananda TV (720p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b95779b1abc24af28cff",
+      "title": "Carousel (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ee55f1810a4b9a81840f",
+      "title": "COM Brasil (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_98d4a88cbf9dcf0911e1",
       "title": "Boks TV (720p)",
       "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_07b00edee2ef24a74749",
+      "title": "ABC News Live 4 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1a021f243260c4bc6d0f",
+      "title": "Anixe + (360p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6a7c20c89878fac25ca1",
+      "title": "Carousel +4 (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_cb9a0e6acda562063f93",
+      "title": "Combate (720p)",
+      "reason": "network_error",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_dd7bd290be4165cc2399",
       "title": "Brondby TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2a8f49e5e2e01344082b",
+      "title": "ABC News Live 5 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d77ae98835485aa7401a",
+      "title": "Anixe HD Serie (360p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_57dd50580a151d940919",
+      "title": "Cartoon Cartoons (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_deba9580c76b1125473a",
+      "title": "Comedy Central Brasil (480p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2151,8 +1239,56 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_05be8939ae5b931c8a9b",
+      "title": "ABC News Live 6 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5f3a47740a13a3ad39f0",
+      "title": "Anjan TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_190823e0b0f2eb4f0dca",
+      "title": "Cartoon Classics (Poland)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0ca2de5b604c16e197bd",
+      "title": "Comedy Central Pluto TV BR",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_66a581f5df4f3cc953be",
       "title": "Canal+ Golf",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_aa05b21e1cac9927593a",
+      "title": "ABC News Live 7 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6a974e19d2c2d48207e6",
+      "title": "ANT1 (1080p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_99349f375ae9312bb1a4",
+      "title": "Cartoon Network (Italy)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4e2e69d5264beb857df5",
+      "title": "Comedy Central South Park",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2163,14 +1299,86 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_a71bb279ed5799925f52",
+      "title": "ABC News Live 8 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_efbff11ae784ff7b74bd",
+      "title": "ANT1 Cyprus (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ce23a6f317b4579fa03e",
+      "title": "Cartoon Network (United States) [Not 24/7;Geo-blocked]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6522c41891583f276383",
+      "title": "Conecta Mais TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_5ef3a21a408253c7ef9f",
       "title": "CBC Sport [Geo-blocked]",
       "reason": "http_403",
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_89c7f6380099d778dda2",
+      "title": "ABC News Live 9 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8d355e94a57094e436d2",
+      "title": "Antena 21 HD (720p) [Not 24/7]",
+      "reason": "http_401",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e421df3569b412ad7b5b",
+      "title": "Cartoon Network Asia HD (720p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1acc2615c69fbee5676e",
+      "title": "ConecTV Brasil (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_28b86585a45142193557",
       "title": "CBS Sports Golazo Network (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_de5691b5052972b2d9a7",
+      "title": "ABC News Live 10 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0b201aba8dc8cd8a849a",
+      "title": "Antena Stars HD (1080i)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6d495c1569125127a163",
+      "title": "Cartoon Network CEE Czech Republic",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c2bc23e6ad4d0929f06b",
+      "title": "Conexao TV (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2181,9 +1389,51 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_f0621b653b1b9923c575",
+      "title": "ABC News Live (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b93c93da588aa48add57",
+      "title": "AP TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_edb2caaf1e5c03b1c459",
+      "title": "Cartoon Network CEE Romania (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7677ae2c4aae76775561",
+      "title": "CSI: Miami BR",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_62478a5680f8070d4574",
       "title": "CCTV-5+ (1080p)",
       "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1e393aff1857365c0974",
+      "title": "ABC-TV Paraguay",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d42b152604c7f2730515",
+      "title": "Apna Punjab TV (Canada) (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_95ff7d93374d757ec46b",
+      "title": "Cultura Para (720p)",
+      "reason": "http_403",
       "status": "QUARANTINE"
     },
     {
@@ -2193,8 +1443,68 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_1ac452f9b33d9b07a70b",
+      "title": "ABN Andhra Jyoti (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3ab429a2aa00222bfc4c",
+      "title": "Are You The One?",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8876508b7c5b2f73482a",
+      "title": "Cartoon Network Latin America South Pacific (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e4d9e8c292cc41402825",
+      "title": "Demais TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0bebf00b2cbe373eebae",
+      "title": "Are You The One? DK",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e764aeb7101f297e3f96",
+      "title": "Cartoon Network Western Europe Portugal (1080p)",
+      "reason": "ValueError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fe1ca920197fbb10485a",
+      "title": "Despertar TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_7dec9f03d6c17f34b8f2",
       "title": "Cricket Gold (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c1fef9a2de90ba707e08",
+      "title": "Are You The One? NO",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_50346545926f8dfbfd3c",
+      "title": "Cartoonito HD (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_89863d95cc191b7d00f9",
+      "title": "Detetives Medicos",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2205,8 +1515,50 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_b6b3b0a040844cb1b61f",
+      "title": "arte (Germany) (720p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_66f0a3782cc3fcfe3bfe",
+      "title": "Cartoonito Asia HD (720p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7fe07ddf3846d20fb99d",
+      "title": "Diff'rent Strokes Arnold",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_be49b7c703ee22c1c405",
       "title": "CT Sport (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2065909bbaab0eb9a7d1",
+      "title": "ABP Majha (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c4911372dd0ec28729c6",
+      "title": "arte (Germany) HD",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b8d73a3bb4393bb1c7a9",
+      "title": "Cartoonito CEE Czechia",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_626eef4b334f1ae79997",
+      "title": "DumDum (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2217,14 +1569,86 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_611881cd4ca49a68b482",
+      "title": "ABP News (1080p)",
+      "reason": "TimeoutExpired",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_cd81ba9ee4b49f07d8bd",
+      "title": "Asia TV (720p)",
+      "reason": "network_error",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ca7205fa8fb5e8972f63",
+      "title": "Cartoonito CEE Romania (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f26c3ac543abce065f3f",
+      "title": "Elemental Channel (1080p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_3d718be2bcb844345f23",
       "title": "DAZN 2 Germany",
       "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_91192abb097262f22789",
+      "title": "ABP Sanjha (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_565d896f2980c1b37a64",
+      "title": "AsianBox (1080p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9e84b5f8d0ba40de0215",
+      "title": "CBBC (720p) [Geo-blocked]",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "title": "ElyTV (360p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_5ce59e3b579e0eae76da",
       "title": "DAZN Combat (684p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_da8d9961539eeb4f163b",
+      "title": "Acento TV",
+      "reason": "invalid_m3u_header",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_410b1fcf1e64a3b6ac0f",
+      "title": "AsianCrush (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_84f87364dbc25abceb3a",
+      "title": "CBBC HD",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2c23308faf76abce07a5",
+      "title": "EUTV (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2235,8 +1659,56 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_8bc9726fff64f7372d6b",
+      "title": "ACN TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_020ec398585387669ab5",
+      "title": "Asianet HD (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_197a11f2a7495e006c93",
+      "title": "CBeebies (United Kingdom) (720p) [Geo-blocked]",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_802fafd2af212d4dc5f5",
+      "title": "FailArmy Brazil",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_8d7542221fd32ba9fddf",
       "title": "DAZN Heldinnen x Pluto TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_923e966d724fa2a73124",
+      "title": "Actualidad 360",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_b11dfa6346bff36393df",
+      "title": "Asianet Middle East (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_63967005083c98a9e66d",
+      "title": "CBeebies (United Kingdom) HD",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c8c6441900987a714f50",
+      "title": "Fala Litoral (480p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2247,8 +1719,56 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_52948bb34b8dc10ad7bf",
+      "title": "ADN 40 (720p)",
+      "reason": "ValueError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4d07ad0772a04c72dd5c",
+      "title": "Atlantic TV [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f78382c20391ce9eadb3",
+      "title": "Chithiram (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4c910fe544708aecf5a1",
+      "title": "FIFA+ Portuguese (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_9cae771b7084b47a1d4a",
       "title": "DD Sports HD (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f2a618c8588e4062d247",
+      "title": "ADN TV (720p)",
+      "reason": "TimeoutExpired",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_377da81af0ad4504578f",
+      "title": "Auction Hunters (Germany)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_bed7e1324bbb8e42bc78",
+      "title": "Clan (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_21e7fcd262db4dc70f1b",
+      "title": "Filmes Suspense",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2259,9 +1779,57 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_87f19b843f5c27a5a679",
+      "title": "Afghanistan International (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c5a4147f84c7ac268571",
+      "title": "Auction Hunters (Germany) GB",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2c3f4b4bcb6a3462ab1c",
+      "title": "CT Decko (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d3884e33377c97f0c745",
+      "title": "Fonte TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_fc1579d86bd16e71e8a1",
       "title": "Digi Sport 1 (576i)",
       "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0d5c22e1163966c2077a",
+      "title": "Africa 24 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_60c68d48417a963608f0",
+      "title": "AXN Spin (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f38b1b39038dfab5e71d",
+      "title": "Cufo (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e4dcbbe79525b480484f",
+      "title": "Fora Tedio TV (720p)",
+      "reason": "http_404",
       "status": "QUARANTINE"
     },
     {
@@ -2271,9 +1839,51 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_e19a520dbda159ce72cd",
+      "title": "Africa 24 English (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_656547e76bec7e8aa744",
+      "title": "AXN Spin Poland",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8facd2884389dac24ecc",
+      "title": "DeA Kids",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e249feba38e284583221",
+      "title": "Ghost TV (712p) [Not 24/7]",
+      "reason": "network_error",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_358a84a14c6f6cf2e444",
       "title": "Digi Sport 3 (576i)",
       "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_51401b7634d8a557f005",
+      "title": "AXN White (United States) (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0640d72b04c8b27c238b",
+      "title": "DeParinti.ro (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_dce383a5567842897e2b",
+      "title": "Gloob (576p)",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -2283,9 +1893,57 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_75e3638a2fbaadd03667",
+      "title": "Africanews English (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_814b47ffe143df755634",
+      "title": "AXN White (United States) CzechRepublic",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_636381b9fbbfd30dd1da",
+      "title": "Detective Conan",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c5058e463a3f2db28766",
+      "title": "Gloob Web [Not 24/7]",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_39906b480d53fe0b4edd",
       "title": "DiviSport (1080p)",
       "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d16d32077dbb70df6613",
+      "title": "Africanews French (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1d484346abb151fc765e",
+      "title": "Bacan Te Veo (360p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c1318132eaf817a2da4c",
+      "title": "Detective Conan France (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8cc37494267890d747b6",
+      "title": "GNT (1080p)",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -2295,8 +1953,50 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_573cbdb4918e820f2fb7",
+      "title": "Afrique Media (720p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3e557bb306886953bcb4",
+      "title": "Bark TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fbd585df32defc3462c2",
+      "title": "Detskiy (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_12817064bb9bd5b35661",
+      "title": "Gospel Cartoon (360p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_2731fa89e99d66625214",
       "title": "DraftKings Network (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_bcfe8371865bc11b8fc6",
+      "title": "BBC First Romania (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_700ecb4a404d87d19eb3",
+      "title": "Detvora+ (1080p)",
+      "reason": "network_error",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_105f0789d8aff291aa39",
+      "title": "Gospel Movie TV (360p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2307,9 +2007,57 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_cc369773502ca486faab",
+      "title": "AKD Calcutta News (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_57072dee9f4d940e6d55",
+      "title": "BBC First Turkiye",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e39d89b47e00856571d7",
+      "title": "Disney Channel (Czech Republic)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_549322ec0f9767e09554",
+      "title": "History 2 Latin America Brazil (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_6f127db5f96dbef15c5e",
       "title": "Equalympic (1080p)",
       "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_59759a942267fb58df9c",
+      "title": "Akhon Kolkata (478p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_01f4c4c0366477c0edb4",
+      "title": "BEATTV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e92a8c4813ebcf600f52",
+      "title": "Disney Channel (France)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6be843d16e1c2f96a543",
+      "title": "History (Brazil) (720p)",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -2319,9 +2067,57 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_502c89560a39affd8dd8",
+      "title": "AL24 News",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_bf8bf84c6cb5b2e6e51b",
+      "title": "Belarus-2 HD (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e678b067b6f5e5fccb9a",
+      "title": "Disney Channel (Hungary)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3a36cf05bdfd156cd9a9",
+      "title": "iCarly",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_c61fd747d866b86879b0",
       "title": "ESPN 3 Latin America (1080p)",
       "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ba824c256bfb808cedba",
+      "title": "Al Alam Al Yawm",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ec2aac5762e1895df300",
+      "title": "Best of Dr Phil (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_822f576af970e9c12bb6",
+      "title": "Disney Channel (Romania) (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_556030d1c1d48c0c76ae",
+      "title": "ISTV (Brazil) (720p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2331,9 +2127,57 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_c4df73a73d5d8ea96679",
+      "title": "Al Arabiya English (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5f5ee23f9367642baa0b",
+      "title": "Best of MTV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2ed56e2347141d810c5f",
+      "title": "Disney Channel EMEA (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_15d10fc7ca212d736835",
+      "title": "J3NEWS TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_a1737e33cc459bd18da3",
       "title": "ESPN 6 Latin America (1080p)",
       "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_79da6ca6fc30385b1305",
+      "title": "Al Arabiya Programs (1280p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_762c52aaa5505331c218",
+      "title": "Best of MTV DK",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_089a6bbf386ceb88d585",
+      "title": "Disney Jr. (Turkiye) (1080p) [Geo-blocked]",
+      "reason": "http_401",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_48e1ff2c11875f93cfd7",
+      "title": "Jornada nas Estrelas: A Nova Geracao",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2343,8 +2187,44 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_95772ccdd6b12bcb9b2e",
+      "title": "Best of MTV NO",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4760c72f8949d1e36111",
+      "title": "Disney Junior (Czech Republic)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5696e010fb7a16eb3601",
+      "title": "Jornada nas Estrelas: Deep Space Nine",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_74267ca89e2fb5b5d6b7",
       "title": "ESPN8: The Ocho (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_63bc12081ce95c0ac642",
+      "title": "Best of Paradise Hotel: Finalveckan",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_592a35bc9be55290f2af",
+      "title": "Disney Junior (Romania) (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e2830bb45d7a92b42dac",
+      "title": "Jornada nas Estrelas: Voyager",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2355,9 +2235,57 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_4091f925070852337198",
+      "title": "Al Ekhbariya (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_85a2e6cb2fb3921f5491",
+      "title": "Best of Paradise Hotel: Kyssar & karlek",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f83a91185b045aa3c036",
+      "title": "Disney Junior (United States) (480p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_70567c9279af683d5473",
+      "title": "Kenan & Kel BR",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_ea98c5344cd20856deac",
       "title": "ESPN Latin America (1080p)",
       "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e962de6e4d7292fb7504",
+      "title": "Al Ghad TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_37cf3d9327c0ba5d557d",
+      "title": "Best of Paradise Hotel: Pandoras Ask",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_dbeaddea7b91d2fcee35",
+      "title": "Disney TV (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_52ac618aeaf94c1e78ff",
+      "title": "KpopTV Play (576p)",
+      "reason": "network_error",
       "status": "QUARANTINE"
     },
     {
@@ -2367,9 +2295,57 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_64d66b7177bf9b95548f",
+      "title": "Al Hadath (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f38444cd097e8713a50b",
+      "title": "Best of Paradise Hotel: Skolveckan",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d2bdb2cd1931fd012410",
+      "title": "Dora TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_850a4e03d4e7c7304b92",
+      "title": "Kuriakos Kids (1080p)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_1b240c9bbcdb7005c30a",
       "title": "Esport3 (1080p) [Geo-blocked]",
       "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c4a92d19829a898aabcd",
+      "title": "Al Iraqia News (720p)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f5706fc1f023efe376b4",
+      "title": "Best of The Drew Barrymore Show",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3a6542f9e2f3a19b4fa6",
+      "title": "DR Ramasjang (720p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ca06b9a2cf7ca1132775",
+      "title": "L!ke (1080p)",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2379,8 +2355,56 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_34353f2a13403c8538db",
+      "title": "Al Janoub TV",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8ed340c9b60616e75da7",
+      "title": "BET Classics Pluto TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5acfc45de850bc7cff7d",
+      "title": "Drake & Josh",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6ae65b51180be295b501",
+      "title": "Lamore Rock Show WebTV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_f6dea3e229e0690654cc",
       "title": "Eurosport 1 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_32981b7bdeffded65269",
+      "title": "Al Jazeera 2 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f8398d62a2ac0b9ed00d",
+      "title": "BET Pluto TV",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c54fd8d3eb95fd512b60",
+      "title": "Duck TV (576i)",
+      "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2d47bdf21b3bde05294b",
+      "title": "Lifetime Latin America Brazil (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2391,14 +2415,80 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_8904990f8858c11f81e3",
+      "title": "Al Jazeera (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4dea93cfa85a88d8a7bc",
+      "title": "ducktv (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8928f13f6e491817683d",
+      "title": "Loading (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_72c290d74d37d25a64e4",
       "title": "Eurosport 1 Hungary",
       "reason": "CalledProcessError",
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_918aa398fd1b9a337463",
+      "title": "Al Jazeera English (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_24f4f3efb86ba4424706",
+      "title": "Beyond the Gates",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6ef9a60cba787a89e494",
+      "title": "ducktv HD",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fec1fd856880bdd0e3ba",
+      "title": "MacGyver",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_9b8e0d3d0705e76e9370",
       "title": "Eurosport 1 Italy (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_34af98b57b9782c0100b",
+      "title": "Al Jazeera English HD (576p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e84fe15ca24762803cd1",
+      "title": "Bialogardzka Telewizja Kablowa (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_a92162bf4fd2156edb3f",
+      "title": "ducktv PLUS",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_99606a23b67c122be43f",
+      "title": "MasterChef",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2409,14 +2499,80 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_64461d8a8937986693b8",
+      "title": "Al Jazeera Mubasher 24 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0393f63e266ef73d5fbe",
+      "title": "Big Brother",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4011463ab4653fe83cf7",
+      "title": "MBC Brasil TV",
+      "reason": "invalid_m3u_header",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_12bdbb57011614a6e6ab",
       "title": "Eurosport 1 Turkiye (1080p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_98a64b2715a8d72271f2",
+      "title": "Al Jazeera Mubasher (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e874903b65fbf20028ee",
+      "title": "BIG BROTHER CLASSIC",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_cf0b6cf1119177496aff",
+      "title": "Duronto TV (720p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_50bca35344e9aeffbeaa",
+      "title": "MKK Web TV (720p) [Not 24/7]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_81d501aaa3772d9bf489",
       "title": "Eurosport 1 UK (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_3ee13a1efe6ef7c632bf",
+      "title": "Al Jazeera Mubasher Broadcast 2 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_76cd1dc13cfb4008e363",
+      "title": "BIZ TV (1080p)",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4612e04603c4c847e537",
+      "title": "EBS Kids (400p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_122f2474672fa65fda9b",
+      "title": "MTV Are you the One?",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2427,9 +2583,51 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_c132399340fa230729a1",
+      "title": "Al Masar TV (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_5d296dd6ede7d7ae1ad5",
+      "title": "Blaze (576p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_759618965cde1681db4e",
+      "title": "El Chavo TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2c53b607e4239c51e256",
+      "title": "MTV Biggest Pop BR (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_8496dcd4d255e1992a13",
       "title": "Eurosport 2 Czechia",
       "reason": "CalledProcessError",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_75b9877c1505a314886e",
+      "title": "Al Mashhad (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_dfd72650304a942bc7b9",
+      "title": "Epic Kids Digital (1080p)",
+      "reason": "TimeoutExpired",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_200d7a95eb7acfb18a49",
+      "title": "MTV Catfish BR (720p)",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2439,8 +2637,50 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_e48a56e6202a6cc0a52e",
+      "title": "Boligjakten",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d8e6200e9278d87dff0c",
+      "title": "ERT Kids (1080p) [Geo-blocked]",
+      "reason": "TimeoutExpired",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_2dc532908fba5a3a0342",
+      "title": "MTV Classic BR (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_2f7718ecd023050c2bf1",
       "title": "Eurosport 2 Italy (540p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_821683f24a206f187ac0",
+      "title": "Al Masirah Mubacher (642p) [Not 24/7]",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_79a8d59d4e7ecc42771e",
+      "title": "Bolivia Punto TV (1080p)",
+      "reason": "http_404",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_c8cba9a3a0d69563ab28",
+      "title": "ETV 2 (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9a68a4d0c3241f71bf53",
+      "title": "MTV Com o Ex",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2451,8 +2691,44 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_e049958728ca44caf7f1",
+      "title": "Bollywood Masala (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_abf70dfe9ad26105ea5f",
+      "title": "Eureka (1080p) [Geo-blocked]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_ef9acd7964f9d9f2428f",
+      "title": "MTV Dating",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_786a7c5c1a4b4644357f",
       "title": "Eurosport 2 UK (540p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_d2682de3dcc6b05792d8",
+      "title": "Al Sharqiya News (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_f470dec0af586e7b145c",
+      "title": "Forever Kids",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_fe89b9fc771f32a2e7e1",
+      "title": "MTV Drag",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2463,8 +2739,56 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_1c885224faea422b81aa",
+      "title": "Al Yaum TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4ed7fe99579abef209fd",
+      "title": "Bonches Latinos TV (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e095fb4e83a1e1e58714",
+      "title": "France 4 (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_8076b6649f8b4ee7d66c",
+      "title": "MTV Jovens e Maes (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_c0244e864c076af4d329",
       "title": "Eurosport 4K Czechia",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_495ed8e2f7545458159b",
+      "title": "Al-Manar (576p) [Not 24/7]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_13f8ec28e04219df629a",
+      "title": "Bondi Rescue (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_9d8f3ecb17ab2161689a",
+      "title": "Garfield and Friends",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_7a5a1dad511142dfb045",
+      "title": "MTV Pluto TV BR",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2475,9 +2799,51 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_d64846dd266c0824aecc",
+      "title": "Ala-Too 24 (480p) [Not 24/7]",
+      "reason": "http_403",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_4b89c2f4a863304ccba9",
+      "title": "Botflix TV (1080p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_56cfde2513cf6d7bec61",
+      "title": "Giggle Mug (576p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_e22123327d19dcaf760c",
+      "title": "MTV Reality (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_ceb3797b37b5bde32076",
       "title": "Eurovision Sport (1080p)",
       "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_082337b4e0bec37c58d8",
+      "title": "Alalam News Channel Syria (1080p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_85dca0c1af9f89b53ff9",
+      "title": "Bounce XL (1080p)",
+      "reason": "StopIteration",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_1e5f7041e17dba33f2ca",
+      "title": "MTV Rocks",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2487,8 +2853,44 @@
       "status": "QUARANTINE"
     },
     {
+      "id": "custom_8d7881780f325d7ce7ac",
+      "title": "C Star (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_0a32f09ce565258abc16",
+      "title": "MTV Shore",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
       "id": "custom_c373a16ab60858ebbfe9",
       "title": "F1 Channel (1080p) [Geo-blocked]",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_71b9b0b6cdc8218cb1e0",
+      "title": "Aleph News (720p)",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_389b8da083b4e14c1c2c",
+      "title": "Camp Kulinaris",
+      "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_a0f5a10222e5a03d55df",
+      "title": "Golden Eagle Cartoon (576p)",
+      "reason": "timeout_3s",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_6f009b88ae70f618aeb8",
+      "title": "MyTime Movie Network (Brazil) (720p)",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
@@ -2499,488 +2901,14 @@
       "status": "QUARANTINE"
     },
     {
-      "id": "custom_8bd8eff744efe1a7102a",
-      "title": "Fast&FunBox",
+      "id": "custom_ecd18eed853f443ecc9c",
+      "title": "Alert TV (576p) [Not 24/7]",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
-      "id": "custom_d972e6442fb0375e7594",
-      "title": "FB TV (720p)",
-      "reason": "invalid_m3u_header",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_cbd1b00e7410f9c22218",
-      "title": "FCK Lovinderne",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_49fee1b35d5e12c83a06",
-      "title": "FIFA+ (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d692edd111fce07a18ce",
-      "title": "FIFA+ French (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7d7615defcd6b6007723",
-      "title": "FIFA+ German (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_627b4e3b8725d3086c93",
-      "title": "FIFA+ Hispanic America (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_76a7edc0259161f11d59",
-      "title": "FIFA+ Italy (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_113002c998414f1060bc",
-      "title": "FIFA+ Spain (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0fa160448d54cd948e6b",
-      "title": "FIFA+ United States (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_fb2605860cbbe6cbf111",
-      "title": "FIFA+ Women (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d0993fdec5a634976f0c",
-      "title": "Fight Network (1080p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_a9315891bbd400cc750d",
-      "title": "FightBox (720p)",
-      "reason": "TimeoutExpired",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9b7fb683ac25f07a8ad0",
-      "title": "FightBox HD",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_88d9e4fe8d2c138e89a5",
-      "title": "FITE 24/7 (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e10aee0ef6935a2f23d8",
-      "title": "FloHockey (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_28283a1615550316606a",
-      "title": "FloRacing (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f41ab190989693c3fe9a",
-      "title": "FON TV (1080p)",
-      "reason": "invalid_m3u_header",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5628bddc8b529ad83e01",
-      "title": "Formula 1 AntenaPlay (576p) [Not 24/7]",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ca2ad0471e3bb879ffb5",
-      "title": "Formula 2 AntenaPlay (576p) [Not 24/7]",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2981861f30e70d82e147",
-      "title": "Fox Deportes (720p)",
-      "reason": "ValueError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_620037899dc5217996fc",
-      "title": "Fox Sports 2 (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6d8c84a0f93fc54d2f2b",
-      "title": "Fox Sports HD",
-      "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9c67a87ef5a95b80a877",
-      "title": "Fox Sports News (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5fd06d0c37a9981ae4eb",
-      "title": "FTF Sports (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_35add3c24d4fbd52c52b",
-      "title": "FTV (Bolivia) (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1cc83336001b68af9a13",
-      "title": "Fubo Sports Network (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_857114f3f69e30bc8a1b",
-      "title": "FUEL TV (1080p)",
-      "reason": "StopIteration",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2b30d5b1be35679e8748",
-      "title": "FUEL TV AU (1080p)",
-      "reason": "StopIteration",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9b31f8475457c227a060",
-      "title": "FUEL TV US (1080p) [Geo-blocked]",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_daa3aa00184dde6607e1",
-      "title": "Futbol TV (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_bc0e5374a2acc7f4e3f0",
-      "title": "Game+ (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_285b2f51b808a87aade4",
-      "title": "Glory Kickboxing Poland (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_317b6d833e23b70a294e",
-      "title": "Go3 Sport 1 (1080p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_71311f63ce67194bb0a5",
-      "title": "Golazo Network (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_d51ed098a006a1efd165",
-      "title": "Golf + (1080p) [Geo-blocked]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_278499947d0c82e7050c",
-      "title": "Golf Channel (Czech Republic)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2439b65ae0c2a99cdd9b",
-      "title": "Golf Channel (United States) (576p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_cd88fffa691c9d4e20a0",
-      "title": "Hard Knocks (1080p) [Not 24/7]",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_770e7bf52787c9c0acc1",
-      "title": "HBCU-GO Sports (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1707be173e849dcd9e3a",
-      "title": "Horse TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_afed15fe93b673ada569",
-      "title": "HTSpor TV (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_05739d5fdc7d6f3bd0e9",
-      "title": "HTV Sports (1080p)",
-      "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6839b39a79da9c36794a",
-      "title": "Inter TV (Italy) (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c4cec42c768cd86e3fb8",
-      "title": "InTrouble (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_0239fbdd8cb5eb8af01d",
-      "title": "IRIB 3 (1082p)",
-      "reason": "TimeoutExpired",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_15db0f534f6415456a70",
-      "title": "ITV Deportes (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_deb778fb40cb772df209",
-      "title": "Jiangsu Sports & Leisure Channel (576p)",
-      "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_4b437a3f9873095ce6e2",
-      "title": "Jordan Sport (1080p) [Geo-blocked]",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8943923f493b9a6d72d3",
-      "title": "K19",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_6cce23d3881cf69340e5",
-      "title": "Kabaddi 24x7 (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e82683e1019c1e9c4c52",
-      "title": "KHL (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_44e4b2823975eefd709c",
-      "title": "Kozoom TV (1080p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_1f20bde3c6c30abc6157",
-      "title": "KTV Sport Plus (1080p)",
-      "reason": "invalid_m3u_header",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_01c7b1740f885e580ae0",
-      "title": "L1 Max (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2757b44360a35916a650",
-      "title": "L'Equipe (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_342ab3653ae0ab3dc7c1",
-      "title": "Lacrosse TV (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_61686056b6f7a515a1ac",
-      "title": "Lazio Style Channel HD (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c3e1483ebeef69fe5f62",
-      "title": "LRT Plius (1080p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_2c388977d6cbafd9c961",
-      "title": "M4 Sport (1080p)",
-      "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_31ae77baed4cc773fe97",
-      "title": "M Sports (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_fc60bcd8953056c4c508",
-      "title": "M-Net Sport (720p)",
-      "reason": "invalid_m3u_header",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c1ad497576c806867549",
-      "title": "MadeinBO TV (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_b35f9037e6467097294f",
-      "title": "Maincast Cybersport (1080p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5899867007476fcc5ff1",
-      "title": "Maincast Sport (1080p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_923476e0b5da1d6a4f59",
-      "title": "Marquee Sports Network (576p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_c38ffc01c7ce66366bd9",
-      "title": "Match4 (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_cddae3d533651d9992ad",
-      "title": "Match! Arena (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_833c096081c0422f8bf5",
-      "title": "Match! Boets (576p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_9e216b63991e3bd81b9a",
-      "title": "Match! Igra (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ced3f1e6a107723bac64",
-      "title": "Match! Strana (720p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_426d08642cf14be0b374",
-      "title": "Match! Ultra (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_7545baec34bddcca8d09",
-      "title": "MLB (720p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_527abc5fa0f430dd78a1",
-      "title": "MMA TV (576p)",
-      "reason": "timeout_3s",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_52106023c29f25f73a50",
-      "title": "MMA-TV.com (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_8300b1a07956ae00f43d",
-      "title": "MNB Sport (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e9378b3fd3e1b0189703",
-      "title": "Monster Jam (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_25ec11ce9c78a5a970da",
-      "title": "Monterrico TV",
-      "reason": "ValueError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_5909051a30c37414993a",
-      "title": "More Than Sports TV (1080p)",
-      "reason": "incompatible_native_codec",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_f7aa62aa4a23d0345c65",
-      "title": "Movistar Deportes (1080p)",
-      "reason": "http_403",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_ebc74f476e249d24102d",
-      "title": "Mpira TV (1080p)",
+      "id": "custom_c48dee09500109a4111c",
+      "title": "Camp Kulinaris NO",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     }
