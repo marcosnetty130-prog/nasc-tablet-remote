@@ -6,7 +6,9 @@ def check(src):
     try:
         with R.urlopen(R.Request(src["url"],headers={"User-Agent":"NASC catalog sentinel/1"}),timeout=min(12,src.get("timeout_seconds",8))) as r:
             raw=r.read(65536).lower()
-            if b"website has been stopped" in raw:return "stopped","website has been stopped"
+            if not raw.strip():return "bad_body","empty body"
+            for marker in (b"website has been stopped",b"domain for sale",b"account suspended",b"<title>404"):
+                if marker in raw:return "bad_body",marker.decode("ascii")
             return "sentinel_ok","HTTP "+str(r.status)
     except E.HTTPError as e:
         return ("404","HTTP 404") if e.code==404 else ("root_error","HTTP "+str(e.code))
