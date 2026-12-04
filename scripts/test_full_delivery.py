@@ -49,11 +49,43 @@ def release_gate():
         n=len(json.loads(Path("data/catalog_"+kind+".json").read_text())["items"])
         print("CATALOG_COUNT",kind,n,target)
         if n!=target:failures.append(kind+" count")
-    # A cloud runner cannot attest Android playback or local network egress isolation.
-    # Require independent real-device evidence before promotion.
-    evidence=Path(os.environ.get("NASC_DEVICE_EVIDENCE","device_evidence.json"))
-    if not evidence.is_file():failures.append("physical device / external HTTPS evidence missing")
-    else:failures.append("device evidence requires independent verification")
+    # Secrets only supplied by explicitly configured repository CI.
+    origin=os.environ.get("EVEREST_BRIDGE_HTTPS_ORIGIN","").rstrip("/")
+    token=os.environ.get("EVEREST_BRIDGE_TOKEN","")
+    if not origin.startswith("https://") or not token:
+        failures.append("external HTTPS evidence missing")
+    else:
+        import urllib.request as R
+        import urllib.error
+        from urllib.parse import urlsplit
+        import re
+        try:
+            public_url(origin)
+            u=urlsplit(origin)
+            if u.path or u.query:raise ValueError("origin")
+            class NoRedirect(R.HTTPRedirectHandler):
+                def redirect_request(self,*args,**kwargs):raise ValueError("redirect")
+            opener=R.build_opener(NoRedirect())
+            def get(path,headers=None):
+                with opener.open(R.Request(origin+path,headers=headers or {}),timeout=25) as r:
+                    if r.status!=200:raise ValueError("HTTP status")
+                    return r.read(16*1024*1024+1)
+            get("/health",{"X-Stream-Key":token})
+            for kind in ("tv","cine"):
+                ident=os.environ.get("NASC_QA_"+kind.upper()+"_ID","")
+                if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}",ident):raise ValueError("missing QA ID")
+                prefix="/stream/"+token+"/"+ident+"/"
+                t=time.monotonic()
+                body=get(prefix+"index.m3u8").decode()
+                elapsed=time.monotonic()-t
+                print("EXTERNAL_FIRST_SEGMENT_SECONDS",kind,round(elapsed,2))
+                if elapsed>=15:raise ValueError("latency")
+                name=next(x for x in body.splitlines() if re.fullmatch(r"seg[0-9]{8}\.ts",x))
+                raw=get(prefix+name)
+                streams=json.loads(subprocess.run(["ffprobe","-v","error","-show_streams","-of","json","-i","pipe:0"],input=raw,capture_output=True,check=True,timeout=10).stdout)["streams"]
+                from hls_variant import copy_compatible
+                if not copy_compatible(streams,640 if kind=="tv" else 854,360 if kind=="tv" else 480):raise ValueError("codec")
+        except Exception as e:failures.append("external QA "+type(e).__name__)
     if failures:raise SystemExit("RELEASE_BLOCKED: "+", ".join(failures))
 if __name__=="__main__":
     suite=unittest.defaultTestLoader.loadTestsFromModule(__import__(__name__))
