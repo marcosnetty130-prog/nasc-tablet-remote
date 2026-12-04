@@ -1,0 +1,2380 @@
+{
+  "schema": 1,
+  "state": "historical_candidates_not_playback_verified",
+  "language": "und",
+  "items": [
+    {
+      "id": "custom_c671d2dbc7c57a6a78f8",
+      "kind": "cine",
+      "title": "Bar-Z Bad Men",
+      "work_type": "film",
+      "archive_identifier": "Bar-ZBadMen"
+    },
+    {
+      "id": "custom_969409a910897088db32",
+      "kind": "cine",
+      "title": "Bonanza — T01E20",
+      "work_type": "episode",
+      "archive_identifier": "Bonanza_pd",
+      "series": "Bonanza",
+      "season": 1,
+      "episode": 20
+    },
+    {
+      "id": "custom_b16786eea6f527aaa43e",
+      "kind": "cine",
+      "title": "Bonanza — T01E21",
+      "work_type": "episode",
+      "archive_identifier": "Bonanza_pd",
+      "series": "Bonanza",
+      "season": 1,
+      "episode": 21
+    },
+    {
+      "id": "custom_ac9f2d059f028cda3495",
+      "kind": "cine",
+      "title": "Bonanza — T01E23",
+      "work_type": "episode",
+      "archive_identifier": "Bonanza_pd",
+      "series": "Bonanza",
+      "season": 1,
+      "episode": 23
+    },
+    {
+      "id": "custom_bdcc343a3b3df0eea31a",
+      "kind": "cine",
+      "title": "Buffalo Bill Jr. — T01E01",
+      "work_type": "episode",
+      "archive_identifier": "s01e16buffalobilljr.graveofthemonsters",
+      "series": "Buffalo Bill Jr.",
+      "season": 1,
+      "episode": 1
+    },
+    {
+      "id": "custom_f1977c8274843574f2dd",
+      "kind": "cine",
+      "title": "Buffalo Bill Jr. — T01E06",
+      "work_type": "episode",
+      "archive_identifier": "s01e16buffalobilljr.graveofthemonsters",
+      "series": "Buffalo Bill Jr.",
+      "season": 1,
+      "episode": 6
+    },
+    {
+      "id": "custom_775367783bb280845a8f",
+      "kind": "cine",
+      "title": "Buffalo Bill Jr. — T01E14",
+      "work_type": "episode",
+      "archive_identifier": "s01e16buffalobilljr.graveofthemonsters",
+      "series": "Buffalo Bill Jr.",
+      "season": 1,
+      "episode": 14
+    },
+    {
+      "id": "custom_c5cfa90a8acd02f2b1a8",
+      "kind": "cine",
+      "title": "Death Rides a Horse",
+      "work_type": "film",
+      "archive_identifier": "publicmovies212"
+    },
+    {
+      "id": "custom_ac22ec42b22332915b7c",
+      "kind": "cine",
+      "title": "Four Star Playhouse 48 episodes Four star playhouse — T02E14",
+      "work_type": "episode",
+      "archive_identifier": "FourStarPlayhouse-48Episodes",
+      "series": "Four Star Playhouse 48 episodes Four star playhouse",
+      "season": 2,
+      "episode": 14
+    },
+    {
+      "id": "custom_9494c85f2d8fc2343375",
+      "kind": "cine",
+      "title": "Gone with the West",
+      "work_type": "film",
+      "archive_identifier": "GonewiththeWest_201511"
+    },
+    {
+      "id": "custom_a181cfca3c9fa2bc55ed",
+      "kind": "cine",
+      "title": "I Married Joan — T01E12",
+      "work_type": "episode",
+      "archive_identifier": "IMarriedJoanCollection",
+      "series": "I Married Joan",
+      "season": 1,
+      "episode": 12
+    },
+    {
+      "id": "custom_db7e4d7094d1fefc1ac0",
+      "kind": "cine",
+      "title": "I Married Joan — T02E08",
+      "work_type": "episode",
+      "archive_identifier": "IMarriedJoanCollection",
+      "series": "I Married Joan",
+      "season": 2,
+      "episode": 8
+    },
+    {
+      "id": "custom_9f2f6a08dbb1b8705a2c",
+      "kind": "cine",
+      "title": "I Married Joan — T02E22",
+      "work_type": "episode",
+      "archive_identifier": "IMarriedJoanCollection",
+      "series": "I Married Joan",
+      "season": 2,
+      "episode": 22
+    },
+    {
+      "id": "custom_5e8d1850ba60bea97767",
+      "kind": "cine",
+      "title": "Inner Sanctum",
+      "work_type": "film",
+      "archive_identifier": "Inner_Sanctum_movie"
+    },
+    {
+      "id": "custom_06db24201dc4b4ef72cb",
+      "kind": "cine",
+      "title": "Please Murder Me",
+      "work_type": "film",
+      "archive_identifier": "Please_Murder_Me_movie"
+    },
+    {
+      "id": "custom_52f2901406812338b795",
+      "kind": "cine",
+      "title": "Revenge of the Virgins",
+      "work_type": "film",
+      "archive_identifier": "RevengeOfTheVirgins"
+    },
+    {
+      "id": "custom_23f2f18210195af28190",
+      "kind": "cine",
+      "title": "Santa Fe Trail",
+      "work_type": "film",
+      "archive_identifier": "Santa_Fe_Trail_movie"
+    },
+    {
+      "id": "custom_e65b64f83e6752619462",
+      "kind": "cine",
+      "title": "Tate — T01E01",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 1
+    },
+    {
+      "id": "custom_a37ee30950423bc244df",
+      "kind": "cine",
+      "title": "Tate — T01E02",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 2
+    },
+    {
+      "id": "custom_723a0804adb1eaf7a4ad",
+      "kind": "cine",
+      "title": "Tate — T01E03",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 3
+    },
+    {
+      "id": "custom_83069a2090a30e683547",
+      "kind": "cine",
+      "title": "Tate — T01E04",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 4
+    },
+    {
+      "id": "custom_558c3c99d2fc79c6c8de",
+      "kind": "cine",
+      "title": "Tate — T01E05",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 5
+    },
+    {
+      "id": "custom_24e291517eb9f0369dd1",
+      "kind": "cine",
+      "title": "Tate — T01E06",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 6
+    },
+    {
+      "id": "custom_afb8c37581b451c89169",
+      "kind": "cine",
+      "title": "Tate — T01E07",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 7
+    },
+    {
+      "id": "custom_47c0dd1a45c8d81d4c0f",
+      "kind": "cine",
+      "title": "Tate — T01E08",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 8
+    },
+    {
+      "id": "custom_2f0e94ac18473e4c30f5",
+      "kind": "cine",
+      "title": "Tate — T01E09",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 9
+    },
+    {
+      "id": "custom_bdffc7d8d4be9435f7d3",
+      "kind": "cine",
+      "title": "Tate — T01E10",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 10
+    },
+    {
+      "id": "custom_91b88d3e5511221365ee",
+      "kind": "cine",
+      "title": "Tate — T01E11",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 11
+    },
+    {
+      "id": "custom_dcb91dc1c74e71c8a4ad",
+      "kind": "cine",
+      "title": "Tate — T01E12",
+      "work_type": "episode",
+      "archive_identifier": "tateseason1",
+      "series": "Tate",
+      "season": 1,
+      "episode": 12
+    },
+    {
+      "id": "custom_7fd9da5b5ae37d8b4b5e",
+      "kind": "cine",
+      "title": "Under Western Stars",
+      "work_type": "film",
+      "archive_identifier": "UnderWesternStars"
+    },
+    {
+      "id": "custom_5541fa4c3c51d428b2c9",
+      "kind": "cine",
+      "title": "War of the Robots",
+      "work_type": "film",
+      "archive_identifier": "WarOfTheRobots"
+    },
+    {
+      "id": "custom_dae63a391f71cf73d752",
+      "kind": "cine",
+      "title": "We Dive at Dawn",
+      "work_type": "film",
+      "archive_identifier": "We_Dive_at_Dawn_1943"
+    },
+    {
+      "id": "custom_df9b81fd9037148d026c",
+      "kind": "cine",
+      "title": "Transatlantic Tunnel",
+      "work_type": "film",
+      "archive_identifier": "transatlantic_tunnel"
+    },
+    {
+      "id": "custom_5fe661e8dce20838d12f",
+      "kind": "cine",
+      "title": "Iron Angel",
+      "work_type": "film",
+      "archive_identifier": "IronAngel"
+    },
+    {
+      "id": "custom_14a70c268b464f4e7055",
+      "kind": "cine",
+      "title": "1-2-3-4 ou Les collants noirs (1960)",
+      "work_type": "film",
+      "archive_identifier": "1-2-3-4-ou-les-collants-noirs-1960"
+    },
+    {
+      "id": "custom_6f35a0a1bf3b9c44087c",
+      "kind": "cine",
+      "title": "Fog Island",
+      "work_type": "film",
+      "archive_identifier": "Fog_island_1945"
+    },
+    {
+      "id": "custom_fe3988d678d45dd6fd05",
+      "kind": "cine",
+      "title": "Family Enforcer",
+      "work_type": "film",
+      "archive_identifier": "FamilyEnforcer"
+    },
+    {
+      "id": "custom_72faa8334a13124142ca",
+      "kind": "cine",
+      "title": "The Marines Are Coming",
+      "work_type": "film",
+      "archive_identifier": "TheMarinesareComing"
+    },
+    {
+      "id": "custom_0b7e3a58d34fd6193b17",
+      "kind": "cine",
+      "title": "Silent Night, Bloody Night (WideScreen/Uncut)",
+      "work_type": "film",
+      "archive_identifier": "SilentNightBloodyNight1972"
+    },
+    {
+      "id": "custom_b952247889aff0ea6055",
+      "kind": "cine",
+      "title": "1921 Camille",
+      "work_type": "film",
+      "archive_identifier": "1921Camille"
+    },
+    {
+      "id": "custom_78c8e956bd9acfaa4429",
+      "kind": "cine",
+      "title": "The Iron Mask (1929)",
+      "work_type": "film",
+      "archive_identifier": "1929-the-iron-mask_202506"
+    },
+    {
+      "id": "custom_14750e61423e6125f28a",
+      "kind": "cine",
+      "title": "Hearts of Humanity",
+      "work_type": "film",
+      "archive_identifier": "1932HeartsOfHumanity"
+    },
+    {
+      "id": "custom_35e6d7fb353cdabf5196",
+      "kind": "cine",
+      "title": "1934 Die Insel ( Brigitte Helm, Willy Fritsch, Otto Tressler)",
+      "work_type": "film",
+      "archive_identifier": "1934-die-insel-brigitte-helm-willy-fritsch-otto-tressler"
+    },
+    {
+      "id": "custom_39eb1a3fe5d4398ba2a3",
+      "kind": "cine",
+      "title": "The Phantom Express",
+      "work_type": "film",
+      "archive_identifier": "PhantomExpress"
+    },
+    {
+      "id": "custom_9c16e02b8cbbc9ef3d31",
+      "kind": "cine",
+      "title": "C-Man",
+      "work_type": "film",
+      "archive_identifier": "C-Man"
+    },
+    {
+      "id": "custom_f73c9317e2bafb8f6783",
+      "kind": "cine",
+      "title": "Island of Lost Women",
+      "work_type": "film",
+      "archive_identifier": "IslandOfLostWomen"
+    },
+    {
+      "id": "custom_d7e7d19a463666948fab",
+      "kind": "cine",
+      "title": "Roarin' Lead (1936)",
+      "work_type": "film",
+      "archive_identifier": "RoarinLead1936"
+    },
+    {
+      "id": "custom_23693cd862cf313e42af",
+      "kind": "cine",
+      "title": "The Return of The Shadow (1945)",
+      "work_type": "film",
+      "archive_identifier": "TheReturnOfTheShadow1945"
+    },
+    {
+      "id": "custom_ab99a5d8cfab417c3242",
+      "kind": "cine",
+      "title": "A Close Call for Boston Blackie",
+      "work_type": "film",
+      "archive_identifier": "ACloseCallForBostonBlackie"
+    },
+    {
+      "id": "custom_f64f3afa7d6ca89ae12f",
+      "kind": "cine",
+      "title": "Gulliver's Travels 1939",
+      "work_type": "film",
+      "archive_identifier": "GulliversTravels1939_201509"
+    },
+    {
+      "id": "custom_9f44fc3706c8a206348a",
+      "kind": "cine",
+      "title": "Street Scene",
+      "work_type": "film",
+      "archive_identifier": "StreetScene1931"
+    },
+    {
+      "id": "custom_ad1a1c7c344a8c64237f",
+      "kind": "cine",
+      "title": "The Little Princess",
+      "work_type": "film",
+      "archive_identifier": "TheLittlePrincess1939"
+    },
+    {
+      "id": "custom_612b41e56185e9a57f4b",
+      "kind": "cine",
+      "title": "The Yin and the Yang of Mr. Go",
+      "work_type": "film",
+      "archive_identifier": "TheYinandtheYangofMr.Go"
+    },
+    {
+      "id": "custom_4a3e48bd5a2123c759a8",
+      "kind": "cine",
+      "title": "Dick Tracy Meets Gruesome",
+      "work_type": "film",
+      "archive_identifier": "Dick_Tracy_Meets_Gruesome_1947"
+    },
+    {
+      "id": "custom_9456103a0dce384b8386",
+      "kind": "cine",
+      "title": "The Pyx",
+      "work_type": "film",
+      "archive_identifier": "ThePyx"
+    },
+    {
+      "id": "custom_87b41bd928ebe70d3d10",
+      "kind": "cine",
+      "title": "The Lazarus Syndrome",
+      "work_type": "film",
+      "archive_identifier": "TheLazarusSyndrome"
+    },
+    {
+      "id": "custom_687529c67ee504d5160a",
+      "kind": "cine",
+      "title": "Adventure Island",
+      "work_type": "film",
+      "archive_identifier": "AdventureIsland"
+    },
+    {
+      "id": "custom_df899e62b5c37e873a9f",
+      "kind": "cine",
+      "title": "Fire Monsters Against The Son of Hercules",
+      "work_type": "film",
+      "archive_identifier": "Fire_Monsters_Against_The_Son_of_Hercules"
+    },
+    {
+      "id": "custom_59886949142477075a17",
+      "kind": "cine",
+      "title": "V The Series (1984-85) — T01E01",
+      "work_type": "episode",
+      "archive_identifier": "v-the-series-1984-85-s-01e-01-liberation-day",
+      "series": "V The Series (1984-85)",
+      "season": 1,
+      "episode": 1
+    },
+    {
+      "id": "custom_72bc3fb57db6773d6164",
+      "kind": "cine",
+      "title": "U-67",
+      "work_type": "film",
+      "archive_identifier": "U-67-TheSeaGhost"
+    },
+    {
+      "id": "custom_8840e79fd64fe52608dc",
+      "kind": "cine",
+      "title": "The Black Raven",
+      "work_type": "film",
+      "archive_identifier": "Black_Raven_movie"
+    },
+    {
+      "id": "custom_97a1ada71168ba7226c6",
+      "kind": "cine",
+      "title": "Karate Kids USA (aka The Little Dragons)",
+      "work_type": "film",
+      "archive_identifier": "KarateKidsUSA"
+    },
+    {
+      "id": "custom_abdc35767e27a03ff921",
+      "kind": "cine",
+      "title": "Yodelin' Kid from Pine Ridge",
+      "work_type": "film",
+      "archive_identifier": "YodelinKidofPineRidge"
+    },
+    {
+      "id": "custom_e8047c581e5394bdc793",
+      "kind": "cine",
+      "title": "Santa Claus (versus the devil)",
+      "work_type": "film",
+      "archive_identifier": "SantaClausversusTheDevil"
+    },
+    {
+      "id": "custom_a2a520ca532637f8a332",
+      "kind": "cine",
+      "title": "Arizona Gunfighter, The",
+      "work_type": "film",
+      "archive_identifier": "ArizonaGunfighter"
+    },
+    {
+      "id": "custom_8e7d37ed0c3f39a62260",
+      "kind": "cine",
+      "title": "Oh, Mr. Porter!",
+      "work_type": "film",
+      "archive_identifier": "Oh_Mr.Porter_1937"
+    },
+    {
+      "id": "custom_86dd5dedf4ec076e90ae",
+      "kind": "cine",
+      "title": "Ten Gladiators",
+      "work_type": "film",
+      "archive_identifier": "TenGladiators"
+    },
+    {
+      "id": "custom_f31386d9a2ac8b294bc2",
+      "kind": "cine",
+      "title": "King Lear Orson Welles",
+      "work_type": "film",
+      "archive_identifier": "KingLearOrsonWellesWiFi"
+    },
+    {
+      "id": "custom_5fa98dc3a935a08fd6f2",
+      "kind": "cine",
+      "title": "Triumph Of The Will (Triumph Des Willen)",
+      "work_type": "film",
+      "archive_identifier": "TriumphOfTheWilltriumphDesWillen"
+    },
+    {
+      "id": "custom_66c23fa49fc59f9b56a9",
+      "kind": "cine",
+      "title": "Invisible Avenger",
+      "work_type": "film",
+      "archive_identifier": "InvisibleAvenger"
+    },
+    {
+      "id": "custom_881df14c46204658c395",
+      "kind": "cine",
+      "title": "Teenagers From Outer Space (1959)",
+      "work_type": "film",
+      "archive_identifier": "TeenagersFromOuterSpace1959"
+    },
+    {
+      "id": "custom_15c6376e44525ed87619",
+      "kind": "cine",
+      "title": "Thunder in the City",
+      "work_type": "film",
+      "archive_identifier": "ThunderintheCity"
+    },
+    {
+      "id": "custom_d49cbb79d5a446c61c40",
+      "kind": "cine",
+      "title": "The Little Shop of Horrors (1960)",
+      "work_type": "film",
+      "archive_identifier": "TheLittleShopOfHorrors1960_765"
+    },
+    {
+      "id": "custom_d8f986cd0900a48e908e",
+      "kind": "cine",
+      "title": "The Sphinx - 1933",
+      "work_type": "film",
+      "archive_identifier": "TheSphinx-1933"
+    },
+    {
+      "id": "custom_4d380ad62d088dc9d317",
+      "kind": "cine",
+      "title": "Tarzan the Fearless (1933)",
+      "work_type": "film",
+      "archive_identifier": "TarzanTheFearless1933"
+    },
+    {
+      "id": "custom_d03f96a89000ef576501",
+      "kind": "cine",
+      "title": "Submarine Base (1943)",
+      "work_type": "film",
+      "archive_identifier": "SubmarineBase1943"
+    },
+    {
+      "id": "custom_1c71de2ff42b64039d0f",
+      "kind": "cine",
+      "title": "43: The Richard Petty Story",
+      "work_type": "film",
+      "archive_identifier": "43TheRichardPettyStory_201301"
+    },
+    {
+      "id": "custom_7392c4804641677f540b",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 1/Une grenade a — T01E07",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 1/Une grenade a",
+      "season": 1,
+      "episode": 7
+    },
+    {
+      "id": "custom_201a5af5be56bb6f515c",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 4/Une grenade a — T04E04",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 4/Une grenade a",
+      "season": 4,
+      "episode": 4
+    },
+    {
+      "id": "custom_d20ca29a3a9684988090",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 6/Une grenade a — T06E01",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 6/Une grenade a",
+      "season": 6,
+      "episode": 1
+    },
+    {
+      "id": "custom_bc4bb8ff4e424cdf06f8",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 2/Une grenade a — T02E22",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 2/Une grenade a",
+      "season": 2,
+      "episode": 22
+    },
+    {
+      "id": "custom_7636f44e3240856cb4e4",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 4/Une grenade a — T04E03",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 4/Une grenade a",
+      "season": 4,
+      "episode": 3
+    },
+    {
+      "id": "custom_cbd955f91eea26a3a763",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Bonus/Fan club — T04E16",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Bonus/Fan club",
+      "season": 4,
+      "episode": 16
+    },
+    {
+      "id": "custom_e459d1a4f4c96881e66d",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 3/Une grenade a — T03E14",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 3/Une grenade a",
+      "season": 3,
+      "episode": 14
+    },
+    {
+      "id": "custom_3ab9b48b00e13599fc18",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 3/Une grenade a — T03E10",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 3/Une grenade a",
+      "season": 3,
+      "episode": 10
+    },
+    {
+      "id": "custom_0f127b0411756cbaa647",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 4/Une grenade a — T04E11",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 4/Une grenade a",
+      "season": 4,
+      "episode": 11
+    },
+    {
+      "id": "custom_aa373fdae1d9242fb246",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 2/Une grenade a — T02E21",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 2/Une grenade a",
+      "season": 2,
+      "episode": 21
+    },
+    {
+      "id": "custom_b6cfc51aa48074c28892",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 2/Une grenade a — T02E20",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 2/Une grenade a",
+      "season": 2,
+      "episode": 20
+    },
+    {
+      "id": "custom_5c0b5f7351584d98373e",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 6/Une grenade a — T06E09",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-05-e-22-pattes-de-grenouilles-vfq-720p",
+      "series": "Une grenade avec ça Saison 1-2-3-4-5-6-7 (5-6-7 SD et HD) Une grenade avec ça/Saison 6/Une grenade a",
+      "season": 6,
+      "episode": 9
+    },
+    {
+      "id": "custom_d26eb4824caa0412bc40",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T01E23",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 1,
+      "episode": 23
+    },
+    {
+      "id": "custom_8e523e8e9d2c961fb740",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T03E69",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 3,
+      "episode": 69
+    },
+    {
+      "id": "custom_addbc003e19f99c35800",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T03E70",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 3,
+      "episode": 70
+    },
+    {
+      "id": "custom_472fb24510a9a1157f29",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T03E63",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 3,
+      "episode": 63
+    },
+    {
+      "id": "custom_48ff2e28cec6a0b08b16",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T01E15",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 1,
+      "episode": 15
+    },
+    {
+      "id": "custom_88f3537c84fa08b815c1",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T01E08",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 1,
+      "episode": 8
+    },
+    {
+      "id": "custom_e243fd89ca148db6958f",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T03E73",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 3,
+      "episode": 73
+    },
+    {
+      "id": "custom_6a8ae052aabd558fe0a3",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T03E71",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 3,
+      "episode": 71
+    },
+    {
+      "id": "custom_0d0ec0a8798ad8016215",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T01E14",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 1,
+      "episode": 14
+    },
+    {
+      "id": "custom_a0a2c1fcdae372559370",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T01E07",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 1,
+      "episode": 7
+    },
+    {
+      "id": "custom_edc6fa32dadee4a5a534",
+      "kind": "cine",
+      "title": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko — T04E79",
+      "work_type": "episode",
+      "archive_identifier": "code-lyoko-s-05-e-123-the-trap",
+      "series": "Code Lyoko & Code Lyoko Evolution - Full Series Code Lyoko",
+      "season": 4,
+      "episode": 79
+    },
+    {
+      "id": "custom_14ced3e5b4b6d9547c27",
+      "kind": "cine",
+      "title": "The George Burns and Gracie Allen Show: — T02E07",
+      "work_type": "episode",
+      "archive_identifier": "Burns-Allen-Show_S2E7_Christmas",
+      "series": "The George Burns and Gracie Allen Show:",
+      "season": 2,
+      "episode": 7
+    },
+    {
+      "id": "custom_3901411c08381326d4cd",
+      "kind": "cine",
+      "title": "The Last Chance",
+      "work_type": "film",
+      "archive_identifier": "TheLastChance_"
+    },
+    {
+      "id": "custom_dbbc18f147a9b91afeed",
+      "kind": "cine",
+      "title": "The Terror (Widescreen 720p HD)",
+      "work_type": "film",
+      "archive_identifier": "RogerCormansTheTerror720p"
+    },
+    {
+      "id": "custom_c5753acc7de57fcf4f64",
+      "kind": "cine",
+      "title": "The Young Lovers",
+      "work_type": "film",
+      "archive_identifier": "TheYoungLovers"
+    },
+    {
+      "id": "custom_2886c9c4f7ba305623ae",
+      "kind": "cine",
+      "title": "The Brain That Wouldn't Die",
+      "work_type": "film",
+      "archive_identifier": "TheBrainThatWouldntDie_165"
+    },
+    {
+      "id": "custom_ff619746cbd20a282d60",
+      "kind": "cine",
+      "title": "Dark Journey (1937)",
+      "work_type": "film",
+      "archive_identifier": "DarkJourney1937"
+    },
+    {
+      "id": "custom_c86da8a9e337031cdb2e",
+      "kind": "cine",
+      "title": "WAGON WHEELS",
+      "work_type": "film",
+      "archive_identifier": "WagonWheels"
+    },
+    {
+      "id": "custom_1b734045dc36a53d8e2e",
+      "kind": "cine",
+      "title": "Heldorado",
+      "work_type": "film",
+      "archive_identifier": "Heldorado"
+    },
+    {
+      "id": "custom_39e008bfe49d6fe5104b",
+      "kind": "cine",
+      "title": "Devil's Cargo",
+      "work_type": "film",
+      "archive_identifier": "Devils_Cargo_1948"
+    },
+    {
+      "id": "custom_4e8174089cd21db0115f",
+      "kind": "cine",
+      "title": "Suddenly",
+      "work_type": "film",
+      "archive_identifier": "Suddenly_1954"
+    },
+    {
+      "id": "custom_f132591324084bafe8c2",
+      "kind": "cine",
+      "title": "Felicia, Les Mille Et Une Perversions De Felicia 1975 John Roche, Batrice Harnois, Eva Khris, Marlene Myller, Mary Mendum, Nicole Daudet + Max Pecas",
+      "work_type": "film",
+      "archive_identifier": "felicia-les-mille-et-une-perversions-de-felicia-1975-john-roche-batrice-harnois-"
+    },
+    {
+      "id": "custom_bcd13d342312494aeb64",
+      "kind": "cine",
+      "title": "Rebecca (1940 Film Noir, Thriller, Hitchcock)",
+      "work_type": "film",
+      "archive_identifier": "rebecca-1940-film-noir-thirller-hitchcock"
+    },
+    {
+      "id": "custom_a1ef0bc3ffdbc973217d",
+      "kind": "cine",
+      "title": "I Accuse My Parents",
+      "work_type": "film",
+      "archive_identifier": "IAccuseMyParents"
+    },
+    {
+      "id": "custom_952a80ce387c13685c55",
+      "kind": "cine",
+      "title": "The Stranger (720p HD)",
+      "work_type": "film",
+      "archive_identifier": "TheStranger720p"
+    },
+    {
+      "id": "custom_f4d7e3d73faa122ce677",
+      "kind": "cine",
+      "title": "Lost Honeymoon",
+      "work_type": "film",
+      "archive_identifier": "LostHoneymoon"
+    },
+    {
+      "id": "custom_78f2429b1dfd35681389",
+      "kind": "cine",
+      "title": "Ten Minutes to Live",
+      "work_type": "film",
+      "archive_identifier": "TenMinutestoLive"
+    },
+    {
+      "id": "custom_f5bdbdf2b4cca01cdfb9",
+      "kind": "cine",
+      "title": "07 Spooks Run Wild",
+      "work_type": "film",
+      "archive_identifier": "07SpooksRunWild"
+    },
+    {
+      "id": "custom_e055c058fde9461fa825",
+      "kind": "cine",
+      "title": "Monte Carlo Nights",
+      "work_type": "film",
+      "archive_identifier": "MonteCarloNights"
+    },
+    {
+      "id": "custom_db591fea2c31c2dbdfdf",
+      "kind": "cine",
+      "title": "Special Agent",
+      "work_type": "film",
+      "archive_identifier": "SpecialAgent"
+    },
+    {
+      "id": "custom_187cb579f7bbbc1ed5eb",
+      "kind": "cine",
+      "title": "The Gentle Sex (1943)",
+      "work_type": "film",
+      "archive_identifier": "TheGentleSex1943"
+    },
+    {
+      "id": "custom_91d74ee06e5a29eadb0b",
+      "kind": "cine",
+      "title": "Ninja Death Trilogy",
+      "work_type": "film",
+      "archive_identifier": "NinjaDeathTrilogy"
+    },
+    {
+      "id": "custom_1ba3807880af3d206063",
+      "kind": "cine",
+      "title": "Manhattan Love Song",
+      "work_type": "film",
+      "archive_identifier": "ManhattanLoveSong"
+    },
+    {
+      "id": "custom_9b0e15bdc21fcb020538",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E03",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 3
+    },
+    {
+      "id": "custom_fdb961855cc5ddc7cfa8",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E11",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 11
+    },
+    {
+      "id": "custom_0bc8db3344b7b344092e",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E01",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 1
+    },
+    {
+      "id": "custom_e182cfb9715329dd6d0b",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E09",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 9
+    },
+    {
+      "id": "custom_dfd00a369d5b522a52f8",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E02",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 2
+    },
+    {
+      "id": "custom_2db14767bdcd19f4c3c9",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E04",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 4
+    },
+    {
+      "id": "custom_4b844f72302a7498f6bd",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E06",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 6
+    },
+    {
+      "id": "custom_55b3e04d94939a52f48b",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E08",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 8
+    },
+    {
+      "id": "custom_2dc54aa8294c75b65b99",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E10",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 10
+    },
+    {
+      "id": "custom_25f32c493f1614f794e7",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E05",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 5
+    },
+    {
+      "id": "custom_84a49352d95d1b833426",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E07",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 7
+    },
+    {
+      "id": "custom_d868effad63cb05d0919",
+      "kind": "cine",
+      "title": "Little Bear - Season 1 — T01E12",
+      "work_type": "episode",
+      "archive_identifier": "LB-S1-TDCA",
+      "series": "Little Bear - Season 1",
+      "season": 1,
+      "episode": 12
+    },
+    {
+      "id": "custom_4730a955ce9cd271b9a5",
+      "kind": "cine",
+      "title": "Captain Gallant of the Foreign Legion: — T01E36",
+      "work_type": "episode",
+      "archive_identifier": "Captain-Gallant_S1E36_The-Boy-Who-Found-Christmas",
+      "series": "Captain Gallant of the Foreign Legion:",
+      "season": 1,
+      "episode": 36
+    },
+    {
+      "id": "custom_a3d58714256536c108e1",
+      "kind": "cine",
+      "title": "259 1 B",
+      "work_type": "film",
+      "archive_identifier": "2591B"
+    },
+    {
+      "id": "custom_2c343290313c35df92ea",
+      "kind": "cine",
+      "title": "267RD",
+      "work_type": "film",
+      "archive_identifier": "267RD"
+    },
+    {
+      "id": "custom_ac8c930a49d9ae73c3b0",
+      "kind": "cine",
+      "title": "3 Bad Men (1926)",
+      "work_type": "film",
+      "archive_identifier": "3-bad-men-1926_202508"
+    },
+    {
+      "id": "custom_0632f7ea6f1bdd981e49",
+      "kind": "cine",
+      "title": "304 RD",
+      "work_type": "film",
+      "archive_identifier": "304RD"
+    },
+    {
+      "id": "custom_332afeb19a71126ccd30",
+      "kind": "cine",
+      "title": "304 RD 1",
+      "work_type": "film",
+      "archive_identifier": "304RD1"
+    },
+    {
+      "id": "custom_7dfe44d4422e1c14c1a3",
+      "kind": "cine",
+      "title": "10 Smart Alecks",
+      "work_type": "film",
+      "archive_identifier": "10SmartAlecks"
+    },
+    {
+      "id": "custom_d0e48497a0709c1cf862",
+      "kind": "cine",
+      "title": "Storm in a Teacup",
+      "work_type": "film",
+      "archive_identifier": "StormInATeacup1937"
+    },
+    {
+      "id": "custom_38edc570ce14351e28d4",
+      "kind": "cine",
+      "title": "Shoot to Kill",
+      "work_type": "film",
+      "archive_identifier": "Shoot_to_Kill"
+    },
+    {
+      "id": "custom_42abffd421d095ecd7b0",
+      "kind": "cine",
+      "title": "Santa Fe Trail--HD quality upgrade",
+      "work_type": "film",
+      "archive_identifier": "santafetrail_201602"
+    },
+    {
+      "id": "custom_6932a7e81d61cdf3e64b",
+      "kind": "cine",
+      "title": "Bill Cracks Down",
+      "work_type": "film",
+      "archive_identifier": "BillCracksDown"
+    },
+    {
+      "id": "custom_393bda9db8f98cd54d9c",
+      "kind": "cine",
+      "title": "Night of the Living Dead (1968) - restored",
+      "work_type": "film",
+      "archive_identifier": "NightOfTheLivingDead1968-Restored"
+    },
+    {
+      "id": "custom_8051d83c617161b28109",
+      "kind": "cine",
+      "title": "Unforgotten Crime",
+      "work_type": "film",
+      "archive_identifier": "UnforgottenCrime"
+    },
+    {
+      "id": "custom_01991ebe4fdb21a16257",
+      "kind": "cine",
+      "title": "Forgotten (1933)",
+      "work_type": "film",
+      "archive_identifier": "Forgotten_1933"
+    },
+    {
+      "id": "custom_0ec6c354c4a68a570601",
+      "kind": "cine",
+      "title": "12 Kid Dynamite",
+      "work_type": "film",
+      "archive_identifier": "12KidDynamite"
+    },
+    {
+      "id": "custom_b84b83c98de16860ef78",
+      "kind": "cine",
+      "title": "Zontar the Thing from Venus (Restored)",
+      "work_type": "film",
+      "archive_identifier": "ZontarTheThingFromVenusrestored"
+    },
+    {
+      "id": "custom_c53c1b02c2b0d58819b7",
+      "kind": "cine",
+      "title": "Don't Look in the Basement",
+      "work_type": "film",
+      "archive_identifier": "DontLookintheBasementAKATheForgotten"
+    },
+    {
+      "id": "custom_3b3738f09aacad46e824",
+      "kind": "cine",
+      "title": "The Gorilla",
+      "work_type": "film",
+      "archive_identifier": "The_Gorilla_1939"
+    },
+    {
+      "id": "custom_4bfe9f9039ea8941cd8b",
+      "kind": "cine",
+      "title": "Red Haired Alibi",
+      "work_type": "film",
+      "archive_identifier": "RedHairedAlibi"
+    },
+    {
+      "id": "custom_c80b86828a286ac9bda9",
+      "kind": "cine",
+      "title": "Park Avenue Logger",
+      "work_type": "film",
+      "archive_identifier": "ParkAvenueLogger"
+    },
+    {
+      "id": "custom_2f89b88ca17ff0fad2fd",
+      "kind": "cine",
+      "title": "Flying Fists",
+      "work_type": "film",
+      "archive_identifier": "FlyingFists"
+    },
+    {
+      "id": "custom_080d629854ad1b07c5e9",
+      "kind": "cine",
+      "title": "He Walked by Night",
+      "work_type": "film",
+      "archive_identifier": "He_Walked_by_Night_1948"
+    },
+    {
+      "id": "custom_413e7b0c62a7aa73a27a",
+      "kind": "cine",
+      "title": "Little Lord Fauntleroy",
+      "work_type": "film",
+      "archive_identifier": "LittleLordFauntleroyh264"
+    },
+    {
+      "id": "custom_f106ef29a7e14ec5a92b",
+      "kind": "cine",
+      "title": "They Made Me a Criminal (1939)",
+      "work_type": "film",
+      "archive_identifier": "TheyMadeMeACriminal1939"
+    },
+    {
+      "id": "custom_5f7b64e6d433ef903c4d",
+      "kind": "cine",
+      "title": "Vulcan, Son of Jupiter",
+      "work_type": "film",
+      "archive_identifier": "VulcanSonOfJupiter"
+    },
+    {
+      "id": "custom_36e8f61b44a819d57142",
+      "kind": "cine",
+      "title": "The Driller Killer - 96 Minute Uncut Version",
+      "work_type": "film",
+      "archive_identifier": "TheDrillerKiller"
+    },
+    {
+      "id": "custom_4fd38bd5e67aaf43f9bb",
+      "kind": "cine",
+      "title": "Monstroid",
+      "work_type": "film",
+      "archive_identifier": "Monstroid"
+    },
+    {
+      "id": "custom_34ae2fcc34e5f9ae4bce",
+      "kind": "cine",
+      "title": "The Hands of Orlac (1924)",
+      "work_type": "film",
+      "archive_identifier": "TheHandsOfOrlac1924"
+    },
+    {
+      "id": "custom_774e4a269b8b46571a82",
+      "kind": "cine",
+      "title": "Alimony",
+      "work_type": "film",
+      "archive_identifier": "Alimony"
+    },
+    {
+      "id": "custom_8ce98d63a0b152a42591",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E04",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 4
+    },
+    {
+      "id": "custom_43997a862564da635014",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E09",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 9
+    },
+    {
+      "id": "custom_e179ce90b1f524ef7ad5",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E07",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 7
+    },
+    {
+      "id": "custom_cf0f86d55725333e3cd2",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E06",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 6
+    },
+    {
+      "id": "custom_1f4cca410d249fb200cd",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E13",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 13
+    },
+    {
+      "id": "custom_63619fe3aae819bdaedc",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E03",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 3
+    },
+    {
+      "id": "custom_552b8f341fb969a730fe",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E02",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 2
+    },
+    {
+      "id": "custom_53af1a9755b8797afacb",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E10",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 10
+    },
+    {
+      "id": "custom_713f4b2fe455f5e38a15",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E05",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 5
+    },
+    {
+      "id": "custom_14b925fe52f678cd9146",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E01",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 1
+    },
+    {
+      "id": "custom_e02e3f929045b5bbfeaa",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E12",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 12
+    },
+    {
+      "id": "custom_98e8da3f616f6f33efd2",
+      "kind": "cine",
+      "title": "Little Bear - Season 5 — T05E08",
+      "work_type": "episode",
+      "archive_identifier": "LB-S5-TDCA",
+      "series": "Little Bear - Season 5",
+      "season": 5,
+      "episode": 8
+    },
+    {
+      "id": "custom_43b7573188a4d9cb5d93",
+      "kind": "cine",
+      "title": "365 Nights In Hollywood (1934) DVD MKV",
+      "work_type": "film",
+      "archive_identifier": "365-nights-in-hollywood-1934-dvd-mkv"
+    },
+    {
+      "id": "custom_bb5f1582d09828d7c0ae",
+      "kind": "cine",
+      "title": "The Giant Gila Monster",
+      "work_type": "film",
+      "archive_identifier": "TheGiantGilaMonster"
+    },
+    {
+      "id": "custom_21382c9b693a9d5a9e03",
+      "kind": "cine",
+      "title": "Captured in Chinatown",
+      "work_type": "film",
+      "archive_identifier": "CapturedinChinatown"
+    },
+    {
+      "id": "custom_4cd332d2df878619d628",
+      "kind": "cine",
+      "title": "Scarlet Street 1945 HD",
+      "work_type": "film",
+      "archive_identifier": "Scarlet.Street.194517"
+    },
+    {
+      "id": "custom_0ebe19c15c0b4c81e07e",
+      "kind": "cine",
+      "title": "Tomorrow We Live",
+      "work_type": "film",
+      "archive_identifier": "TomorrowWeLive"
+    },
+    {
+      "id": "custom_392c2be689c80e714c7e",
+      "kind": "cine",
+      "title": "Big News",
+      "work_type": "film",
+      "archive_identifier": "BigNews"
+    },
+    {
+      "id": "custom_eabe38142d0834c436be",
+      "kind": "cine",
+      "title": "Man with Two Lives",
+      "work_type": "film",
+      "archive_identifier": "ManwithTwoLives"
+    },
+    {
+      "id": "custom_ae748c700f9e33896fd7",
+      "kind": "cine",
+      "title": "The Painted Desert (1931) Clark Gable",
+      "work_type": "film",
+      "archive_identifier": "ThePaintedDesert1931ClarkGable"
+    },
+    {
+      "id": "custom_fcd3c924cc3c787da8e4",
+      "kind": "cine",
+      "title": "Rituals",
+      "work_type": "film",
+      "archive_identifier": "Rituals_1977"
+    },
+    {
+      "id": "custom_00abbe5d02b8c179ec4a",
+      "kind": "cine",
+      "title": "Black Gold",
+      "work_type": "film",
+      "archive_identifier": "Black_Gold"
+    },
+    {
+      "id": "custom_4121ec0bbee991610d4a",
+      "kind": "cine",
+      "title": "Frankenstein ( 1931) English FULL HD",
+      "work_type": "film",
+      "archive_identifier": "frankenstein-1931-english"
+    },
+    {
+      "id": "custom_5b967dc5d76663598536",
+      "kind": "cine",
+      "title": "Juke Joint",
+      "work_type": "film",
+      "archive_identifier": "JukeJoint"
+    },
+    {
+      "id": "custom_2c9deea56527a4afbd4b",
+      "kind": "cine",
+      "title": "The Dark Tower",
+      "work_type": "film",
+      "archive_identifier": "Dark_Tower_1943"
+    },
+    {
+      "id": "custom_82798b0fd3625200250e",
+      "kind": "cine",
+      "title": "When's Your Birthday?",
+      "work_type": "film",
+      "archive_identifier": "WhensYourBirthday"
+    },
+    {
+      "id": "custom_20c7a8f046a9ee45db9b",
+      "kind": "cine",
+      "title": "Gambling with Souls",
+      "work_type": "film",
+      "archive_identifier": "GamblingwithSouls"
+    },
+    {
+      "id": "custom_f935cfaa2ce34d15bd42",
+      "kind": "cine",
+      "title": "Manos: The Hands of Fate",
+      "work_type": "film",
+      "archive_identifier": "ManosTheHandsofFate"
+    },
+    {
+      "id": "custom_e5bec084e4079378b514",
+      "kind": "cine",
+      "title": "Sucker Money",
+      "work_type": "film",
+      "archive_identifier": "SuckerMoney"
+    },
+    {
+      "id": "custom_9dca5815bf4bca3bd533",
+      "kind": "cine",
+      "title": "Lonely Wives",
+      "work_type": "film",
+      "archive_identifier": "Lonely_Wives_1931"
+    },
+    {
+      "id": "custom_825d4191f9e18fa73f2a",
+      "kind": "cine",
+      "title": "My Dog Shep",
+      "work_type": "film",
+      "archive_identifier": "MyDogShep"
+    },
+    {
+      "id": "custom_f9dc4b10fc5ba5d432cd",
+      "kind": "cine",
+      "title": "King of the Newsboys",
+      "work_type": "film",
+      "archive_identifier": "King_of_the_Newsboys_1938"
+    },
+    {
+      "id": "custom_d5a1a5b8a0ceae7697bc",
+      "kind": "cine",
+      "title": "Wives under Suspicion",
+      "work_type": "film",
+      "archive_identifier": "Wives_under_Suspicion_1938"
+    },
+    {
+      "id": "custom_73d45f94c599fa0505df",
+      "kind": "cine",
+      "title": "A Stranger in Town",
+      "work_type": "film",
+      "archive_identifier": "Stranger_in_Town_1943"
+    },
+    {
+      "id": "custom_03efeb8916649db845e1",
+      "kind": "cine",
+      "title": "Reaching for the Moon",
+      "work_type": "film",
+      "archive_identifier": "ReachingForTheMoondecember291930"
+    },
+    {
+      "id": "custom_5e15a6be5ff4463263c6",
+      "kind": "cine",
+      "title": "Impact",
+      "work_type": "film",
+      "archive_identifier": "Impact_1949"
+    },
+    {
+      "id": "custom_cc561cf845aa45c4f350",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 1/Vrak La Vie — T01E12",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 1/Vrak La Vie",
+      "season": 1,
+      "episode": 12
+    },
+    {
+      "id": "custom_7f07149852260e3c9dbb",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie — T06E09",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie",
+      "season": 6,
+      "episode": 9
+    },
+    {
+      "id": "custom_873c4ebf17783c54612d",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie — T06E07",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie",
+      "season": 6,
+      "episode": 7
+    },
+    {
+      "id": "custom_a96f2a2996fef8398279",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie — T06E03",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie",
+      "season": 6,
+      "episode": 3
+    },
+    {
+      "id": "custom_3b8c7bf10b8a6d547b2e",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 2/Vrak La Vie — T02E09",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 2/Vrak La Vie",
+      "season": 2,
+      "episode": 9
+    },
+    {
+      "id": "custom_7484606f389f610548a0",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie — T06E05",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie",
+      "season": 6,
+      "episode": 5
+    },
+    {
+      "id": "custom_91e38115aed36fdc88f6",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie — T06E13",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie",
+      "season": 6,
+      "episode": 13
+    },
+    {
+      "id": "custom_10f4ff43331fb67e85ec",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie — T06E20",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie",
+      "season": 6,
+      "episode": 20
+    },
+    {
+      "id": "custom_9c1c642a4e80a5b82aa1",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie — T06E25",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie",
+      "season": 6,
+      "episode": 25
+    },
+    {
+      "id": "custom_6f1dcac82ab1960a3cc2",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie — T06E24",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie",
+      "season": 6,
+      "episode": 24
+    },
+    {
+      "id": "custom_9e96b2748903dc070e72",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie — T06E04",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie",
+      "season": 6,
+      "episode": 4
+    },
+    {
+      "id": "custom_51bdbf6043f8c12f717e",
+      "kind": "cine",
+      "title": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie — T06E22",
+      "work_type": "episode",
+      "archive_identifier": "vrak-la-vie-saison-1-2-4-5-6",
+      "series": "Vrak la vie Saison 1-2-4-5-6 Vrak la vie/Saison 6/Vrak La Vie",
+      "season": 6,
+      "episode": 22
+    },
+    {
+      "id": "custom_40cc0748ee13f05c94ce",
+      "kind": "cine",
+      "title": "Crossroads PD Episodes Crossroads — T02E22",
+      "work_type": "episode",
+      "archive_identifier": "CrossroadsS01e02TheCleanup1955",
+      "series": "Crossroads PD Episodes Crossroads",
+      "season": 2,
+      "episode": 22
+    },
+    {
+      "id": "custom_58b8b98bbd6b5326b02e",
+      "kind": "cine",
+      "title": "Crossroads PD Episodes Crossroads — T01E26",
+      "work_type": "episode",
+      "archive_identifier": "CrossroadsS01e02TheCleanup1955",
+      "series": "Crossroads PD Episodes Crossroads",
+      "season": 1,
+      "episode": 26
+    },
+    {
+      "id": "custom_b67620d6109d9d370260",
+      "kind": "cine",
+      "title": "37100",
+      "work_type": "film",
+      "archive_identifier": "37100"
+    },
+    {
+      "id": "custom_dcc1185f3276892fc959",
+      "kind": "cine",
+      "title": "37100RD1",
+      "work_type": "film",
+      "archive_identifier": "37100RD1"
+    },
+    {
+      "id": "custom_0b5c1815a270a269e0ae",
+      "kind": "cine",
+      "title": "37301",
+      "work_type": "film",
+      "archive_identifier": "37301"
+    },
+    {
+      "id": "custom_dc8f9f8e937be3c2072a",
+      "kind": "cine",
+      "title": "The 13th Man",
+      "work_type": "film",
+      "archive_identifier": "13th_Man_1937"
+    },
+    {
+      "id": "custom_f8d6f717ec720e607b27",
+      "kind": "cine",
+      "title": "16 Fathoms Deep",
+      "work_type": "film",
+      "archive_identifier": "16FathomsDeep"
+    },
+    {
+      "id": "custom_907f48a10990a4982981",
+      "kind": "cine",
+      "title": "Nurse Edith Cavell",
+      "work_type": "film",
+      "archive_identifier": "NurseEdithCavell"
+    },
+    {
+      "id": "custom_d8fc1960bf1fbb823f3f",
+      "kind": "cine",
+      "title": "The High Command",
+      "work_type": "film",
+      "archive_identifier": "TheHighCommand"
+    },
+    {
+      "id": "custom_db3b387440b926089927",
+      "kind": "cine",
+      "title": "Get Outta Town",
+      "work_type": "film",
+      "archive_identifier": "GetOuttaTown"
+    },
+    {
+      "id": "custom_3935a54eb49ed2d0f156",
+      "kind": "cine",
+      "title": "Apache Rose",
+      "work_type": "film",
+      "archive_identifier": "ApacheRose"
+    },
+    {
+      "id": "custom_4e811532b0e5becc934a",
+      "kind": "cine",
+      "title": "This is the Army",
+      "work_type": "film",
+      "archive_identifier": "this_is_the_army_mp4"
+    },
+    {
+      "id": "custom_96994465c1f98397d0bf",
+      "kind": "cine",
+      "title": "The Devil Bat",
+      "work_type": "film",
+      "archive_identifier": "Devil_Bat_movie"
+    },
+    {
+      "id": "custom_59ae3985abad06d9a954",
+      "kind": "cine",
+      "title": "THE MAGIC SWORD widescreen & quality upgrade",
+      "work_type": "film",
+      "archive_identifier": "TheMagicSwordWidescreenQualityUpgrade"
+    },
+    {
+      "id": "custom_0b1e812f69e3398166e6",
+      "kind": "cine",
+      "title": "The Screaming Skull (HD)",
+      "work_type": "film",
+      "archive_identifier": "TheScreamingSkullHD1958"
+    },
+    {
+      "id": "custom_8701323997f0965d1b65",
+      "kind": "cine",
+      "title": "Swing Hostess",
+      "work_type": "film",
+      "archive_identifier": "SwingHostess"
+    },
+    {
+      "id": "custom_4628105d48b491dafcf8",
+      "kind": "cine",
+      "title": "01 East Side Kids",
+      "work_type": "film",
+      "archive_identifier": "01EastSideKids"
+    },
+    {
+      "id": "custom_914d518ebc7b691cd2eb",
+      "kind": "cine",
+      "title": "Guerrilla Girl",
+      "work_type": "film",
+      "archive_identifier": "GuerrillaGirl"
+    },
+    {
+      "id": "custom_cb2db0517eccfe4514a5",
+      "kind": "cine",
+      "title": "The Town Went Wild",
+      "work_type": "film",
+      "archive_identifier": "TheTownWentWild"
+    },
+    {
+      "id": "custom_21ce43e42752e052c6f0",
+      "kind": "cine",
+      "title": "Meet The Mayor",
+      "work_type": "film",
+      "archive_identifier": "MeetTheMayor"
+    },
+    {
+      "id": "custom_6edc9ede8191074659be",
+      "kind": "cine",
+      "title": "Boys Will Be Boys (1935)",
+      "work_type": "film",
+      "archive_identifier": "BoysWillBeBoys1935"
+    },
+    {
+      "id": "custom_bcd870d0c591313730a4",
+      "kind": "cine",
+      "title": "Dressed To Kill-HD",
+      "work_type": "film",
+      "archive_identifier": "DressedToKill_201606"
+    },
+    {
+      "id": "custom_e34aa79060846e2cc360",
+      "kind": "cine",
+      "title": "Romance of the Limberlost",
+      "work_type": "film",
+      "archive_identifier": "Romance_of_the_Limberlost_1938"
+    },
+    {
+      "id": "custom_cf4bfd9546230d32045f",
+      "kind": "cine",
+      "title": "A Star Is Born (1937) high quality print",
+      "work_type": "film",
+      "archive_identifier": "AStarIsBorn1937FullHDMovie"
+    },
+    {
+      "id": "custom_421c06f9252310b3a189",
+      "kind": "cine",
+      "title": "Meet Dr. Christian",
+      "work_type": "film",
+      "archive_identifier": "MeetDr.Christian"
+    },
+    {
+      "id": "custom_fea1a8604733da7a0f4b",
+      "kind": "cine",
+      "title": "Jungle Siren",
+      "work_type": "film",
+      "archive_identifier": "JungleSiren"
+    },
+    {
+      "id": "custom_f06f8aaaf7b8f96d04fb",
+      "kind": "cine",
+      "title": "Borrowed Wives",
+      "work_type": "film",
+      "archive_identifier": "Borrowed_Wives_1930"
+    },
+    {
+      "id": "custom_3755c35d63a540f912d0",
+      "kind": "cine",
+      "title": "Keeper of the Bees",
+      "work_type": "film",
+      "archive_identifier": "Keeper_of_the_Bees_1935"
+    },
+    {
+      "id": "custom_aac6e63c2413a40b72db",
+      "kind": "cine",
+      "title": "Abraham Lincoln ( 1930) Walter Huston RESTORED",
+      "work_type": "film",
+      "archive_identifier": "AbrahamLincoln1930WalterHustonRESTORED"
+    },
+    {
+      "id": "custom_ca3e6336644e8b4d54a3",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E11",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 11
+    },
+    {
+      "id": "custom_8ef2098eb0753054e08f",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E02",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 2
+    },
+    {
+      "id": "custom_cd0400210df56e9981c6",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E04",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 4
+    },
+    {
+      "id": "custom_f9c80f19c4f0cc5c4e0a",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E05",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 5
+    },
+    {
+      "id": "custom_86bd1ac8d4fbd400fc4c",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E01",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 1
+    },
+    {
+      "id": "custom_7aa48ccff2cf0bcbb43f",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E09",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 9
+    },
+    {
+      "id": "custom_6a3401e7f1e04a541a29",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E07",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 7
+    },
+    {
+      "id": "custom_ba30548cbf3806364f45",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E08",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 8
+    },
+    {
+      "id": "custom_35ebb5ad69fbc97014d7",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E10",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 10
+    },
+    {
+      "id": "custom_d83f1ff6df669c84bf55",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E06",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 6
+    },
+    {
+      "id": "custom_92a84c541cc57929ebfe",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E13",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 13
+    },
+    {
+      "id": "custom_0c7191381f7f82148cf3",
+      "kind": "cine",
+      "title": "Seven Little Monsters - Season 1 — T01E03",
+      "work_type": "episode",
+      "archive_identifier": "SLM-S1-TDCA",
+      "series": "Seven Little Monsters - Season 1",
+      "season": 1,
+      "episode": 3
+    },
+    {
+      "id": "custom_140d5f22050017993cc3",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 8/Une grenade avec ça — T08E25",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-08-e-34-cyrano-vfq-1080p",
+      "series": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 8/Une grenade avec ça",
+      "season": 8,
+      "episode": 25
+    },
+    {
+      "id": "custom_bad5242ad35365edeaf3",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 9/Une grenade avec ça — T09E08",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-08-e-34-cyrano-vfq-1080p",
+      "series": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 9/Une grenade avec ça",
+      "season": 9,
+      "episode": 8
+    },
+    {
+      "id": "custom_849ccbbc52e9b5ce081b",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 9/Une grenade avec ça — T09E07",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-08-e-34-cyrano-vfq-1080p",
+      "series": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 9/Une grenade avec ça",
+      "season": 9,
+      "episode": 7
+    },
+    {
+      "id": "custom_a4f6e3cfca2b59c02f53",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 8/Une grenade avec ça — T08E23",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-08-e-34-cyrano-vfq-1080p",
+      "series": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 8/Une grenade avec ça",
+      "season": 8,
+      "episode": 23
+    },
+    {
+      "id": "custom_1c91f579607bfb7677f5",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 8/Une grenade avec ça — T08E09",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-08-e-34-cyrano-vfq-1080p",
+      "series": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 8/Une grenade avec ça",
+      "season": 8,
+      "episode": 9
+    },
+    {
+      "id": "custom_3909dbe07f45dec6cce0",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 9/Une grenade avec ça — T09E06",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-08-e-34-cyrano-vfq-1080p",
+      "series": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 9/Une grenade avec ça",
+      "season": 9,
+      "episode": 6
+    },
+    {
+      "id": "custom_d0da3dcedf376c498d82",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 8/Une grenade avec ça — T08E15",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-08-e-34-cyrano-vfq-1080p",
+      "series": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 8/Une grenade avec ça",
+      "season": 8,
+      "episode": 15
+    },
+    {
+      "id": "custom_958cc40a92b43ca79244",
+      "kind": "cine",
+      "title": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 8/Une grenade avec ça — T08E42",
+      "work_type": "episode",
+      "archive_identifier": "une-grenade-avec-ca-s-08-e-34-cyrano-vfq-1080p",
+      "series": "Une grenade avec ça Saison 8-9-10 Une grenade avec ça Saison 8-9-10/Saison 8/Une grenade avec ça",
+      "season": 8,
+      "episode": 42
+    },
+    {
+      "id": "historical_tv_483678808b2301865ab3",
+      "kind": "tv",
+      "title": "Cultura Fast"
+    },
+    {
+      "id": "historical_tv_e462147e1fa001942ff3",
+      "kind": "tv",
+      "title": "TV Parana Turismo"
+    },
+    {
+      "id": "historical_tv_e483ea1626dc6613e7dc",
+      "kind": "tv",
+      "title": "Canal UOL"
+    },
+    {
+      "id": "historical_tv_c7907f180885d891da9d",
+      "kind": "tv",
+      "title": "Rede Minas"
+    },
+    {
+      "id": "historical_tv_b5359a313f9e82c95496",
+      "kind": "tv",
+      "title": "TVE RS"
+    },
+    {
+      "id": "historical_tv_cc1e6f903ee69fabe9ac",
+      "kind": "tv",
+      "title": "Globo ge TV"
+    },
+    {
+      "id": "historical_tv_9cf6150bb2ba51aebeed",
+      "kind": "tv",
+      "title": "Rede Meio Norte"
+    },
+    {
+      "id": "historical_tv_0dbd881109947241798a",
+      "kind": "tv",
+      "title": "J3NEWS TV"
+    },
+    {
+      "id": "historical_tv_c1df91ce38b23127f419",
+      "kind": "tv",
+      "title": "Trace Brazuca HD"
+    },
+    {
+      "id": "historical_tv_314ecdd8b7e635ce0888",
+      "kind": "tv",
+      "title": "MyTime Movie Network"
+    },
+    {
+      "id": "historical_tv_978541fa2e1990cd778a",
+      "kind": "tv",
+      "title": "TV Cidade Verde Cuiaba"
+    },
+    {
+      "id": "historical_tv_a98f329dc360a15a2549",
+      "kind": "tv",
+      "title": "Fonte TV"
+    },
+    {
+      "id": "historical_tv_39e0ad2a7b43bc9b5148",
+      "kind": "tv",
+      "title": "TV Aldeia"
+    },
+    {
+      "id": "historical_tv_362156dd1d3368b71379",
+      "kind": "tv",
+      "title": "Gospel Movie TV"
+    },
+    {
+      "id": "historical_tv_6b347f349f2e77d56c53",
+      "kind": "tv",
+      "title": "Gospel Cartoon"
+    },
+    {
+      "id": "historical_tv_acf4c3b54104b3bbd68c",
+      "kind": "tv",
+      "title": "Canal Metropolitano de Noticias"
+    },
+    {
+      "id": "historical_tv_ff3946942a256af95d26",
+      "kind": "tv",
+      "title": "Classique TV"
+    },
+    {
+      "id": "historical_tv_365a30f0b9ca2ace7b9a",
+      "kind": "tv",
+      "title": "Demais TV"
+    },
+    {
+      "id": "historical_tv_b819116ed9907f03a361",
+      "kind": "tv",
+      "title": "Elemental Channel"
+    },
+    {
+      "id": "historical_tv_b67d459e791ca9f3134d",
+      "kind": "tv",
+      "title": "TV Alternativa"
+    },
+    {
+      "id": "historical_tv_eb841896a069987a7ef0",
+      "kind": "tv",
+      "title": "TV Curuça"
+    },
+    {
+      "id": "historical_tv_1f6a9f3b5feb808745a5",
+      "kind": "tv",
+      "title": "TV Show Fortaleza"
+    },
+    {
+      "id": "historical_tv_f86faa130d2be5f26b32",
+      "kind": "tv",
+      "title": "TV+Pet"
+    },
+    {
+      "id": "historical_tv_9e4a87543b9d494a1a50",
+      "kind": "tv",
+      "title": "TV Justiça"
+    },
+    {
+      "id": "historical_tv_6889b90b1398f6a44692",
+      "kind": "tv",
+      "title": "Kuriakos Kids"
+    },
+    {
+      "id": "historical_tv_3a1fc7d52261d56a0a8d",
+      "kind": "tv",
+      "title": "TV Cidade"
+    },
+    {
+      "id": "historical_tv_5fcd25005accc0498635",
+      "kind": "tv",
+      "title": "Retro Cartoon"
+    },
+    {
+      "id": "historical_tv_e661ea216c759869f3a2",
+      "kind": "tv",
+      "title": "FIFA+ Portuguese"
+    },
+    {
+      "id": "historical_tv_4d670c5dea3ce18f9384",
+      "kind": "tv",
+      "title": "Adesso TV"
+    },
+    {
+      "id": "historical_tv_5329f51bcc2055db794c",
+      "kind": "tv",
+      "title": "+MaisUm"
+    },
+    {
+      "id": "historical_tv_ad4b316036c29ee9d10b",
+      "kind": "tv",
+      "title": "Canal 38"
+    },
+    {
+      "id": "historical_tv_2e8fc81f7fdb61c77001",
+      "kind": "tv",
+      "title": "Chroma TV"
+    },
+    {
+      "id": "historical_tv_f345f0ea2a8d9f210f6d",
+      "kind": "tv",
+      "title": "TV Passo Fundo"
+    },
+    {
+      "id": "historical_tv_6608c32296cbf3c965a7",
+      "kind": "tv",
+      "title": "ConecTV Brasil"
+    },
+    {
+      "id": "historical_tv_baf8c4a53c680f1a8319",
+      "kind": "tv",
+      "title": "Conecta Mais TV"
+    },
+    {
+      "id": "historical_tv_c5b2dc2316ff0297e931",
+      "kind": "tv",
+      "title": "Fala Litoral"
+    },
+    {
+      "id": "historical_tv_b4a070a2d341940c4562",
+      "kind": "tv",
+      "title": "Loading"
+    },
+    {
+      "id": "historical_tv_67f7d6a780f058ff8e4a",
+      "kind": "tv",
+      "title": "NTV (Brazil)"
+    },
+    {
+      "id": "historical_tv_7abed133919e19dae9a9",
+      "kind": "tv",
+      "title": "RBATV"
+    },
+    {
+      "id": "historical_tv_ec0652d3578698daf655",
+      "kind": "tv",
+      "title": "Rede SPTV"
+    },
+    {
+      "id": "historical_tv_dec4e6879952d0aa9a60",
+      "kind": "tv",
+      "title": "Rede TV! Mais"
+    },
+    {
+      "id": "historical_tv_be1384e015d5a620fa63",
+      "kind": "tv",
+      "title": "SOU TV"
+    },
+    {
+      "id": "historical_tv_c4d12bf9ed236f95dea5",
+      "kind": "tv",
+      "title": "TV Alianca Catarinense"
+    },
+    {
+      "id": "historical_tv_3aa6df59e20713765be5",
+      "kind": "tv",
+      "title": "TV Brusque"
+    },
+    {
+      "id": "historical_tv_b80d45e406db87e844b4",
+      "kind": "tv",
+      "title": "TV Clube"
+    },
+    {
+      "id": "historical_tv_2585939df7c84c6b6464",
+      "kind": "tv",
+      "title": "TV Difusao"
+    },
+    {
+      "id": "historical_tv_e00356a5299a4bbc7ed3",
+      "kind": "tv",
+      "title": "TV Guarapari"
+    }
+  ]
+}
