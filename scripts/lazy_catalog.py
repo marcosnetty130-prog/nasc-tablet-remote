@@ -1,5 +1,5 @@
 """Metadata-only discovery; verified playback is a separate receipt."""
-import argparse, hashlib, json, re, urllib.parse as U, urllib.request as R
+import argparse, hashlib, json, re, math, concurrent.futures as F, urllib.parse as U, urllib.request as R
 from pathlib import Path
 BAD=re.compile(r"\b(trailer|teaser|gameplay|podcast|clipe|videoclipe|show|vlog|karaoke|ao vivo|live stream|compila[cç][aã]o)\b",re.I)
 IDENT=re.compile(r"[A-Za-z0-9_.-]{1,180}")
@@ -15,7 +15,7 @@ def fetch(url):
 def get_json(url):return json.loads(fetch(url))
 def strings(value):
     return value if isinstance(value,list) else [value] if value is not None else []
-def duration(value):
+def _duration(value):
     try:
         s=str(value).strip()
         if ":" in s:
@@ -24,6 +24,9 @@ def duration(value):
             return n
         return float(s)
     except (ValueError,TypeError):return 0
+def duration(value):
+    n=_duration(value)
+    return n if math.isfinite(n) and 0<n<86400 else 0
 def stable_id(prefix,s):return prefix+"_"+hashlib.sha256(s.encode()).hexdigest()[:20]
 def permitted(url,suffixes):
     try:
@@ -80,6 +83,12 @@ def archive_row(i,doc,cfg):
     if not explicit and not re.search(r"(?i)\b(?:dublado em portugu[eê]s|dublagem brasileira|[aá]udio (?:em )?portugu[eê]s|pt-br|cinema brasileiro)\b",evidence):return None
     # An individual episode needs explicit episode identity; no entire-season bundles.
     series=m.get("series");season=m.get("season");episode=m.get("episode")
+    if not series and not season and not episode:
+        ep=re.search(r"(?i)\bS(\d{1,2})\s*E(\d{1,3})\b|\b(\d{1,2})x(\d{1,3})\b|\btemporada\s*(\d{1,2})\s*[-: ]*epis[oó]dio\s*(\d{1,3})\b",t)
+        if ep:
+            series=t[:ep.start()].strip(" -._")
+            season=ep.group(1) or ep.group(3) or ep.group(5)
+            episode=ep.group(2) or ep.group(4) or ep.group(6)
     if series or season or episode:
         try:season=int(season);episode=int(episode)
         except (TypeError,ValueError):return None
@@ -96,22 +105,29 @@ def archive_row(i,doc,cfg):
     return row
 def cine_index(cfg):
     c=cfg["cine"];ids={};rows=[];errors=0
-    for q in c["queries"]:
-        url=c["search_endpoint"]+"?"+U.urlencode({"q":q,"fl[]":["identifier"],"rows":300,"output":"json"},doseq=True)
-        try:
-            for x in get_json(url)["response"]["docs"]:
-                i=x.get("identifier","")
-                if IDENT.fullmatch(i):ids.setdefault(i,None)
-        except Exception:errors+=1
+    # Collect pages fairly across queries, then resolve metadata in small batches.
+    for page in range(1,min(3,int(c.get("search_pages",1)))+1):
+        for q in c["queries"]:
+            try:
+                url=c["search_endpoint"]+"?"+U.urlencode({"q":q,"fl[]":["identifier"],"rows":min(500,int(c.get("search_rows",300))),"page":page,"output":"json"},doseq=True)
+                for x in get_json(url)["response"]["docs"]:
+                    i=x.get("identifier","")
+                    if IDENT.fullmatch(i):ids.setdefault(i,None)
+            except Exception:errors+=1
     seen=set()
-    for i in list(ids)[:c["max_metadata"]]:
-        try:
-            row=archive_row(i,archive_meta(i),cfg)
-            if row:
-                identity=(re.sub(r"\W+","",row["title"].casefold()),row.get("series"),row.get("season"),row.get("episode"))
-                if identity not in seen:rows.append(row);seen.add(identity)
-        except Exception:errors+=1
-        if len(rows)>=cfg["limits"]["cine"]:break
+    def inspect(i):
+        try:return archive_row(i,archive_meta(i),cfg),False
+        except Exception:return None,True
+    pending=list(ids)[:c["max_metadata"]]
+    with F.ThreadPoolExecutor(max_workers=4) as pool:
+        for offset in range(0,len(pending),16):
+            for row,failed in pool.map(inspect,pending[offset:offset+16]):
+                errors+=failed
+                if row:
+                    identity=(re.sub(r"\W+","",row["title"].casefold()),row.get("series"),row.get("season"),row.get("episode"))
+                    if identity not in seen:rows.append(row);seen.add(identity)
+                if len(rows)>=cfg["limits"]["cine"]:break
+            if len(rows)>=cfg["limits"]["cine"]:break
     return rows,len(ids),errors
 def resolve(row,cfg):
     if row.get("resolver")=="tv":
