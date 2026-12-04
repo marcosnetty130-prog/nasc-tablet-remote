@@ -6,6 +6,7 @@
     {
       "id": "tv_5f169753cff70c094261",
       "kind": "tv",
+      "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
       "language_evidence": "BR/PT directory",
@@ -24,6 +25,7 @@
     {
       "id": "tv_e32d17d11bc8f8b21121",
       "kind": "tv",
+      "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
       "language_evidence": "BR/PT directory",
@@ -42,6 +44,7 @@
     {
       "id": "tv_beb1478f9e0fb17ff96c",
       "kind": "tv",
+      "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
       "language_evidence": "BR/PT directory",
@@ -60,6 +63,7 @@
     {
       "id": "tv_5c38c701ae06b88b663e",
       "kind": "tv",
+      "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
       "language_evidence": "BR/PT directory",
@@ -78,6 +82,7 @@
     {
       "id": "tv_29b0c7be038bbdf2acff",
       "kind": "tv",
+      "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
       "language_evidence": "BR/PT directory",
@@ -96,6 +101,7 @@
     {
       "id": "tv_36f08cab0f31993f1d21",
       "kind": "tv",
+      "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
       "language_evidence": "BR/PT directory",
@@ -114,6 +120,7 @@
     {
       "id": "tv_e8fd9f0a117bd43ff845",
       "kind": "tv",
+      "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
       "language_evidence": "BR/PT directory",
