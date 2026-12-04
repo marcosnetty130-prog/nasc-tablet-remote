@@ -213,6 +213,9 @@ class LazyBridge(Bridge):
         app.middlewares.append(health_override)
         from youtube_hls import register
         register(app,self)
+        if (self.base/"config/enable_bumpers").is_file():
+            from bumper_hls import register as register_bumpers
+            register_bumpers(app,self)
         return app
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8787);p.add_argument("--bind",default="127.0.0.1");a=p.parse_args()
