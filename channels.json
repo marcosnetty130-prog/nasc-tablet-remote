@@ -4,7 +4,7 @@
     {
       "id": "sbt_news",
       "title": "SBT News",
-      "category": "TV Aberta",
+      "category": "Notícias",
       "url": "https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8",
       "source": "public broadcaster stream",
       "validation": "prior device sample"
@@ -28,13 +28,6 @@
       "title": "TV Câmara",
       "url": "https://stream3.camara.gov.br/tv1/manifest.m3u8",
       "category": "Legislativo",
-      "source": "public broadcaster stream"
-    },
-    {
-      "id": "dw_en",
-      "title": "DW News",
-      "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
-      "category": "Notícias",
       "source": "public broadcaster stream"
     },
     {

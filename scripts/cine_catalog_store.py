@@ -112,6 +112,7 @@ def curate_tv(rows):
         if not pt_tv(row):continue
         x=dict(row);x["title"]=clean_title(x.get("title"))
         c=str(x.get("category","")).strip();x["category"]=cats.get(c.casefold(),c if c in cats.values() else "Outros")
+        if x.get("id")=="sbt_news":x["category"]="Notícias"
         if x["title"]:out.append(x)
     return out
 

@@ -1,11 +1,7 @@
 # FONTES TV LEVE
 # Listas gerais acessiveis HTTP 200, candidatas a validacao individual.
-# Brasil primeiro; demais categorias podem conter canais internacionais.
+# Brasil somente; canais sem confirmação de áudio português não entram.
 # Use somente transmissoes autorizadas, sem credenciais nem DRM.
 https://iptv-org.github.io/iptv/countries/br.m3u
-https://iptv-org.github.io/iptv/categories/sports.m3u
-https://iptv-org.github.io/iptv/categories/news.m3u
-https://iptv-org.github.io/iptv/categories/entertainment.m3u
-https://iptv-org.github.io/iptv/categories/kids.m3u
 
 # Adicione novas fontes abaixo (Nome | URL ou URL).
