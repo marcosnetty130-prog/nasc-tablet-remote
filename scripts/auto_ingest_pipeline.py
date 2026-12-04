@@ -204,7 +204,7 @@ def probe(path,item):
     d=json.loads(p.stdout);v=next((x for x in d["streams"] if x.get("codec_type")=="video" and not x.get("disposition",{}).get("attached_pic")),None)
     aud=[x for x in d["streams"] if x.get("codec_type")=="audio"]
     a=next((x for x in aud if normlang(x.get("tags",{}).get("language")) in PT),None)
-    if a is None and len(aud)==1 and normlang(aud[0].get("tags",{}).get("language")) in ("","und") and item["language"] in PT:a=aud[0]
+    if a is None and not item.get("require_tagged_audio") and len(aud)==1 and normlang(aud[0].get("tags",{}).get("language")) in ("","und") and item["language"] in PT:a=aud[0]
     if not v or not a:raise ValueError("missing_pt_audio_or_video")
     dur=float(d["format"].get("duration",0))
     if not (900 if item.get("work_type")=="episode" else 3000)<=dur<=21600:raise ValueError("duration")
@@ -241,7 +241,11 @@ def _stage_one(item,src,base,convert=False):
                 p=Path(td)/"input.media"
                 def progress(n):
                     if used(root)+n>CAP or shutil.disk_usage(root).free<RESERVE:raise ValueError("storage_limit")
-                receipt,_,_=get(c["url"],src["allowed_hosts"],budget,p,deadline=900,progress=progress)
+                if c.get("hls"):
+                    from txt_ingest import hls_download
+                    import sys
+                    receipt,_,_=hls_download(c["url"],src["allowed_hosts"],budget,p,sys.modules[__name__],progress)
+                else:receipt,_,_=get(c["url"],src["allowed_hosts"],budget,p,deadline=900,progress=progress)
                 q=probe(p,item)
                 # Keep only a receipt. The site-specific integration must explicitly select/convert the verified file.
                 result={"id":item["id"],"source_id":src["id"],"selected_url_sha256":hashlib.sha256(c["url"].encode()).hexdigest(),"download":receipt,"probe":q,"checked_at":time.time(),"promoted":False}
@@ -282,7 +286,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--base",type=Path,default=BASE);p.add_argument("--config-file",type=Path);p.add_argument("--probe-one",action="store_true");p.add_argument("--convert-one",action="store_true");p.add_argument("--promote",action="store_true");a=p.parse_args()
     os.umask(0o077);raw=a.config_file.read_bytes() if a.config_file else get(CONFIG,["raw.githubusercontent.com"],MAX_CONFIG)[0]
     if len(raw)>MAX_CONFIG:raise ValueError("config_size")
-    sources=validate_config(json.loads(raw));plans=[];promoted=False
+    config=json.loads(raw);sources=validate_config(config);plans=[];promoted=False
     for src in sources:
         try:
             raw,typ,page=get(src["url"],src["allowed_hosts"],MAX_CONFIG)
@@ -297,4 +301,8 @@ def main():
         except Exception as e:print("CUSTOM_SOURCE_REJECTED",src["id"],type(e).__name__,flush=True)
     atomic(a.base/"catalog/custom_ingest_plan.json",{"schema":1,"checked_at":time.time(),"enabled_sources":len(sources),"plans":plans,"promotion_enabled":a.promote})
     print("CUSTOM_PLAN_OK",len(sources),len(plans),flush=True)
+    if a.config_file is None and not (a.probe_one or a.convert_one):
+        import sys
+        from txt_ingest import run as run_txt
+        run_txt(a.base,config,sys.modules[__name__],a.promote,promoted)
 if __name__=="__main__":main()
