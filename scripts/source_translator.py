@@ -21,7 +21,7 @@ def fetch(url):
 def direct(url,kind):
     try:
         u=urllib.parse.urlsplit(url)
-        return u.scheme in ("http","https") and u.hostname and not (u.username or u.password or u.fragment or u.query) and u.port in (None,80 if u.scheme=="http" else 443) and u.path.lower().endswith(".m3u8" if kind=="tv" else ".mp4")
+        return u.scheme in ("http","https") and u.hostname and not (u.username or u.password or u.fragment or u.query) and u.port in (None,80 if u.scheme=="http" else 443) and u.path.lower().endswith(".m3u8" if kind=="tv" else (".mp4",".mkv",".webm",".mov",".m4v",".avi"))
     except (TypeError,ValueError):return False
 
 def row(x,source,kind,base):
@@ -83,7 +83,7 @@ def extract_rss(body,base):
             if name in ("title","description","language","license"):d[name]=c.text or ""
             elif name in ("enclosure","content","link") and (c.get("url") or c.get("href")):
                 u=c.get("url") or c.get("href")
-                if c.get("rel") in (None,"enclosure") and (".mp4" in u.lower() or ".m3u8" in u.lower()):d["url"]=u
+                if c.get("rel") in (None,"enclosure") and urllib.parse.urlsplit(u).path.lower().endswith((".mp4",".m3u8",".mkv",".webm",".mov",".m4v",".avi")):d["url"]=u
             elif name in ("thumbnail","image"):d["poster"]=c.get("url") or c.text or ""
         if d.get("url"):yield d
 
@@ -126,15 +126,15 @@ def archive_item(ident,required_url=None):
     files=[]
     for f in data.get("files",[]):
         name=str(f.get("name",""))
-        if not name.lower().endswith(".mp4"):continue
+        if not name.lower().endswith((".mp4",".mkv",".webm",".mov",".m4v",".avi")):continue
         try:
             h=int(f.get("height") or 0);w=int(f.get("width") or 0);dur=float(f.get("length") or 0)
-            if h>480 or w>854 or (dur and dur<900):continue
-            files.append((0 if 0<h<=360 else 1 if h<=480 and h>0 else 2,int(f.get("size") or 0),name))
+            if dur and dur<900:continue
+            files.append((0 if name.lower().endswith(".mp4") and 0<h<=360 else 1 if name.lower().endswith(".mp4") and 0<h<=480 else 2,int(f.get("size") or 0),name))
         except (TypeError,ValueError):continue
     result=[]
     for _,__,name in (sorted(files) if required_url else sorted(files)[:3]):
-        result.append({"title":title,"year":year.group(),"url":"https://archive.org/download/"+urllib.parse.quote(ident,safe="")+"/"+urllib.parse.quote(name,safe=""),"poster":"https://archive.org/services/img/"+ident,"description":str(m.get("description",""))[:450],"genre":str(m.get("subject",""))[:200],"language":"por","license":lic,"rights_reference":"https://archive.org/details/"+ident})
+        result.append({"title":title,"year":year.group(),"url":"https://archive.org/download/"+urllib.parse.quote(ident,safe="")+"/"+urllib.parse.quote(name,safe=""),"poster":"https://archive.org/services/img/"+ident,"description":str(m.get("description",""))[:450],"genre":str(m.get("subject",""))[:200],"language":"por","creator":str(m.get("creator") or "")[:250],"license":lic,"rights_reference":"https://archive.org/details/"+ident})
     return [x for x in result if x["url"]==required_url] if required_url else result
 
 def archive_search(url,page=1):

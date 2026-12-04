@@ -10,6 +10,9 @@ on:
       - 'recovery_candidates.json'
       - 'scripts/source_translator.py'
       - 'scripts/validator.py'
+      - 'scripts/transcode_vod.py'
+      - 'scripts/publish_vod.py'
+      - 'scripts/test_transcode_vod.py'
       - 'scripts/test_source_translator.py'
       - '.github/workflows/curate.yml'
 permissions:
@@ -20,7 +23,7 @@ concurrency:
 jobs:
   adapt:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +34,7 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
+          python3 scripts/test_transcode_vod.py
           python3 scripts/test_source_translator.py
           python3 scripts/test_tablet_adapter.py
           python3 scripts/test_pt_catalog.py
@@ -59,13 +63,18 @@ jobs:
           sudo iptables -A EVEREST_PUBLIC -j RETURN
           sudo iptables -I OUTPUT 1 -m owner --uid-owner "$uid" -j EVEREST_PUBLIC
           sudo ip6tables -I OUTPUT 1 -m owner --uid-owner "$uid" -j REJECT
-          cp scripts/validate_catalog.py scripts/cine_catalog_store.py scripts/tablet_adapter.py scripts/source_translator.py scripts/validator.py sources.json cine_catalog_full.json channels_validated.json "$tmp/"
-          for f in recovery_candidates.json translator_state.json translator_state_validated.json; do if [ -f "$f" ]; then cp "$f" "$tmp/"; fi; done
+          cp scripts/validate_catalog.py scripts/cine_catalog_store.py scripts/tablet_adapter.py scripts/source_translator.py scripts/validator.py scripts/transcode_vod.py sources.json cine_catalog_full.json channels_validated.json "$tmp/"
+          for f in recovery_candidates.json translator_state.json translator_state_validated.json transcode_state.json transcode_pending.json; do if [ -f "$f" ]; then cp "$f" "$tmp/"; fi; done
           sudo chown -R everestprobe "$tmp"
-          sudo -u everestprobe env -i PATH=/usr/bin:/bin HOME="$tmp" /bin/sh -c 'cd "$1" && /usr/bin/python3 source_translator.py && exec /usr/bin/python3 validator.py' sh "$tmp"
+          sudo -u everestprobe env -i PATH=/usr/bin:/bin HOME="$tmp" /bin/sh -c 'cd "$1" && /usr/bin/python3 source_translator.py && /usr/bin/python3 validator.py && exec /usr/bin/python3 transcode_vod.py' sh "$tmp"
           mkdir -p /tmp/everest-translator
-          sudo cp "$tmp/translator_validated.json" "$tmp/translator_state.json" "$tmp/translator_state_validated.json" /tmp/everest-translator/
+          sudo cp "$tmp/translator_validated.json" "$tmp/translator_state.json" "$tmp/translator_state_validated.json" "$tmp/transcode_state.json" "$tmp/transcode_pending.json" /tmp/everest-translator/
+          sudo cp -r "$tmp/vod_output" /tmp/everest-translator/
           sudo chown -R "$(id -u):$(id -g)" /tmp/everest-translator
+      - name: Publish verified licensed VOD assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish_vod.py /tmp/everest-translator
       - name: Merge only newly validated items; never replace old indexes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -78,8 +87,8 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python3 scripts/validator.py --publish /tmp/everest-translator/translator_validated.json
-            cp /tmp/everest-translator/translator_state*.json .
-            git add cine_catalog_full.json cine_catalog_playable.jsonl cine_catalog.json cine_catalog_counts.json channels_validated.json translator_state.json translator_state_validated.json
+            cp /tmp/everest-translator/translator_state*.json /tmp/everest-translator/transcode_state.json /tmp/everest-translator/transcode_pending.json .
+            git add cine_catalog_full.json cine_catalog_playable.jsonl cine_catalog.json cine_catalog_counts.json channels_validated.json translator_state.json translator_state_validated.json transcode_state.json transcode_pending.json
             git diff --cached --quiet && exit 0
             git commit -m 'Incremental universal source translation'
             git push origin HEAD:refs/heads/main && exit 0
@@ -90,5 +99,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: everest-source-validation
-          path: /tmp/everest-translator/translator_validated.json
+          path: |
+            /tmp/everest-translator/translator_validated.json
+            /tmp/everest-translator/vod_output/manifest.json
           if-no-files-found: ignore

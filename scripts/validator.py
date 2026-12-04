@@ -54,7 +54,8 @@ def probe(row,kind):
             r.update(net.check_poster(poster));r["poster"]=poster;r["poster_origin"]=poster
             url=net.safe(original)
         else:
-            url=hls(net.safe(original))
+            try:url=hls(net.safe(original))
+            except ValueError:return None,"live_bridge_required"
         data=json.loads(subprocess.run(["ffprobe","-v","error","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","5000000","-analyzeduration","2500000","-probesize","524288","-show_streams","-show_format","-of","json",url],capture_output=True,text=True,check=True,timeout=10).stdout)
         v=next(x for x in data["streams"] if x.get("codec_type")=="video");a=next(x for x in data["streams"] if x.get("codec_type")=="audio")
         lang=a.get("tags",{}).get("language","und")
@@ -64,6 +65,7 @@ def probe(row,kind):
             elif kind=="tv" and r.get("source_id")=="tv_por_oficial":r["language_evidence"]="iptv_org_portuguese_directory";lang="por"
             else:return None,"audio_language_unconfirmed"
         else:r["language_evidence"]="audio_stream_tag"
+        if kind=="cine" and not urllib.parse.urlsplit(original).path.lower().endswith(".mp4"):return None,"container"
         if v.get("codec_name")!="h264" or v.get("profile") not in ("Baseline","Constrained Baseline","Main") or v.get("pix_fmt")!="yuv420p" or not (0<v.get("width",0)<=854 and 0<v.get("height",0)<=480) or a.get("codec_name") not in (("aac",) if kind=="tv" else ("aac","mp3")):return None,"codec"
         if kind=="cine":
             duration=float(data.get("format",{}).get("duration",0))
@@ -78,6 +80,8 @@ def probe(row,kind):
 
 def run():
     candidates=store.load("translated_candidates.json")["items"]
+    pending={x["id"]:x for x in store.load("transcode_pending.json")["items"]}
+    candidates=list({x["id"]:x for x in list(pending.values())+candidates}.values())
     previous=store.load("translator_state_validated.json")["items"]
     done={x["id"]:x for x in previous}
     known={x["id"] for name in ("cine_catalog_full.json","channels_validated.json") for x in store.load(name)["items"]}
@@ -89,9 +93,13 @@ def run():
     passed=[];audit=[]
     for r,(x,reason) in zip(batch,results):
         audit.append({"id":r["id"],"kind":r["kind"],"reason":reason})
-        if x:passed.append(x)
+        if x:
+            passed.append(x);pending.pop(r["id"],None)
+        elif reason in ("codec","container","live_bridge_required"):
+            pending[r["id"]]=dict(r,pending_reason="live_bridge_required" if r.get("kind")=="tv" else reason)
         done[r["id"]]={"id":r["id"],"attempts":done.get(r["id"],{}).get("attempts",0)+1}
     store.write("translator_state_validated.json",{"schema":1,"items":list(done.values())[-5000:]})
+    store.write("transcode_pending.json",{"schema":1,"items":[x for k,x in pending.items() if k not in known][-5000:]})
     store.write("translator_validated.json",{"schema":1,"items":passed,"audit":audit})
     print("VALIDATED_NEW",len(passed),"TESTED",len(batch),flush=True)
 
