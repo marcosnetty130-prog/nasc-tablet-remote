@@ -42,7 +42,7 @@ def source_state(state,event,now,reason="",samples=None):
     if event=="sentinel_ok":
         s["consecutive_timeouts"]=0
         if old=="down":s["state"]="probation";s["cooldown_until"]=0
-    elif event in ("dns","404","stopped"):
+    elif event in ("dns","404","stopped","bad_body"):
         s["state"]="down"
     elif event=="timeout":
         s["consecutive_timeouts"]=s.get("consecutive_timeouts",0)+1
@@ -52,15 +52,15 @@ def source_state(state,event,now,reason="",samples=None):
         good=sum(bool(x.get("av_ok")) for x in samples)
         compatible=any(x.get("av_ok") and x.get("h264_aac") for x in samples)
         s["probe_ok"]=good;s["probe_total"]=10
-        s["state"]="active" if good>=8 and compatible else "probation"
-        if s["state"]=="active":s["last_ok"]=now;s["down_since"]=None;s["consecutive_timeouts"]=0
+        s["state"]="probation" if good>=8 and compatible else "down"
+        if s["state"]=="probation":s["probe_passed_at"]=now;s["down_since"]=None;s["consecutive_timeouts"]=0
     elif event=="canary":
         if samples is None or len(samples)!=5:raise ValueError("five samples required")
         good=sum(bool(x.get("av_ok")) for x in samples)
         s["canary_ok"]=good;s["canary_total"]=5
         if good/5<.30:s["state"]="down"
         elif good/5<.70:s["state"]="degraded"
-        elif old in ("active","degraded"):s["state"]="active";s["last_ok"]=now
+        elif old in ("active","degraded") or (old=="probation" and s.get("probe_ok",0)>=8 and s.get("probe_total")==10 and s.get("probe_passed_at")):s["state"]="active";s["last_ok"]=now
     elif event=="stale" and old=="active":s["state"]="degraded"
     elif event=="tick":
         if old=="down" and now-s.get("down_since",now)>=30*DAY:s["state"]="retired"
@@ -100,7 +100,8 @@ def report(data):
         for s in sources:k["sources"][s]+=1
     for k in kinds.values():
         k["coverage"]="partial" if len(k["sources"])<3 or k["servable"]!=k["ids"] else "covered"
-        k["concentration_pass"]=bool(k["servable"]) and max(k["sources"].values(),default=0)/k["servable"]<=.25
+        k["concentration_pass"]=None if k["ids"]<20 else (bool(k["servable"]) and max(k["sources"].values(),default=0)/k["servable"]<=.25)
+        k["concentration_status"]="not_evaluated" if k["ids"]<20 else ("pass" if k["concentration_pass"] else "fail")
     return {"source_states":dict(counts),"categories":dict(kinds),"candidates":[i for i,s in data["sources"].items() if s["state"] in ("candidate","probation")]}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--base",type=Path,default=Path.home()/"nasc-twist");a=p.parse_args()
