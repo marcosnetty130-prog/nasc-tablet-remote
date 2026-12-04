@@ -39,14 +39,26 @@
       "mediatype:movies AND (language:por OR language:Portuguese) AND (subject:\"cinema brasileiro\" OR title:\"faroeste dublado\" OR title:\"classico dublado\")",
       "mediatype:movies AND (language:por OR language:Portuguese) AND (subject:\"public domain\" OR licenseurl:creativecommons.org)",
       "mediatype:movies AND (title:\"cinema brasileiro\" OR title:\"filme brasileiro\" OR title:\"faroeste dublado\" OR title:\"seriado dublado\" OR title:\"classico dublado\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
-      "mediatype:movies AND (title:\"mazzaropi\" OR title:\"bang bang\" OR title:\"faroeste\" OR title:\"dublado em portugues\" OR subject:\"cinema brasileiro\") AND (licenseurl:creativecommons.org OR collection:feature_films)"
+      "mediatype:movies AND (title:\"mazzaropi\" OR title:\"bang bang\" OR title:\"faroeste\" OR title:\"dublado em portugues\" OR subject:\"cinema brasileiro\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"mazzaropi\" OR subject:\"mazzaropi\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"faroeste dublado\" OR subject:\"faroeste dublado\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"bang bang dublado\" OR subject:\"bang bang dublado\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"filme completo dublado\" OR subject:\"filme completo dublado\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"cinema brasileiro\" OR subject:\"cinema brasileiro\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"classico dublado\" OR subject:\"classico dublado\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"seriado dublado\" OR subject:\"seriado dublado\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"desenho classico dublado\" OR subject:\"desenho classico dublado\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"novela\" OR subject:\"novela\") AND (licenseurl:creativecommons.org OR collection:feature_films)",
+      "mediatype:movies AND (title:\"portugues\" OR subject:\"portugues\") AND (licenseurl:creativecommons.org OR collection:feature_films)"
     ],
-    "max_metadata": 500,
+    "max_metadata": 750,
     "license_prefixes": [
       "https://creativecommons.org/publicdomain/",
       "https://creativecommons.org/licenses/by/",
       "https://creativecommons.org/licenses/by-sa/"
-    ]
+    ],
+    "search_rows": 500,
+    "search_pages": 3
   },
   "policy": {
     "metadata_only": true,
@@ -55,5 +67,148 @@
     "streaming_status": "pending_on_demand",
     "max_concurrent": 1,
     "cache_bytes": 4000000000
-  }
+  },
+  "sources": [
+    {
+      "id": "iptv_org_br",
+      "type": "m3u_remote",
+      "url": "https://iptv-org.github.io/iptv/countries/br.m3u",
+      "enabled": true,
+      "priority": 1,
+      "category": "tv",
+      "refresh_seconds": 21600,
+      "timeout_seconds": 8,
+      "policy": "publisher_review",
+      "allowed_domains": [
+        "gov.br",
+        "leg.br",
+        "ebc.com.br",
+        "tvcultura.com.br",
+        "tvcultura.com",
+        "player-tvcultura.stream.uol.com.br"
+      ]
+    },
+    {
+      "id": "brito219",
+      "type": "m3u_remote",
+      "url": "https://raw.githubusercontent.com/brito219/iptv-brasil/main/brasil.m3u",
+      "enabled": true,
+      "priority": 1,
+      "category": "tv",
+      "refresh_seconds": 21600,
+      "timeout_seconds": 8,
+      "policy": "discovery_only",
+      "allowed_domains": []
+    },
+    {
+      "id": "ramys_cine",
+      "type": "m3u_remote",
+      "url": "https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/master/Filmes-Series.m3u8",
+      "enabled": true,
+      "priority": 1,
+      "category": "cine",
+      "refresh_seconds": 21600,
+      "timeout_seconds": 8,
+      "policy": "discovery_only",
+      "allowed_domains": []
+    },
+    {
+      "id": "ramys_br01",
+      "type": "m3u_remote",
+      "url": "https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/master/CanaisBR01.m3u8",
+      "enabled": true,
+      "priority": 1,
+      "category": "tv",
+      "refresh_seconds": 21600,
+      "timeout_seconds": 8,
+      "policy": "discovery_only",
+      "allowed_domains": []
+    },
+    {
+      "id": "ramys_br02",
+      "type": "m3u_remote",
+      "url": "https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/master/CanaisBR02.m3u8",
+      "enabled": true,
+      "priority": 1,
+      "category": "tv",
+      "refresh_seconds": 21600,
+      "timeout_seconds": 8,
+      "policy": "discovery_only",
+      "allowed_domains": []
+    },
+    {
+      "id": "ramys_br03",
+      "type": "m3u_remote",
+      "url": "https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/master/CanaisBR03.m3u8",
+      "enabled": true,
+      "priority": 1,
+      "category": "tv",
+      "refresh_seconds": 21600,
+      "timeout_seconds": 8,
+      "policy": "discovery_only",
+      "allowed_domains": []
+    },
+    {
+      "id": "ramys_br04",
+      "type": "m3u_remote",
+      "url": "https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/master/CanaisBR04.m3u8",
+      "enabled": true,
+      "priority": 1,
+      "category": "tv",
+      "refresh_seconds": 21600,
+      "timeout_seconds": 8,
+      "policy": "discovery_only",
+      "allowed_domains": []
+    },
+    {
+      "id": "pluto",
+      "type": "m3u_remote",
+      "url": "https://raw.githubusercontent.com/BuddyChewChew/pluto/refs/heads/main/pluto_all.m3u",
+      "enabled": true,
+      "priority": 2,
+      "category": "tv",
+      "refresh_seconds": 21600,
+      "timeout_seconds": 8,
+      "policy": "discovery_only",
+      "allowed_domains": []
+    },
+    {
+      "id": "free_tv",
+      "type": "m3u_remote",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "enabled": true,
+      "priority": 2,
+      "category": "tv",
+      "refresh_seconds": 21600,
+      "timeout_seconds": 8,
+      "policy": "discovery_only",
+      "allowed_domains": []
+    },
+    {
+      "id": "samsung_br",
+      "type": "m3u_remote",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/br_samsung.m3u",
+      "enabled": true,
+      "priority": 2,
+      "category": "tv",
+      "refresh_seconds": 21600,
+      "timeout_seconds": 8,
+      "policy": "discovery_only",
+      "allowed_domains": []
+    },
+    {
+      "id": "archive_pt",
+      "type": "json_api",
+      "url": "https://archive.org/advancedsearch.php",
+      "enabled": true,
+      "priority": 1,
+      "category": "cine",
+      "refresh_seconds": 86400,
+      "timeout_seconds": 12,
+      "policy": "item_license_declared",
+      "allowed_domains": [
+        "archive.org"
+      ]
+    }
+  ]
 }
