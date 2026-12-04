@@ -18,6 +18,7 @@ class LazyBridge(Bridge):
         self.output_lock=asyncio.Lock()
         self.session_source={}
         self.session_deadline={}
+        self.session_started={}
     def rows(self):
         rows=super().rows()
         index=self.base/"catalog_index.json"
@@ -46,7 +47,10 @@ class LazyBridge(Bridge):
                 self.last=time.monotonic();return
             if self.yt_active or (self.active and self.active!=ident and time.monotonic()-self.last<90):
                 raise web.HTTPConflict(text="stream busy")
-            self.session_deadline={ident:time.monotonic()+25}
+            if self.active==ident:
+                async with self.lock:await self.stop()
+            self.session_started={ident:time.monotonic()}
+            self.session_deadline={ident:self.session_started[ident]+25}
             self.pending={ident:[]}
             self.attempts={ident:row}
             for r in allowed:
@@ -91,7 +95,8 @@ class LazyBridge(Bridge):
             finally:
                 if p and p.returncode is None:p.kill();await p.wait()
             try:
-                self.session_source[ident]=row["id"]
+                self.output_checked.clear()
+                self.session_source={ident:row["id"]}
                 self.attempts[ident]=row
                 print("MODE",mode,"IN",v.get("codec_name"),a.get("codec_name"),"ID",ident,flush=True)
                 await asyncio.wait_for(super().start(ident,dict(row,url=u,trusted_publisher_manifest=True,mode=mode,codec_verified=(mode=="remux"),startup_360=True)),max(.1,self.session_deadline[ident]-time.monotonic()))
@@ -134,6 +139,7 @@ class LazyBridge(Bridge):
                 w,h=(640,360) if row.get("group")=="tv" else (854,480)
                 if p.returncode or not copy_compatible(json.loads(out)["streams"],w,h):raise ValueError("incompatible output")
                 self.output_checked={ident:self.epoch}
+                print("MANIFEST_READY",ident,"SECONDS",round(time.monotonic()-self.session_started[ident],3),"OUT",[(s.get("codec_type"),s.get("codec_name"),s.get("width"),s.get("height")) for s in json.loads(out)["streams"]],flush=True)
                 return body
             except Exception:raise web.HTTPServiceUnavailable(text="output validation failed")
             finally:
