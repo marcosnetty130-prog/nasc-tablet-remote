@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "state": "metadata_only",
+  "target": 49,
+  "items": [
+    {
+      "id": "tv_beb1478f9e0fb17ff96c",
+      "kind": "tv",
+      "country": "BR",
+      "language": "pt-BR",
+      "language_evidence": "BR/PT directory",
+      "title": "TV Camara (Brazil)",
+      "logo": "https://i.imgur.com/Sdou1Ab.png",
+      "category": "Legislative",
+      "resolver": "tv",
+      "urls": [
+        "https://stream3.camara.gov.br/tv1/manifest.m3u8"
+      ],
+      "state": "metadata_only",
+      "authorization": "official_publisher_candidate",
+      "source_type": "iptv",
+      "source_ref": "https://stream3.camara.gov.br/tv1/manifest.m3u8"
+    },
+    {
+      "id": "tv_5c38c701ae06b88b663e",
+      "kind": "tv",
+      "country": "BR",
+      "language": "pt-BR",
+      "language_evidence": "BR/PT directory",
+      "title": "TV Camara 2",
+      "logo": "https://i.imgur.com/dHrUG1R.png",
+      "category": "Legislative",
+      "resolver": "tv",
+      "urls": [
+        "https://stream3.camara.gov.br/tv2/manifest.m3u8"
+      ],
+      "state": "metadata_only",
+      "authorization": "official_publisher_candidate",
+      "source_type": "iptv",
+      "source_ref": "https://stream3.camara.gov.br/tv2/manifest.m3u8"
+    },
+    {
+      "id": "tv_e8fd9f0a117bd43ff845",
+      "kind": "tv",
+      "country": "BR",
+      "language": "pt-BR",
+      "language_evidence": "BR/PT directory",
+      "title": "Canal Libras",
+      "logo": "https://i.imgur.com/LnWWKzP.png",
+      "category": "General",
+      "resolver": "tv",
+      "urls": [
+        "https://canallibras-stream.ebc.com.br/mux_video_ts/index-1.m3u8"
+      ],
+      "state": "metadata_only",
+      "authorization": "official_publisher_candidate",
+      "source_type": "iptv",
+      "source_ref": "https://canallibras-stream.ebc.com.br/mux_video_ts/index-1.m3u8"
+    }
+  ]
+}
