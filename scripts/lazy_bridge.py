@@ -6,6 +6,7 @@ from pathlib import Path
 from aiohttp import web
 from lazy_catalog import resolve, fetch, permitted, publisher_domains
 from stream_production_rc import Bridge
+from source_ledger import active_rows
 class LazyBridge(Bridge):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
@@ -15,6 +16,8 @@ class LazyBridge(Bridge):
         self.pending={}
         self.output_checked={}
         self.output_lock=asyncio.Lock()
+        self.session_source={}
+        self.session_deadline={}
     def rows(self):
         rows=super().rows()
         index=self.base/"catalog_index.json"
@@ -26,43 +29,81 @@ class LazyBridge(Bridge):
             if i in rows:continue
             rows[i]=dict(r,group=r["kind"],lazy=True)
         return rows
+    def allowed_rows(self,ident):
+        try:
+            d=json.loads((self.base/"catalog/source_ledger.json").read_text())
+            return active_rows(d,ident,self.rows())
+        except (OSError,ValueError,KeyError):return []
     async def start(self,ident,row):
         if not row.get("lazy"):return await super().start(ident,row)
         async with self.resolve_lock:
-            if self.active==ident and self.proc and (self.proc.returncode is None or (self.work/"index.m3u8").exists()):
+            allowed=self.allowed_rows(ident)
+            if not allowed:
+                if self.active==ident:
+                    async with self.lock:await self.stop()
+                raise web.HTTPServiceUnavailable(text="no_active_source")
+            if self.active==ident and self.proc and self.session_source.get(ident) in [r["id"] for r in allowed] and self.proc.returncode is None:
                 self.last=time.monotonic();return
-            if self.yt_active or (self.active and time.monotonic()-self.last<90):raise web.HTTPServiceUnavailable(text="busy")
-            try: urls=await asyncio.wait_for(asyncio.to_thread(resolve,row,self.cfg),25)
-            except Exception:raise web.HTTPBadGateway(text="catalog resolution failed")
-            if not urls:raise web.HTTPBadGateway(text="no eligible source")
-            self.pending[ident]=list(urls[:3]);self.attempts[ident]=row
+            if self.yt_active or (self.active and self.active!=ident and time.monotonic()-self.last<90):
+                raise web.HTTPConflict(text="stream busy")
+            self.session_deadline={ident:time.monotonic()+25}
+            self.pending={ident:[]}
+            self.attempts={ident:row}
+            for r in allowed:
+                try:
+                    left=self.session_deadline[ident]-time.monotonic()
+                    if left<=0:break
+                    urls=await asyncio.wait_for(asyncio.to_thread(resolve,r,self.cfg),min(8,left))
+                    self.pending[ident].extend((u,r) for u in urls[:3])
+                except Exception:continue
+                if len(self.pending[ident])>=3:break
+            self.pending[ident]=self.pending[ident][:3]
             await self.next_source(ident)
     async def next_source(self,ident):
-        if not self.pending.get(ident):raise web.HTTPBadGateway(text="sources unavailable")
-        row=self.attempts[ident];u=self.pending[ident].pop(0)
-        mode="transcode"
-        probe_source=row.get("resolver")!="tv"
-        if row.get("resolver")=="tv" and ".m3u8" in urlsplit(u).path.lower():
+        reason="no_eligible_candidate"
+        while self.pending.get(ident):
+            left=self.session_deadline[ident]-time.monotonic()
+            if left<=0:reason="startup_timeout_25s";break
+            u,row=self.pending[ident].pop(0)
+            if row["id"] not in [r["id"] for r in self.allowed_rows(ident)]:
+                reason="source_inactive";continue
+            if row.get("resolver")=="tv" and ".m3u8" in urlsplit(u).path.lower():
+                try:
+                    body=await asyncio.wait_for(asyncio.to_thread(fetch,u),min(5,left))
+                    u=choose(body.decode("utf-8-sig"),u,360,lambda v:permitted(v,publisher_domains(self.cfg,row.get("source_id","iptv_org_br"))))
+                except Exception:reason="manifest_fetch_failed";continue
+            p=None
             try:
-                body=await asyncio.wait_for(asyncio.to_thread(fetch,u),8)
-                master=u; text=body.decode("utf-8-sig")
-                u=choose(text,master,360,lambda v:permitted(v,publisher_domains(self.cfg,row.get("source_id","iptv_org_br"))))
-                selected=next((v for v in variants(text,master) if v["url"]==u),None)
-                probe_source=selected is None or manifest_copy_candidate(selected,640,360)
-            except Exception:pass
-        p=None
-        try:
-            if not probe_source:raise ValueError("transcode directly")
-            p=await asyncio.create_subprocess_exec("ffprobe","-v","error","-rw_timeout","4000000","-analyzeduration","1500000","-probesize","500000","-show_streams","-of","json",u,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
-            out,_=await asyncio.wait_for(p.communicate(),7)
-            w,h=(640,360) if row["group"]=="tv" else (854,480)
-            if p.returncode==0 and copy_compatible(json.loads(out)["streams"],w,h):mode="remux"
-        except Exception:pass
-        finally:
-            if p and p.returncode is None:p.kill();await p.wait()
-        await super().start(ident,dict(row,url=u,trusted_publisher_manifest=True,mode=mode,codec_verified=(mode=="remux")))
+                left=self.session_deadline[ident]-time.monotonic()
+                if left<=0:raise TimeoutError()
+                p=await asyncio.create_subprocess_exec("ffprobe","-v","error","-rw_timeout","5000000","-analyzeduration","1500000","-probesize","500000","-show_streams","-of","json",u,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
+                out,_=await asyncio.wait_for(p.communicate(),min(7,left))
+                if p.returncode:raise ValueError("ffprobe_failed")
+                streams=json.loads(out)["streams"]
+                v=next((x for x in streams if x.get("codec_type")=="video"),None)
+                a=next((x for x in streams if x.get("codec_type")=="audio"),None)
+                if not v or not a:raise ValueError("missing_av")
+                w,h=(640,360) if row["group"]=="tv" else (854,480)
+                mode="remux" if copy_compatible(streams,w,h) else "transcode"
+            except Exception as e:
+                reason="ffprobe_timeout" if isinstance(e,TimeoutError) else "ffprobe_invalid"
+                continue
+            finally:
+                if p and p.returncode is None:p.kill();await p.wait()
+            try:
+                self.session_source[ident]=row["id"]
+                self.attempts[ident]=row
+                print("MODE",mode,"IN",v.get("codec_name"),a.get("codec_name"),"ID",ident,flush=True)
+                await asyncio.wait_for(super().start(ident,dict(row,url=u,trusted_publisher_manifest=True,mode=mode,codec_verified=(mode=="remux"),startup_360=True)),max(.1,self.session_deadline[ident]-time.monotonic()))
+                return
+            except Exception:
+                reason="ffmpeg_start_failed"
+                async with self.lock:await self.stop()
+        async with self.lock:
+            if self.active==ident:await self.stop()
+        raise web.HTTPServiceUnavailable(text=reason)
     async def buffered(self,ident):
-        deadline=time.monotonic()+25
+        deadline=self.session_deadline.get(ident,time.monotonic()+25)
         while time.monotonic()<deadline:
             async with self.lock:
                 if self.active!=ident:break
@@ -76,15 +117,19 @@ class LazyBridge(Bridge):
         raise web.HTTPServiceUnavailable(text="buffer unavailable")
     async def checked_buffer(self,ident):
         async with self.output_lock:
+            if self.session_source.get(ident) not in [r["id"] for r in self.allowed_rows(ident)]:raise web.HTTPServiceUnavailable(text="no_active_source")
+            if self.output_checked.get(ident)==self.epoch:
+                async with self.lock:
+                    if self.active==ident and self.proc and self.proc.returncode is None and (self.work/"index.m3u8").is_file():return (self.work/"index.m3u8").read_bytes()
+                raise web.HTTPServiceUnavailable(text="ffmpeg_stopped")
             body=await self.buffered(ident)
-            if self.output_checked.get(ident)==self.epoch:return body
             import re
             names=[s for s in body.decode().splitlines() if re.fullmatch(r"seg[0-9]{8}\.ts",s)]
             if not names:raise web.HTTPServiceUnavailable(text="invalid segment")
             p=None
             try:
                 p=await asyncio.create_subprocess_exec("ffprobe","-v","error","-show_streams","-of","json",str(self.work/names[-1]),stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
-                out,_=await asyncio.wait_for(p.communicate(),5)
+                out,_=await asyncio.wait_for(p.communicate(),max(.1,min(5,self.session_deadline[ident]-time.monotonic())))
                 row=self.attempts.get(ident,{})
                 w,h=(640,360) if row.get("group")=="tv" else (854,480)
                 if p.returncode or not copy_compatible(json.loads(out)["streams"],w,h):raise ValueError("incompatible output")
@@ -101,8 +146,9 @@ class LazyBridge(Bridge):
             try:return await self.checked_buffer(ident)
             except web.HTTPServiceUnavailable:
                 async with self.resolve_lock:
-                    if self.active!=ident or not self.pending.get(ident):raise
-                    async with self.lock:await self.stop()
+                    if self.active==ident:
+                        async with self.lock:await self.stop()
+                    if not self.pending.get(ident) or time.monotonic()>=self.session_deadline.get(ident,0):raise web.HTTPServiceUnavailable(text="startup_timeout_or_candidates_exhausted")
                     await self.next_source(ident)
     def app(self):
         app=super().app()
@@ -145,6 +191,14 @@ class LazyBridge(Bridge):
         @web.middleware
         async def health_override(req,handler):
             if req.path=="/health":return await status(req)
+            # Check active-source admission on segments too, not only manifest opens.
+            if req.path.startswith("/stream/"):
+                parts=req.path.split("/")
+                if len(parts)==5 and parts[4].endswith(".ts"):
+                    self.auth(parts[2]);ident=parts[3]
+                    if self.active==ident and ident in self.session_source and self.session_source[ident] not in [r["id"] for r in self.allowed_rows(ident)]:
+                        async with self.lock:await self.stop()
+                        raise web.HTTPServiceUnavailable(text="no_active_source")
             try:return await handler(req)
             except web.HTTPServiceUnavailable as e:
                 if e.text=="busy":raise web.HTTPConflict(text="stream busy")
