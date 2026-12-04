@@ -61,7 +61,7 @@ def main():
     queue=rows[:160];ok=[];audit=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for row,(r,reason) in zip(queue,pool.map(test,queue)):
-            audit.append({"id":row["id"],"title":row["title"],"reason":reason})
+            audit.append({"id":row["id"],"title":row["title"],"reason":reason,"bridge_candidate":reason in ("codec","live_bridge_required","container")})
             if r:ok.append(r)
     accepted,_=partition(ok,"tv")
     tagged=[x for x in accepted if x.get("language_evidence")=="audio_stream_tag"]
@@ -69,5 +69,6 @@ def main():
     atomic(out/"tv_br_amostra_av.m3u",m3u(accepted[:49],"tv"))
     atomic(out/"tv_br_audio_pt.m3u",m3u(tagged[:49],"tv"))
     atomic(out/"tv_validacao.json",json.dumps({"schema":1,"br_source_records":nbr,"pt_source_records":npt,"candidates":len(rows),"tested":len(queue),"av_pass":len(accepted),"audio_pt_tagged":len(tagged),"target":49,"physical_qa":False,"audit":audit},ensure_ascii=False,indent=2)+"\n")
+    atomic(out/"bridge_candidates.json",json.dumps({"schema":1,"items":[x for x in audit if x["bridge_candidate"]],"status":"requires_authorized_source_and_local_av_test"},ensure_ascii=False,indent=2)+"\n")
     print("TV_FRESH",len(queue),len(accepted),len(tagged),flush=True)
 if __name__=="__main__":main()

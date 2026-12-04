@@ -1,0 +1,32 @@
+"""Generate a PRIVATE VLC playlist from verified bridge receipts; never commit output."""
+import argparse,json,os,re,ipaddress,urllib.parse
+from pathlib import Path
+from everest_playlists import m3u,atomic
+def export(receipts,base,token,kind):
+    u=urllib.parse.urlsplit(base)
+    ip=ipaddress.ip_address(u.hostname or "")
+    if u.scheme!="http" or u.username or u.password or u.query or u.fragment or u.path not in ("","/") or not (ip.is_loopback or any(ip in ipaddress.ip_network(n) for n in ("10.0.0.0/8","172.16.0.0/12","192.168.0.0/16"))):raise ValueError("private LAN base only")
+    if not re.fullmatch(r"[a-f0-9]{48,128}",token):raise ValueError("invalid private token")
+    rows=[];seen=set()
+    for r in receipts:
+        ident=r.get("id","")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}",ident) or ident in seen or r.get("kind")!=kind:continue
+        if not all(r.get(k) is True for k in ("authorized","fresh_av_sample","language_verified","aspect_verified","rights_verified")):continue
+        if r.get("audio_language") not in ("pt-BR","por","pt") or r.get("video_codec")!="h264" or r.get("profile") not in ("Baseline","Constrained Baseline","Main") or r.get("audio_codec")!="aac" or r.get("audio_sample_rate") not in (44100,"44100"):continue
+        w,h=(640,360) if kind=="tv" else (854,480)
+        if not (0<int(r.get("width",0))<=w and 0<int(r.get("height",0))<=h):continue
+        if not r.get("title") or not (r.get("poster") or r.get("logo")):continue
+        if kind=="tv" and r.get("country")!="BR":continue
+        if kind=="cine" and (r.get("category") not in ("Filmes","Séries") or r.get("work_type")!=("film" if r["category"]=="Filmes" else "episode") or float(r.get("duration",0))<(3000 if r["category"]=="Filmes" else 900)):continue
+        if kind=="cine" and r["category"]=="Séries" and not (r.get("series") and type(r.get("season")) is int and type(r.get("episode")) is int):continue
+        endpoint=base.rstrip("/")+"/"+token+"/"+ident+"/index.m3u8"
+        rows.append(dict(r,url360=endpoint,selected_url=endpoint,origin_url=endpoint));seen.add(ident)
+    return m3u(rows[:49 if kind=="tv" else 300],kind),len(rows)
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--receipts",required=True);p.add_argument("--base",required=True);p.add_argument("--kind",choices=["tv","cine"],required=True);p.add_argument("--output",required=True);a=p.parse_args()
+    path=Path(a.output).resolve()
+    if any((d/".git").exists() for d in (path.parent,*path.parents)):raise SystemExit("private playlist cannot be saved within a git worktree")
+    payload,count=export(json.loads(Path(a.receipts).read_text(encoding="utf-8"))["items"],a.base,os.environ.get("EVEREST_BRIDGE_TOKEN",""),a.kind)
+    if not count:raise SystemExit("no approved receipts; existing playlist unchanged")
+    atomic(path,payload);print("PRIVATE_PLAYLIST",count)
+if __name__=="__main__":main()
