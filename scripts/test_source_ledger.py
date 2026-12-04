@@ -10,6 +10,7 @@ class LedgerTest(unittest.TestCase):
         d=seed({"items":[row,other]},cfg,now=1)
         for s in ("a","b"):
             d["sources"][s]=source_state(d["sources"][s],"probe",2,samples=[{"av_ok":True,"h264_aac":True}]*8+[{}]*2)
+            d["sources"][s]=source_state(d["sources"][s],"canary",3,samples=[{"av_ok":True}]*5)
         for l in d["works"]["legacy_film"]["links"]:l["state"]="verified";l["last_ok"]=2
         return d,cfg,row
     def test_failover(self):
@@ -22,7 +23,7 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(seed({"items":[]},cfg,d,now=4)["works"]["legacy_film"]["title"],"Obra Teste")
     def test_probation(self):
         s=source_state({},"probe",1,samples=[{"av_ok":True,"h264_aac":True}]*7+[{}]*3)
-        self.assertEqual(s["state"],"probation")
+        self.assertEqual(s["state"],"down")
         s=source_state(s,"probe",2,samples=[{"av_ok":True}]*10)
         self.assertEqual(s["state"],"probation")
     def test_health(self):
@@ -38,7 +39,14 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(source_state(s,"canary",2,samples=[{}]*5)["state"],"down")
     def test_concentration(self):
         d,_,_=self.fixture()
-        self.assertFalse(report(d)["categories"]["cine"]["concentration_pass"])
+        self.assertIsNone(report(d)["categories"]["cine"]["concentration_pass"])
+    def test_resolver_gate(self):
+        d,_,row=self.fixture();rows={"legacy_film":row,"new_origin":dict(row,id="new_origin",source_id="b")}
+        self.assertEqual(len(active_rows(d,"legacy_film",rows)),2)
+        d["sources"]["a"]=source_state(d["sources"]["a"],"bad_body",4,"domain for sale")
+        self.assertEqual([x["source_id"] for x in active_rows(d,"legacy_film",rows)],["b"])
+        d["sources"]["b"]=source_state(d["sources"]["b"],"404",5)
+        self.assertEqual(active_rows(d,"legacy_film",rows),[])
     def test_distinct_editions(self):
         d,cfg,row=self.fixture()
         seed({"items":[dict(row,id="different_year",year=1951)]},cfg,d,now=3)
