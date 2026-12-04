@@ -58,7 +58,8 @@ def m3u(rows,kind):
         elif kind=="cine":group="Séries / "+str(x.get("series",""))
         media=(x.get("selected_url") or x.get("url360") or x.get("url")) if kind=="tv" else (x.get("origin_url") or x.get("url360"))
         duration=-1 if kind=="tv" else int(float(x["duration"]))
-        out.extend([f'#EXTINF:{duration} tvg-id="{text(x.get("tvg_id") or x["id"])}" tvg-name="{text(title)}" tvg-logo="{text(logo)}" group-title="{text(group)}",{text(title)}',media])
+        lang = ' tvg-language="pt-BR"' if x.get("language")=="pt-BR" or x.get("audio_language") in ("pt-BR","por","pt") else ""
+        out.extend([f'#EXTINF:{duration}{lang} tvg-id="{text(x.get("tvg_id") or x["id"])}" tvg-name="{text(title)}" tvg-logo="{text(logo)}" group-title="{text(group)}",{text(title)}',media])
     return "\n".join(out)+"\n"
 def atomic(path,data):
     path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_suffix(".incoming");tmp.write_text(data,encoding="utf-8",newline="\n");tmp.replace(path)
