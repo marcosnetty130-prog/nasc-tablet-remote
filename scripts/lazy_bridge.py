@@ -78,6 +78,18 @@ class LazyBridge(Bridge):
             t.cancel()
             with contextlib.suppress(asyncio.CancelledError):await t
         app.cleanup_ctx.append(lifecycle)
+        async def sync_loop():
+            from sync_lazy_catalog import sync
+            while True:
+                try:await asyncio.to_thread(sync,self.base)
+                except Exception as e:print("SYNC_FAILED",type(e).__name__,flush=True)
+                await asyncio.sleep(900)
+        async def sync_lifecycle(app):
+            task=asyncio.create_task(sync_loop())
+            yield
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):await task
+        app.cleanup_ctx.append(sync_lifecycle)
         async def catalog(r):
             self.auth(r.match_info["token"]);kind=r.match_info["kind"]
             if kind not in ("tv","cine"):raise web.HTTPNotFound()
