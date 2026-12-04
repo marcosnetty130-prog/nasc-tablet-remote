@@ -35,7 +35,6 @@ def export(receipts,base,token,kind,https_origin=None,metadata_only=False):
         if kind=="cine" and r["category"]=="Séries" and not (r.get("series") and type(r.get("season")) is int and type(r.get("episode")) is int):continue
         endpoint=base.rstrip("/")+"/stream/"+token+"/"+ident+"/index.m3u8"
         rows.append(dict(r,url360=endpoint,selected_url=endpoint,origin_url=endpoint));seen.add(ident)
-    rows=rows[:49 if kind=="tv" else 300]
     return m3u(rows,kind),len(rows)
 def main():
     p=argparse.ArgumentParser();p.add_argument("--receipts",required=True);p.add_argument("--base",required=True);p.add_argument("--kind",choices=["tv","cine"],required=True);p.add_argument("--output",required=True);p.add_argument("--metadata-only",action="store_true",help="Export unverified lazy index, never a homologation receipt");a=p.parse_args()
