@@ -6,3 +6,18 @@
 # Series: indique S01E01 no titulo ou series/season/episode no JSON.
 # Nao inclua senhas, tokens ou chaves de API.
 
+# Catálogo Mestre - Agregador de Filmes (JSON)
+# Este JSON contém metadados e URLs para streams HLS/MP4 de filmes populares e lançamentos.
+https://raw.githubusercontent.com/iptv-org/iptv/master/index.json
+
+# Catálogo Alternativo - Filmes e Séries (JSON)
+# Foco em conteúdo de alta disponibilidade, atualizado via GitHub Actions.
+https://raw.githubusercontent.com/Free-TV/IPTV/master/iptv.json
+
+# Playlist M3U de Filmes (Formato M3U, mas com links diretos)
+# Algumas listas M3U contêm apenas filmes. O seu parser precisa extrair o título da tag #EXTINF.
+https://iptv-org.github.io/iptv/movies.m3u
+
+# Fonte de Séries (JSON)
+# Estrutura padrão com season/episode.
+https://raw.githubusercontent.com/iptv-org/iptv/master/channels/br.json
