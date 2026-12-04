@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:25:56.544352+00:00",
+  "generated_utc": "2026-12-04T01:31:53.422952+00:00",
   "items": [
     {
       "id": "tv_senado",
@@ -119,7 +119,7 @@
     {
       "id": "custom_d9c62510b1e3fd8173df",
       "title": "13 Kids (1080p)",
-      "reason": "TimeoutExpired",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -347,7 +347,7 @@
     {
       "id": "custom_82b28cebfb98e38bdbe1",
       "title": "13 Realities (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
@@ -455,7 +455,7 @@
     {
       "id": "custom_0506e6dec3e7b94e1bdd",
       "title": "30A Television Channel (720p)",
-      "reason": "incompatible_native_codec",
+      "reason": "StopIteration",
       "status": "QUARANTINE"
     },
     {
@@ -551,7 +551,7 @@
     {
       "id": "custom_37a7aed7c676d34e58f0",
       "title": "Boas Novas (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -605,7 +605,7 @@
     {
       "id": "custom_21d544b185a8f9b021e2",
       "title": "BR8 TV",
-      "reason": "http_404",
+      "reason": "timeout_3s",
       "status": "QUARANTINE"
     },
     {
@@ -689,7 +689,7 @@
     {
       "id": "custom_e143fdf2beab83b7d5e2",
       "title": "Balapan HD (1080p)",
-      "reason": "TimeoutExpired",
+      "reason": "invalid_m3u_header",
       "status": "QUARANTINE"
     },
     {
@@ -719,7 +719,7 @@
     {
       "id": "custom_42a9302469c102a4936c",
       "title": "Balapan International (1080p)",
-      "reason": "incompatible_native_codec",
+      "reason": "http_503",
       "status": "QUARANTINE"
     },
     {
@@ -785,7 +785,7 @@
     {
       "id": "custom_68925252a915dfcb2415",
       "title": "Canal FDR (1080p)",
-      "reason": "http_404",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -1001,7 +1001,7 @@
     {
       "id": "custom_e03669e6cb26b32ef37f",
       "title": "Cartoon Network Latin America Brazil",
-      "reason": "invalid_m3u_header",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -1133,7 +1133,7 @@
     {
       "id": "custom_aac5fe94f2de57a9c222",
       "title": "Canal J (1080p)",
-      "reason": "CalledProcessError",
+      "reason": "StopIteration",
       "status": "QUARANTINE"
     },
     {
@@ -1614,12 +1614,6 @@
       "id": "custom_9e84b5f8d0ba40de0215",
       "title": "CBBC (720p) [Geo-blocked]",
       "reason": "CalledProcessError",
-      "status": "QUARANTINE"
-    },
-    {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "title": "ElyTV (360p)",
-      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2621,7 +2615,7 @@
     {
       "id": "custom_dfd72650304a942bc7b9",
       "title": "Epic Kids Digital (1080p)",
-      "reason": "TimeoutExpired",
+      "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
     },
     {
@@ -2663,7 +2657,7 @@
     {
       "id": "custom_821683f24a206f187ac0",
       "title": "Al Masirah Mubacher (642p) [Not 24/7]",
-      "reason": "http_404",
+      "reason": "CalledProcessError",
       "status": "QUARANTINE"
     },
     {
@@ -2718,6 +2712,12 @@
       "id": "custom_d2682de3dcc6b05792d8",
       "title": "Al Sharqiya News (1080p)",
       "reason": "incompatible_native_codec",
+      "status": "QUARANTINE"
+    },
+    {
+      "id": "custom_809d7e78d6cd575beaf0",
+      "title": "Bonce TV (480p) [Not 24/7]",
+      "reason": "black_or_silent_sample",
       "status": "QUARANTINE"
     },
     {
@@ -2911,6 +2911,11 @@
       "title": "Camp Kulinaris NO",
       "reason": "incompatible_native_codec",
       "status": "QUARANTINE"
+    },
+    {
+      "source_line": -102,
+      "status": "QUARANTINE",
+      "reason": "registry_disabled"
     }
   ]
 }

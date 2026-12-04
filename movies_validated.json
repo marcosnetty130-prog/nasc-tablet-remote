@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:26:02.868118+00:00",
+  "generated_utc": "2026-12-04T01:32:00.007478+00:00",
   "status": "no_compatible_sources",
   "items": [],
   "rejected": [
@@ -74,6 +74,11 @@
     }
   ],
   "source_audit": [
+    {
+      "line": -101,
+      "status": "registry_disabled",
+      "source_id": "cinemaxx_reference"
+    },
     {
       "line": 11,
       "status": "no_direct_media",

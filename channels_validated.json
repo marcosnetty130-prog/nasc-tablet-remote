@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T01:25:56.545313+00:00",
+  "generated_utc": "2026-12-04T01:31:53.423908+00:00",
   "status": "ready",
   "items": [
     {
@@ -39,7 +39,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://livea2cnn.digicom.al/live/smil:a2cnnweb.stream.smil/chunklist_w1947585117_b864000_slalb.m3u8",
+      "selected_url": "https://livea2cnn.digicom.al/live/smil:a2cnnweb.stream.smil/chunklist_w416820259_b864000_slalb.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "und"
     },
@@ -224,26 +224,6 @@
       "audio_language": "und"
     },
     {
-      "id": "custom_809d7e78d6cd575beaf0",
-      "title": "Bonce TV (480p) [Not 24/7]",
-      "category": "entertainment",
-      "source": "manual_public",
-      "description": "",
-      "poster": "https://i.imgur.com/7cVkllH.png",
-      "url": "https://seswa.bonce.tv/hls/bonceswa.m3u8",
-      "tvg_id": "BonceTV.cw@SD",
-      "validation": "runner_probe",
-      "width": 640,
-      "height": 360,
-      "profile": "Constrained Baseline",
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_sample_rate": "44100",
-      "selected_url": "https://seswa.bonce.tv/hls/bonceswa_360p878kbs/index.m3u8",
-      "display_aspect_ratio": "16:9",
-      "audio_language": "und"
-    },
-    {
       "id": "custom_654d81eef1adf794ac92",
       "title": "Camp Spoopy (576p)",
       "category": "kids",
@@ -259,7 +239,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "44100",
-      "selected_url": "https://stream.ads.ottera.tv/cl/261204dc91ck7hmi4s739k0q8g/640x360_350000_2_f.m3u8?i=475_269",
+      "selected_url": "https://stream.ads.ottera.tv/cl/261204dc91fdmtmb4c73emub30/640x360_350000_2_f.m3u8?i=475_269",
       "display_aspect_ratio": "16:9",
       "audio_language": "und"
     },
@@ -284,6 +264,26 @@
       "audio_language": "und"
     },
     {
+      "id": "custom_e3556f89ac84ce8eb8d4",
+      "title": "ElyTV (360p)",
+      "category": "entertainment",
+      "source": "manual_public",
+      "description": "",
+      "poster": "https://i.imgur.com/1eHNe91.png",
+      "url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+      "tvg_id": "ElyTV.br@SD",
+      "validation": "runner_probe",
+      "width": 640,
+      "height": 360,
+      "profile": "Constrained Baseline",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "44100",
+      "selected_url": "https://stmv1.srvsite.com/ely/ely/playlist.m3u8",
+      "display_aspect_ratio": "16:9",
+      "audio_language": "und"
+    },
+    {
       "id": "sbt_news",
       "title": "SBT News",
       "category": "TV Aberta",
@@ -296,7 +296,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/f1232628-c194-4fe5-9876-37b34325814d:ATL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/ff87931e-40a9-429c-875e-fc5d9df53bb7:TUL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
     }
@@ -380,7 +380,7 @@
     },
     {
       "id": "custom_d9c62510b1e3fd8173df",
-      "reason": "TimeoutExpired"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_2753c87b53e5faea97d8",
@@ -532,7 +532,7 @@
     },
     {
       "id": "custom_82b28cebfb98e38bdbe1",
-      "reason": "incompatible_native_codec"
+      "reason": "TimeoutExpired"
     },
     {
       "id": "custom_80bc473acf36988bf228",
@@ -604,7 +604,7 @@
     },
     {
       "id": "custom_0506e6dec3e7b94e1bdd",
-      "reason": "incompatible_native_codec"
+      "reason": "StopIteration"
     },
     {
       "id": "custom_ad74bc26b4c1c9763d48",
@@ -668,7 +668,7 @@
     },
     {
       "id": "custom_37a7aed7c676d34e58f0",
-      "reason": "incompatible_native_codec"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_b714938e342762caf6e3",
@@ -704,7 +704,7 @@
     },
     {
       "id": "custom_21d544b185a8f9b021e2",
-      "reason": "http_404"
+      "reason": "timeout_3s"
     },
     {
       "id": "custom_b1605f5f6baf5599a349",
@@ -760,7 +760,7 @@
     },
     {
       "id": "custom_e143fdf2beab83b7d5e2",
-      "reason": "TimeoutExpired"
+      "reason": "invalid_m3u_header"
     },
     {
       "id": "custom_1fdc45b91073f306a4d7",
@@ -780,7 +780,7 @@
     },
     {
       "id": "custom_42a9302469c102a4936c",
-      "reason": "incompatible_native_codec"
+      "reason": "http_503"
     },
     {
       "id": "custom_088a497f27b728aa3c54",
@@ -824,7 +824,7 @@
     },
     {
       "id": "custom_68925252a915dfcb2415",
-      "reason": "http_404"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_af3b921148d3c925feb4",
@@ -968,7 +968,7 @@
     },
     {
       "id": "custom_e03669e6cb26b32ef37f",
-      "reason": "invalid_m3u_header"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_61e8361f4828947e26de",
@@ -1056,7 +1056,7 @@
     },
     {
       "id": "custom_aac5fe94f2de57a9c222",
-      "reason": "CalledProcessError"
+      "reason": "StopIteration"
     },
     {
       "id": "custom_234129f5fff04bf06a1e",
@@ -1377,10 +1377,6 @@
     {
       "id": "custom_9e84b5f8d0ba40de0215",
       "reason": "CalledProcessError"
-    },
-    {
-      "id": "custom_e3556f89ac84ce8eb8d4",
-      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_5ce59e3b579e0eae76da",
@@ -2048,7 +2044,7 @@
     },
     {
       "id": "custom_dfd72650304a942bc7b9",
-      "reason": "TimeoutExpired"
+      "reason": "incompatible_native_codec"
     },
     {
       "id": "custom_200d7a95eb7acfb18a49",
@@ -2076,7 +2072,7 @@
     },
     {
       "id": "custom_821683f24a206f187ac0",
-      "reason": "http_404"
+      "reason": "CalledProcessError"
     },
     {
       "id": "custom_79a8d59d4e7ecc42771e",
@@ -2113,6 +2109,10 @@
     {
       "id": "custom_d2682de3dcc6b05792d8",
       "reason": "incompatible_native_codec"
+    },
+    {
+      "id": "custom_809d7e78d6cd575beaf0",
+      "reason": "black_or_silent_sample"
     },
     {
       "id": "custom_f470dec0af586e7b145c",
@@ -2244,6 +2244,16 @@
     }
   ],
   "source_audit": [
+    {
+      "line": -102,
+      "status": "registry_disabled",
+      "source_id": "free_tv"
+    },
+    {
+      "line": -101,
+      "status": "duplicate_url",
+      "original_line": 5
+    },
     {
       "line": 5,
       "status": "discovered",
