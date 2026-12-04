@@ -20,6 +20,12 @@
       "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/playlists/br.m3u",
       "filter": "movies",
       "description": "Lista BR filtrada por filmes (converte M3U para JSON)"
+    },
+    {
+      "type": "torrent",
+      "url": "https://raw.githubusercontent.com/webtorrent-aggregator/webtorrent-data/master/movies.json",
+      "magnet_prefix": "magnet:?xt=",
+      "description": "Catálogo de filmes via WebTorrent (magnet links)"
     }
   ]
 }
