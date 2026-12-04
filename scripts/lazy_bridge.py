@@ -1,7 +1,11 @@
 """Authenticated lazy bridge adapter for the existing on-device HLS engine."""
 import argparse, asyncio, json, time, contextlib, os
 from urllib.parse import urlsplit
-from hls_variant import choose, copy_compatible
+from hls_variant import select, manifest_copy_candidate, copy_compatible
+from network_guard import public_url
+from collections import defaultdict, deque
+import logging
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from aiohttp import web
 from lazy_catalog import resolve, fetch, permitted
@@ -13,6 +17,13 @@ class LazyBridge(Bridge):
         self.resolve_lock=asyncio.Lock()
         self.attempts={}
         self.pending={}
+        self.checked={}
+        self.rate=defaultdict(deque)
+        self.log=logging.getLogger("nasc.bridge")
+        if not self.log.handlers:
+            (self.base/"logs").mkdir(exist_ok=True)
+            handler=RotatingFileHandler(self.base/"logs"/"bridge_audit.log",maxBytes=5*1024*1024,backupCount=3)
+            self.log.addHandler(handler);self.log.setLevel(logging.INFO)
     def rows(self):
         rows=super().rows()
         index=self.base/"catalog_index.json"
@@ -21,6 +32,7 @@ class LazyBridge(Bridge):
             if r.get("state")!="metadata_only" or r.get("language")!="pt-BR":continue
             if r.get("authorization") not in ("official_publisher_candidate","item_license_declared"):continue
             i=r["id"]
+            if not __import__("re").fullmatch(r"[A-Za-z0-9_-]{1,80}",i):continue
             if i in rows:continue
             rows[i]=dict(r,group=r["kind"],lazy=True)
         return rows
@@ -39,29 +51,51 @@ class LazyBridge(Bridge):
         if not self.pending.get(ident):raise web.HTTPBadGateway(text="sources unavailable")
         row=self.attempts[ident];u=self.pending[ident].pop(0)
         mode="transcode"
-        if row.get("resolver")=="tv" and ".m3u8" in urlsplit(u).path.lower():
-            try:
+        try:
+            await asyncio.wait_for(asyncio.to_thread(public_url,u),5)
+            if row.get("resolver")=="tv" and ".m3u8" in urlsplit(u).path.lower():
                 body=await asyncio.wait_for(asyncio.to_thread(fetch,u),8)
-                u=choose(body.decode("utf-8-sig"),u,360,lambda v:permitted(v,self.cfg["tv"]["publisher_suffixes"]))
-            except Exception:pass
+                v=select(body.decode("utf-8-sig"),u,360,lambda x:permitted(x,self.cfg["tv"]["publisher_suffixes"]))
+                if v:
+                    u=v["url"]
+                    await asyncio.wait_for(asyncio.to_thread(public_url,u),5)
+                    if manifest_copy_candidate(v,640,360):mode="remux"
+        except Exception:raise web.HTTPBadGateway(text="media origin unavailable")
+        self.checked.pop(ident,None)
+        await super().start(ident,dict(row,url=u,trusted_publisher_manifest=True,mode=mode,codec_verified=(mode=="remux")))
+        self.attempts[ident]=dict(row,chosen_mode=mode,chosen_url=u)
+    async def validate_first(self,ident,body):
+        # Check produced segment, not the upstream manifest's codec claim.
+        if self.checked.get(ident)==self.epoch:return body
+        name=next((x for x in body.decode().splitlines() if __import__("re").fullmatch(r"seg[0-9]{8}\.ts",x)),None)
+        if not name:raise web.HTTPBadGateway(text="missing segment")
         p=None
         try:
-            p=await asyncio.create_subprocess_exec("ffprobe","-v","error","-rw_timeout","4000000","-analyzeduration","1500000","-probesize","500000","-show_streams","-of","json",u,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
-            out,_=await asyncio.wait_for(p.communicate(),7)
-            w,h=(640,360) if row["group"]=="tv" else (854,480)
-            if p.returncode==0 and copy_compatible(json.loads(out)["streams"],w,h):mode="remux"
-        except Exception:pass
+            p=await asyncio.create_subprocess_exec("ffprobe","-v","error","-show_streams","-of","json",str(self.work/name),stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
+            out,_=await asyncio.wait_for(p.communicate(),5)
+            row=self.attempts.get(ident,{})
+            w,h=(640,360) if row.get("group")=="tv" else (854,480)
+            if p.returncode or not copy_compatible(json.loads(out)["streams"],w,h):raise ValueError("incompatible output")
+            self.checked[ident]=self.epoch
+            return body
+        except Exception:
+            row=self.attempts.get(ident,{})
+            if row.get("chosen_mode")!="remux":raise web.HTTPBadGateway(text="output validation failed")
+            async with self.resolve_lock:
+                async with self.lock:await self.stop()
+                await super().start(ident,dict(row,url=row["chosen_url"],trusted_publisher_manifest=True,mode="transcode",codec_verified=False))
+                self.attempts[ident]=dict(row,chosen_mode="transcode")
+            return await self.validate_first(ident,await super().ready(ident))
         finally:
             if p and p.returncode is None:p.kill();await p.wait()
-        await super().start(ident,dict(row,url=u,trusted_publisher_manifest=True,mode=mode,codec_verified=(mode=="remux")))
     async def ready(self,ident):
-        try:return await super().ready(ident)
+        try:return await self.validate_first(ident,await super().ready(ident))
         except web.HTTPServiceUnavailable:
             async with self.resolve_lock:
                 if self.active!=ident or not self.pending.get(ident):raise
                 async with self.lock:await self.stop()
                 await self.next_source(ident)
-            return await super().ready(ident)
+            return await self.validate_first(ident,await super().ready(ident))
     def app(self):
         app=super().app()
         async def keepalive():
@@ -103,6 +137,18 @@ class LazyBridge(Bridge):
         @web.middleware
         async def health_override(req,handler):
             if req.path=="/health":return await status(req)
+            now=time.monotonic()
+            # Segment requests use a separate budget so 3-second HLS remains playable.
+            peer=req.remote or "unknown"
+            segment=req.path.endswith(".ts")
+            key=(peer,segment)
+            q=self.rate[key]
+            while q and q[0]<=now-60:q.popleft()
+            if len(q)>=(120 if segment else 30):raise web.HTTPTooManyRequests()
+            q.append(now)
+            if len(self.rate)>1024:
+                for k,v in list(self.rate.items()):
+                    if not v or v[-1]<=now-60:self.rate.pop(k,None)
             return await handler(req)
         app.middlewares.append(health_override)
         return app

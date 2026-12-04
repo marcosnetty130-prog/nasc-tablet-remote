@@ -1,0 +1,33 @@
+name: Full delivery release gate
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feat/full-delivery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install 'aiohttp>=3.10,<4'
+      - name: Syntax and contract tests
+        run: |
+          python -m compileall -q scripts
+          python scripts/test_private_bridge_playlist.py
+          python scripts/hls_variant.py
+          bash -n scripts/tablet_setup.sh
+      - name: Playback, network and full delivery gate
+        env:
+          EVEREST_BRIDGE_HTTPS_ORIGIN: ${{ secrets.EVEREST_BRIDGE_HTTPS_ORIGIN }}
+          EVEREST_BRIDGE_TOKEN: ${{ secrets.EVEREST_BRIDGE_TOKEN }}
+          NASC_QA_TV_ID: ${{ vars.NASC_QA_TV_ID }}
+          NASC_QA_CINE_ID: ${{ vars.NASC_QA_CINE_ID }}
+        run: python scripts/test_full_delivery.py
