@@ -1,0 +1,51 @@
+name: NASC lazy catalog daily
+on:
+  schedule:
+    - cron: '23 8 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - config/catalog_sources.json
+      - scripts/lazy_catalog.py
+      - .github/workflows/lazy_catalog.yml
+permissions:
+  contents: write
+concurrency:
+  group: nasc-lazy-catalog
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and discover metadata
+        run: |
+          python -m py_compile scripts/lazy_catalog.py
+          python scripts/hls_variant.py
+          python scripts/lazy_catalog.py --config config/catalog_sources.json --output "${RUNNER_TEMP}/catalog_index.json"
+      - name: Publish only nonempty improved metadata catalogs
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          from urllib.parse import urlsplit
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"catalog_index.json"
+          rows=json.loads(p.read_text())["items"]
+          for kind,limit in (("tv",49),("cine",300)):
+              items=[x for x in rows if x["kind"]==kind and x["state"]=="metadata_only"]
+              target=pathlib.Path("data/catalog_"+kind+".json")
+              old=json.loads(target.read_text())["items"] if target.exists() else []
+              assert len(items)<=limit and len({x["id"] for x in items})==len(items)
+              if not items or len(items)<len(old):continue
+              assert all(x["language"]=="pt-BR" for x in items)
+              assert all(not any(k in x for k in ("token","key","secret")) for x in items)
+              target.parent.mkdir(exist_ok=True)
+              target.write_text(json.dumps({"schema":1,"state":"metadata_only","target":limit,"items":items},ensure_ascii=False,indent=2)+"\n")
+              print(kind,len(items),"/",limit)
+          PY
+          git add data/catalog_*.json || true
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh lazy metadata indexes'
+            git push
+          fi
