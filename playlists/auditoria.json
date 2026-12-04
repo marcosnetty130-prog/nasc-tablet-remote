@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "tv_prevalidated": 6,
+  "cine_eligible": 0,
+  "tv_target": 49,
+  "cine_target": 300,
+  "tv_excluded": 3,
+  "cine_excluded": 35,
+  "fresh_probe": false,
+  "physical_qa": false,
+  "quarantine": [
+    {
+      "id": "custom_be9efc69d6fd9bcd5d36",
+      "title": "Angel TV Portuguese",
+      "reason": "pais_nao_brasil",
+      "kind": "tv"
+    },
+    {
+      "id": "custom_381f1408e978fbac9a23",
+      "title": "RFPtv",
+      "reason": "pais_nao_brasil",
+      "kind": "tv"
+    },
+    {
+      "id": "custom_b48c01f42d61cf90da78",
+      "title": "SBN TV Global",
+      "reason": "pais_nao_brasil",
+      "kind": "tv"
+    },
+    {
+      "id": "custom_4c6d853f1902cd18bd73",
+      "title": "123 Era Uma Vez! • DVD Completo em HD (2013)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_9193646ff12efa0aa4cc",
+      "title": "Adriana Partimpim - Dois é Show • DVD Completo em 60 FPS (2010)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_efb8a5dd2e424794d047",
+      "title": "Adriana Partimpim - Dois é Show • DVD Completo em 60 FPS (2010)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_63771383931a46a65e86",
+      "title": "Adriana Partimpim - O Show • DVD Completo em 60 FPS (2005)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_fa8d57e39fd8f9e27dbd",
+      "title": "Aline Barros - Jesus Vida Verão • Ao Vivo • DVD Completo em 60 FPS (2004)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_016e02bbc159192da7d8",
+      "title": "Ana Nóbrega - Não Me Deixes Desistir • Ao Vivo • DVD Completo em 60 FPS (2015)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_18b5a1b4bad0645a3020",
+      "title": "Ana Nóbrega - Não Me Deixes Desistir • Ao Vivo • DVD Completo em 60 FPS (2015)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_d934e6a676451d4af63f",
+      "title": "Carrossel - O Filme • DVD Completo em HD (2015)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_9ee006b2c0dd421bd131",
+      "title": "Crianças Diante do Trono - Crianças Diante do Trono • DVD Completo em 60 FPS (2001) (2005)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_69170555d712706ac0ec",
+      "title": "Crianças Diante do Trono - Crianças Diante do Trono • DVD Completo em 60 FPS (2001) (2005)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_9183bdaa18d6690ed3f5",
+      "title": "Marisa Monte - MM Ao Vivo • DVD Completo em 60 FPS (1989) (2004)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_602285ed7ba76f2ab970",
+      "title": "Marisa Monte - MM Ao Vivo • DVD Completo em 60 FPS (1989) (2004)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_10c6907f1f9b5ba8b447",
+      "title": "Marisa Monte - Verdade, Uma Ilusão Tour 2012/2013 • DVD Completo em 60 FPS (2014)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_63215fd0a412be63e175",
+      "title": "Marisa Monte - Verdade, Uma Ilusão Tour 2012/2013 • DVD Completo em 60 FPS (2014)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_77e1ba3b345c4228d21f",
+      "title": "Meus Amigos Dinossauros • DVD Completo em HD (2013)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_13874b1b632eb18c609c",
+      "title": "Patati Patatá - Coletânea de Sucessos, Vol. 1 • DVD Completo em 60 FPS (2012)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_87e300e27ecb3b83458a",
+      "title": "Patati Patatá - Coletânea de Sucessos, Vol. 1 • DVD Completo em 60 FPS (2012)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_c9a2648d81033ecb8399",
+      "title": "Patati Patatá - Coletânea de Sucessos, Vol. 1 • DVD Completo em 60 FPS (2012)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_88e94c27590b97fbaff2",
+      "title": "Pingu - Em Família • DVD Completo em 60 FPS (2009)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_c2b56f1e098ba5374f01",
+      "title": "Pingu - Novas Amizades • DVD Completo em 60 FPS (2008)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_40406bd2807a8385c751",
+      "title": "Pingu - Novas Amizades • DVD Completo em 60 FPS (2008)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_c2b83f69ba6577ba2940",
+      "title": "Rebeca Nemer - Tudo De Bom, O Filme • DVD Completo em HD (2009)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_b050f7b20c33c2937895",
+      "title": "Rebeca Nemer - Tudo De Bom, O Filme • DVD Completo em HD (2009)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_3aba6dff4c49720171e9",
+      "title": "Rebeca Nemer - Tudo De Bom, O Filme • DVD Completo em HD (2009)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_265a803c227ef00e1df8",
+      "title": "Skank - MTV Ao Vivo: Ouro Preto • DVD Completo em 60 FPS (2001) (2002)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_9a031cecfb3e86310709",
+      "title": "Super Xuxa Contra Baixo Astral • DVD Completo em HD (1988) (2001)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_ac29683554dfa42e1f0f",
+      "title": "Supernanny Brasil - 1ª Temporada Completa • DVDs Completos em 60 FPS (2006)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_9907f16572c813963a04",
+      "title": "Supernanny Brasil - 1ª Temporada Completa • DVDs Completos em 60 FPS (2006)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_80a42b715fba5c022abd",
+      "title": "Supernanny Brasil - 1ª Temporada Completa • DVDs Completos em 60 FPS (2006)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_17b84e1ecb772caf7e0e",
+      "title": "Tangos & Tragédias na Praça da Matriz • DVD Completo em 60 FPS (2007) (2006)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_bbac1d8b802acfbfb839",
+      "title": "Topetão - Circo de Brincar 2 • DVD Completo em 60 FPS (2012)",
+      "reason": "direitos_autoria_pendentes",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_c869f9c9e9bd24f33836",
+      "title": "Xuxa no Mundo da Imaginação - Era Uma Vez e Clipes da Xuxa • DVD Completo em 60 FPS (2012)",
+      "reason": "nao_e_filme_ou_episodio_individual",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_df19b552288c0945ce2f",
+      "title": "🅕🅘🅛🅜🅔🅢 ❷⓿❷❺ (2026)",
+      "reason": "titulo_ou_coletanea_indefinida",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_9c280361c0a3c2d58a6a",
+      "title": "🅕🅘🅛🅜🅔🅢 ❷⓿❷❺ (2026)",
+      "reason": "titulo_ou_coletanea_indefinida",
+      "kind": "cine"
+    },
+    {
+      "id": "custom_04a2a41b1032ade23028",
+      "title": "🅾 🅼🅰🆂🆂🅰🅲🆁🅴 🅳🅰 🆂🅴🆁🆁🅰 🅴🅻🅴🆃🆁🅸🅲🅰 (2026)",
+      "reason": "titulo_ou_coletanea_indefinida",
+      "kind": "cine"
+    }
+  ]
+}

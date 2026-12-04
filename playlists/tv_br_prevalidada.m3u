@@ -1,0 +1,13 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="RedeMinas.br@SD" tvg-name="Rede Minas" tvg-logo="https://raw.githubusercontent.com/marcosnetty130-prog/nasc-tablet-remote/main/assets/posters_cache/f4d30ae248ee10b7b4a30a531918aac6.jpg" group-title="Educação",Rede Minas
+https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/chunklist_b643072.m3u8
+#EXTINF:-1 tvg-id="ChromaTV.br@SD" tvg-name="Chroma TV" tvg-logo="https://raw.githubusercontent.com/marcosnetty130-prog/nasc-tablet-remote/main/assets/posters_cache/ec04404570eff259aa051c017e191e70.jpg" group-title="Entretenimento",Chroma TV
+https://5c483b9d1019c.streamlock.net/8054/8054/chunklist_w353157863.m3u8
+#EXTINF:-1 tvg-id="ElyTV.br@SD" tvg-name="ElyTV" tvg-logo="https://raw.githubusercontent.com/marcosnetty130-prog/nasc-tablet-remote/main/assets/posters_cache/cde3af1e96b0233205d1ce2b0584aee1.jpg" group-title="Entretenimento",ElyTV
+https://stmv1.srvsite.com/ely/ely/playlist.m3u8
+#EXTINF:-1 tvg-id="sbt_news" tvg-name="SBT News" tvg-logo="https://raw.githubusercontent.com/marcosnetty130-prog/nasc-tablet-remote/main/assets/posters_cache/5d8d5bef255b3ebdc411c84ab642aee5.jpg" group-title="Notícias",SBT News
+https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/e324efcd-7253-4961-9cf7-25c5a77110e3:DLS/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8
+#EXTINF:-1 tvg-id="RedeImpactoGospelTV.br@HD" tvg-name="Rede Impacto Gospel TV" tvg-logo="https://raw.githubusercontent.com/marcosnetty130-prog/nasc-tablet-remote/main/assets/posters_cache/46c55ab14b96c62b798b33d0eb0d8609.jpg" group-title="Religioso",Rede Impacto Gospel TV
+https://radiosnet.site/hls/redeimpactogospeltv/480p.m3u8
+#EXTINF:-1 tvg-id="TVAldeia.br@SD" tvg-name="TV Aldeia" tvg-logo="https://raw.githubusercontent.com/marcosnetty130-prog/nasc-tablet-remote/main/assets/posters_cache/99729a6ca65107bfb2e9fb0f5c2cb081.jpg" group-title="TV Aberta",TV Aldeia
+https://stmv1.samcast.com.br/giovane7843/giovane7843/playlist.m3u8
