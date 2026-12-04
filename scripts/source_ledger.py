@@ -90,6 +90,15 @@ def seed(doc,cfg,old=None,now=None):
 def eligible(data,ident):
     w=data["works"].get(data["aliases"].get(ident,ident),{})
     return [l for l in w.get("links",[]) if l["state"]=="verified" and data["sources"].get(l["source_id"],{}).get("state")=="active"][:3]
+def active_rows(data,ident,rows):
+    """Resolve only verified links whose source is active; preserve the public ID."""
+    result=[]
+    for link in eligible(data,ident):
+        row=rows.get(link["catalog_id"])
+        if not row:continue
+        sid=row.get("source_id") or ("archive_pt" if row.get("kind")=="cine" else "iptv_org_br")
+        if sid==link["source_id"]:result.append(row)
+    return result
 def report(data):
     counts=Counter(s["state"] for s in data["sources"].values())
     kinds=defaultdict(lambda:{"ids":0,"servable":0,"redundant":0,"sources":Counter()})
