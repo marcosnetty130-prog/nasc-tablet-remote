@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nasc_background">#0D1117</color>
+    <color name="nasc_surface">#161B22</color>
+    <color name="nasc_border">#30363D</color>
+    <color name="nasc_accent">#F59E0B</color>
+    <color name="nasc_text_primary">#F0F6FC</color>
+    <color name="nasc_text_secondary">#8B949E</color>
+    <color name="nasc_text_on_accent">#0D1117</color>
+</resources>
