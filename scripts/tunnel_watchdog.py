@@ -46,8 +46,13 @@ def main():
             origins=[]
             def read():
                 for line in p.stdout:
+                    # Log bounded diagnostics, stripping terminal formatting and URL paths.
+                    clean=re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]","",line).strip()
+                    if re.search(r"(?i)denied|error|failed|tunnel|forward|authenticated|blocked",clean):
+                        safe=re.sub(r"https?://[^\s]+",lambda m: m.group(0).split("/",3)[0]+"//"+m.group(0).split("/",3)[2].split("?")[0],clean)
+                        print("SSH_STATUS",safe[:240],flush=True)
                     # Accept only the random tunnel domains, never support/admin links.
-                    for host in re.findall(r"https://([a-zA-Z0-9-]+\.(?:lhr\.life|lhr\.rocks|lhrtunnel\.link))(?![a-zA-Z0-9.-])",line,re.I):
+                    for host in re.findall(r"https://([a-zA-Z0-9-]+\.(?:lhr\.life|lhr\.rocks|lhrtunnel\.link)|[a-f0-9]{10,40}\.localhost\.run)(?![a-zA-Z0-9.-])",clean,re.I):
                         if "https://"+host not in origins:
                             origins.append("https://"+host);print("TUNNEL_ASSIGNED_HOST",host,flush=True)
             threading.Thread(target=read,daemon=True).start()
