@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="nasc_channel_corner">12dp</dimen>
+    <dimen name="nasc_poster_corner">8dp</dimen>
+    <dimen name="nasc_border">1dp</dimen>
+    <dimen name="nasc_focus_border">2dp</dimen>
+    <integer name="nasc_focus_ms">150</integer>
+    <integer name="nasc_reveal_ms">180</integer>
+</resources>
