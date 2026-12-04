@@ -16,7 +16,17 @@ def secret(path,create=False):
     if path.is_symlink() or stat.S_IMODE(path.stat().st_mode)&0o077:raise ValueError("unsafe_secret_permissions")
     return path.read_text().strip()
 def origin(base):
-    o=(base/"config/tunnel_origin").read_text().strip().rstrip("/")
+    config=base/"config"
+    preferred=config/"cloudflare_origin"
+    ready=config/"cloudflare_ready"
+    path=config/"tunnel_origin"
+    try:
+        if time.time()-int(ready.read_text().strip())<90 and preferred.is_file():
+            candidate=preferred.read_text().strip().rstrip("/")
+            if re.fullmatch(r"https://[a-z0-9-]+\.trycloudflare\.com",candidate):
+                path=preferred
+    except (OSError,ValueError):pass
+    o=path.read_text().strip().rstrip("/")
     u=urlsplit(o)
     if u.scheme!="https" or not HOST.fullmatch(u.hostname or "") or u.port is not None or u.username or u.password or u.path or u.query or u.fragment:raise ValueError("invalid_origin")
     return o
