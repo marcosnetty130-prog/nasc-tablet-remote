@@ -7,7 +7,13 @@
       "category": "Notícias",
       "url": "https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8",
       "source": "public broadcaster stream",
-      "validation": "prior device sample"
+      "validation": "prior device sample",
+      "poster": "https://sbtnews.sbt.com.br/imagens/Lancamento_canal_SBT_News_51f597d742.jpg",
+      "logo": "https://sbtnews.sbt.com.br/imagens/Lancamento_canal_SBT_News_51f597d742.jpg",
+      "logo_reference": "https://sbtnews.sbt.com.br/noticia/brasil/conheca-o-time-de-analistas-do-sbt-news",
+      "logo_validation": "http200_decoded_image",
+      "logo_width": 640,
+      "logo_height": 440
     },
     {
       "id": "tv_senado",

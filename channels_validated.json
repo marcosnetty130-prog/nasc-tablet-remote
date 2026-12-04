@@ -18,7 +18,13 @@
       "audio_sample_rate": "48000",
       "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/7c9132d7-a4fe-456a-9eef-95f118de85d8:CHS/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
-      "audio_language": "por"
+      "audio_language": "por",
+      "poster": "https://sbtnews.sbt.com.br/imagens/Lancamento_canal_SBT_News_51f597d742.jpg",
+      "logo": "https://sbtnews.sbt.com.br/imagens/Lancamento_canal_SBT_News_51f597d742.jpg",
+      "logo_reference": "https://sbtnews.sbt.com.br/noticia/brasil/conheca-o-time-de-analistas-do-sbt-news",
+      "logo_validation": "http200_decoded_image",
+      "logo_width": 640,
+      "logo_height": 440
     }
   ],
   "rejected": [

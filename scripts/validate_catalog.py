@@ -262,8 +262,7 @@ def manual(kind):
         finally:pending=None
     registry,registry_audit=registry_inputs(kind)
     inputs.extend(registry);audit.extend(registry_audit)
-    if kind=="channels" and not any(x[2]==BR_PLAYLIST for x in inputs):
-        inputs.append((0,"Brasil",BR_PLAYLIST,"Canais",{}))
+    # No implicit playlist; only the configured inputs.
     # Manual direct sources take priority over the broad default collection.
     inputs.sort(key=lambda x:0 if x[4].get("tvg_id") or urllib.parse.urlsplit(x[2]).path.lower().endswith((".m3u8",".mp4")) else 1)
     unique={};out=[]
@@ -316,8 +315,51 @@ def compatible_variant(url):
     except Exception:pass
     return url
 
+def reviewed_cinema(row):
+    # A work-level review is independent of the uploader title and codec checks.
+    try:
+        cfg=json.loads(Path("sources.json").read_text(encoding="utf-8"))
+        url=row["url360"]
+        for source in cfg.get("movie_sources",[]):
+            if source.get("enabled") is not True:continue
+            review=source.get("reviewed_works",{}).get(url)
+            if not isinstance(review,dict) or review.get("work_verified") is not True:continue
+            if review.get("rights_reference")!=source.get("rights_reference"):continue
+            if review.get("work_type") not in ("film","episode"):continue
+            x=dict(row)
+            for k in ("title","year","genre","country","series","season","episode","work_type","rights_reference"):
+                if k in review:x[k]=review[k]
+            x["category"]="Séries" if review["work_type"]=="episode" else "Filmes"
+            x["work_verified"]=True
+            poster=review.get("poster_origin","")
+            x.update(check_poster(poster));x["poster"]=poster;x["poster_origin"]=poster
+            return x
+    except Exception:pass
+    return None
+def check_poster(url):
+    # Called inside isolated public-only network validation. Bound bytes and decode one frame.
+    import tempfile
+    if not isinstance(url,str) or not url.startswith("https://"):raise ValueError("poster_url")
+    with urllib.request.build_opener(Redirect()).open(urllib.request.Request(safe(url),headers={"User-Agent":"NASC-Everest-Catalog/1"}),timeout=6) as r:
+        if r.status!=200 or r.headers.get_content_type() not in ("image/jpeg","image/png"):raise ValueError("poster_http")
+        b=r.read(262145)
+    if not 0<len(b)<=262144:raise ValueError("poster_size")
+    if b.startswith(b"\xff\xd8"):suffix=".jpg"
+    elif b.startswith(b"\x89PNG\r\n\x1a\n"):suffix=".png"
+    else:raise ValueError("poster_format")
+    with tempfile.TemporaryDirectory() as d:
+        p=Path(d)/("poster"+suffix);p.write_bytes(b)
+        q=subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=width,height","-of","json",str(p)],capture_output=True,text=True,timeout=5,check=True)
+        v=json.loads(q.stdout)["streams"][0];w,h=int(v["width"]),int(v["height"])
+        if not (64<=w<=1600 and 64<=h<=1600):raise ValueError("poster_dimensions")
+        subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(p),"-frames:v","1","-f","null","-"],capture_output=True,timeout=5,check=True)
+    return {"poster_validation":"http200_decoded_image","poster_verified_url":url,"poster_width":w,"poster_height":h,"poster_bytes":len(b)}
+
 def probe(row,kind):
     try:
+        if kind=="movies":
+            row=reviewed_cinema(row)
+            if row is None:return None,"work_or_poster_not_reviewed"
         key="url" if kind=="channels" else "url360"
         url=compatible_variant(safe(row.get(key,"")))
         p=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","5000000","-analyzeduration","2500000","-probesize","524288","-show_streams","-show_format","-of","json",url],capture_output=True,text=True,timeout=15,check=True)
@@ -326,7 +368,7 @@ def probe(row,kind):
         if not portuguese(a.get("tags",{}).get("language","und")):return None,"audio_language_not_portuguese"
         if kind=="movies":
             duration=float(d.get("format",{}).get("duration",0))
-            if not __import__("math").isfinite(duration) or duration<(900 if row.get("category")=="Séries" else 2700):return None,"duration_below_cinema_minimum"
+            if not __import__("math").isfinite(duration) or duration<(1080 if row.get("category")=="Séries" else 3600):return None,"duration_below_cinema_minimum"
             if row.get("category")=="Séries" and not (row.get("series") and isinstance(row.get("season"),int) and isinstance(row.get("episode"),int) and row["episode"]>0):return None,"episode_hierarchy_missing"
         if kind=="movies":
             codec_ok=(v.get("profile") in ("Baseline","Constrained Baseline","Main") and 0<v.get("width",9999)<=854 and 0<v.get("height",9999)<=480 and a.get("codec_name") in ("aac","mp3"))
@@ -348,7 +390,7 @@ def probe(row,kind):
             x["poster_origin"]=x.get("poster","")
             x["direct_stream"]=True
         # Archive.org metadata is used only for the actual item, never invented translations.
-        if row.get("source")=="archive_org":
+        if row.get("source")=="archive_org" and kind!="movies":
             m=re.match(r"https://archive.org/download/([^/]+)/",url)
             if m:
                 try:
@@ -405,7 +447,11 @@ def main():
             Path("quarantine.json").write_text(json.dumps({"schema":1,"generated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":quarantine},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         from cine_catalog_store import curate_tv
         fresh={x["id"]:x for x,s in results if x is not None}
-        if kind=="channels":fresh={x["id"]:x for x in curate_tv(fresh.values())}
+        if kind=="channels":
+            fresh={x["id"]:x for x in curate_tv(fresh.values())}
+        else:
+            from cine_catalog_store import curate_cine
+            fresh={x["id"]:x for x in curate_cine(fresh.values())}
         # The tablet accepts at most 100 channel rows and 60 movie rows.
         fresh=dict(list(fresh.items())[:(100 if kind=="channels" else 60)])
         rejected=[{"id":r["id"],"reason":s} for r,(x,s) in zip(rows,results) if x is None]

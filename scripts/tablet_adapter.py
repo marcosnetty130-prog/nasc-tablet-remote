@@ -23,11 +23,13 @@ def from_catalog(row,registry):
     # Only an explicitly approved media origin with a declared rights reference.
     rights=source.get("rights_reference","")
     if not rights.startswith("https://") or row.get("rights_reference")!=rights or urllib.parse.urlsplit(url).hostname not in source.get("allowed_media_hosts",[]):return None
-    clean={k:row[k] for k in ("width","height","video_codec","audio_codec","audio_language","profile","duration","display_aspect_ratio","season","episode","series") if k in row}
+    clean={k:row[k] for k in ("width","height","video_codec","audio_codec","audio_language","profile","duration","display_aspect_ratio","season","episode","series","year","genre","genres","country","work_verified","work_type","poster_origin","poster_validation","poster_verified_url","poster_width","poster_height","poster_bytes") if k in row}
     clean.update(id=identity(url),title=text(row.get("title"),150),category=text(row.get("category"),80),description=text(row.get("description"),450),poster="",source="manual_public",source_id=source["id"],rights_reference=rights,validation="runner_probe",direct_stream=True)
     if not clean["title"]:return None
     if kind=="cine":
         clean.update(origin_url=url,url360=url,stream_url=url,priority=1)
+        review=source.get("reviewed_works",{}).get(url)
+        if not review or any(clean.get(k)!=review.get(k) for k in ("work_type","year","poster_origin")):return None
         if store.pt_cine(clean):return kind,clean
     else:
         try:
@@ -50,14 +52,14 @@ def require_load(path):
     return store.load(path)
 def make_cine(master,legacy,native,external):
     # Existing master first: preserve every original ID and URL or fail closed.
-    rows=store.curate_cine(store.merge(master,legacy,{"items":native+external}))
+    rows=store.curate_cine(store.merge({"items":store.curate_cine(master["items"])},{"items":store.curate_cine(legacy["items"])},{"items":store.curate_cine(native+external)}))
     have={x["id"]:x["origin_url"] for x in rows}
     if any(have.get(x["id"])!=(x.get("origin_url") or x.get("url360")) for x in master["items"] if store.pt_cine(x)):raise ValueError("existing cinema index would shrink")
     return rows,store.project(rows,legacy)
 def make_tv(prior,external):
     rows=store.curate_tv(prior["items"])
     ids={x["id"] for x in rows};urls={x["url"] for x in rows}
-    for x in external:
+    for x in store.curate_tv(external):
         if x["id"] in ids or x["url"] in urls or len(rows)>=MAX_TV:continue
         trial=dict(prior,items=rows+[x])
         if len(store.encoded(trial))>MAX_BYTES:continue
@@ -90,7 +92,7 @@ def main():
     if len(line_data)>4*1024*1024 or any(len(store.encoded(x))>12000 for x in rows):raise ValueError("device index bound")
     films=sum(x["category"]=="Filmes" for x in rows);episodes=len(rows)-films
     # Serialize and check all bounds before writing; Git publishes all files atomically.
-    if rows!=master["items"]:
+    if rows!=master["items"] or Path("cine_catalog_playable.jsonl").read_bytes()!=line_data:
         store.write("cine_catalog_full.json",store.payload(rows,"master_validated"))
         store.write("cine_catalog.json",store.payload(window,"legacy_device_window"))
         tmp=Path("cine_catalog_playable.jsonl.incoming");tmp.write_bytes(line_data);tmp.replace("cine_catalog_playable.jsonl")

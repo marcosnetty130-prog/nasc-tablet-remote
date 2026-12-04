@@ -93,6 +93,12 @@ jobs:
               p=Path(name)
               result=json.loads((Path("/tmp/everest-results")/name).read_text())
               if name!="quarantine.json" and result["items"]:result["status"]="ready"
+              if name=="channels_validated.json":
+                  from scripts.cine_catalog_store import curate_tv
+                  prior=curate_tv(json.loads(p.read_text())["items"])
+                  result["items"]=curate_tv(result["items"])
+                  if prior and not result["items"]:
+                      raise SystemExit("TV canary failed: preserving prior published index")
               p.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
           PY
             python scripts/tablet_adapter.py --native

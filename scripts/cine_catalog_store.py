@@ -80,31 +80,50 @@ def portuguese(lang):
     return str(lang or "").strip().lower().replace("_","-") in ("por","pt","pt-br","pt-pt","pob","portuguese","português")
 def clean_title(value):
     import html
-    value=html.unescape(re.sub(r"<[^>]+>"," ",str(value or "")))
-    value=re.sub(r"(?i)\s*[\[(]?(?:1080p|720p|480p|360p|h264|x264|web-dl|dvdrip|brrip|dublado|legendado)[\])]?\s*$","",value)
+    value=html.unescape(re.sub(r"<[^>]+>"," ",str(value or ""))).replace("_"," ")
+    value=re.sub(r"(?i)\.(mp4|mkv|avi|webm|mov)\s*$","",value)
+    value=re.sub(r"(?i)\b(?:1080p|720p|480p|360p|2160p|x26[45]|h[ .]?26[45]|web[- .]?dl|webrip|dvdrip|brrip|bluray|dublado|legendado|pt[- ]br)\b"," ",value)
+    value=re.sub(r"[\[\]]"," ",value)
+    value=re.sub(r"\(\s*\)"," ",value)
     return re.sub(r"\s+"," ",value).strip(" -_.")[:150]
+def poster_ok(row):
+    try:
+        u=urllib.parse.urlsplit(row.get("poster_origin",""))
+        return (u.scheme=="https" and bool(u.hostname) and not u.username and not u.password and not u.query and not u.fragment and row.get("poster_validation")=="http200_decoded_image" and row.get("poster_verified_url")==row.get("poster_origin") and type(row.get("poster_width")) is int and type(row.get("poster_height")) is int and 64<=row["poster_width"]<=1600 and 64<=row["poster_height"]<=1600 and type(row.get("poster_bytes")) is int and 0<row["poster_bytes"]<=262144)
+    except (ValueError,TypeError):return False
 def pt_cine(row):
-    if not portuguese(row.get("audio_language")):return False
-    if not accepted(row):return False
+    if not portuguese(row.get("audio_language")) or not accepted(row) or not poster_ok(row):return False
+    if float(row["duration"])<(1080 if row["category"]=="Séries" else 3600):return False
     title=clean_title(row.get("title"))
-    if not title or re.search(r"(?i)\b(trailer|teaser|preview|sample|clip|entrevista|interview|ceremony|cerimônia|newsreel|excerpt|making.of|compilation|compilação|music video|videoclipe|full album|documentary|documentário)\b",title):return False
-    # Require a genuine film/episode classification; old untagged rows are quarantined.
+    if not title or re.search(r"(?i)\b(trailer|teaser|preview|sample|clip|entrevista|interview|ceremony|cerimônia|newsreel|excerpt|making.of|compilation|compilação|music video|videoclipe|full album|documentary|documentário|amador|test footage)\b",title):return False
+    if row.get("work_verified") is not True or row.get("work_type")!=("episode" if row["category"]=="Séries" else "film"):return False
+    if not re.fullmatch(r"(18|19|20)\d{2}",str(row.get("year",""))):return False
     return True
 def pt_tv(row):
-    return portuguese(row.get("audio_language"))
+    try:
+        return (portuguese(row.get("audio_language")) and row.get("validation") in ("runner_probe","last_known_good") and row.get("video_codec")=="h264" and row.get("profile") in ("Baseline","Constrained Baseline") and row.get("audio_codec")=="aac" and 0<int(row["width"])<=640 and 0<int(row["height"])<=360)
+    except (KeyError,ValueError,TypeError):return False
+def normalized_genre(row):
+    import unicodedata
+    t=unicodedata.normalize("NFKD",str(row.get("genre") or row.get("genres") or "").casefold())
+    t="".join(c for c in t if not unicodedata.combining(c))
+    for name,rx in (("Ação",r"\b(acao|action)\b"),("Comédia",r"\b(comedia|comedy)\b"),("Drama",r"\bdrama\b"),("Terror",r"\b(terror|horror)\b"),("Animação",r"\b(animacao|animation)\b"),("Faroeste",r"\b(faroeste|western)\b"),("Romance",r"\b(romance|romantic)\b"),("Ficção científica",r"ficcao cientifica|science fiction")):
+        if re.search(rx,t):return name
+    return "Nacional" if row.get("country")=="BR" else "Outros"
 def curate_cine(rows):
     out=[]
     for row in rows:
         if not pt_cine(row):continue
-        x=dict(row)
-        x["title"]=clean_title(x["title"])
+        x=dict(row);x["title"]=clean_title(x["title"]);x["genre"]=normalized_genre(x)
+        x["section"]=x["category"];x["type"]="series" if x["category"]=="Séries" else "movie"
         if x["category"]=="Séries":
             x["series"]=clean_title(x["series"])
             x["title"]=f'{x["series"]} — T{x["season"]:02d}E{x["episode"]:02d}'
-        # Preserve only a real image reference, never label generated placeholders as covers.
-        if not x.get("poster_origin") and str(x.get("poster","")).startswith(("https://","http://")):x["poster_origin"]=x["poster"]
+        elif not re.search(r"\("+str(x["year"])+r"\)$",x["title"]):
+            x["title"]+=f' ({x["year"]})'
+        x["poster"]=x["poster_origin"]
         out.append(x)
-    return out
+    return sorted(out,key=lambda x:(x["category"],x.get("series",x["title"]).casefold(),x.get("season",0),x.get("episode",0)))
 def curate_tv(rows):
     cats={"news":"Notícias","news;general":"Notícias","sports":"Esportes","kids":"Infantil","entertainment":"Entretenimento","movies":"Filmes","series":"Séries","music":"Música","documentary":"Documentários","general":"TV Aberta","education":"Educação","legislative":"Legislativo","religious":"Religioso","religion":"Religioso"}
     out=[]
