@@ -53,5 +53,19 @@ class Test(unittest.TestCase):
   raw="#EXTM3U\n"+"".join(f"#EXTINF:-1,Canal {i}\nhttps://x.example/{i}.m3u8\n" for i in range(150))
   with patch.object(socket,"getaddrinfo",return_value=[(2,1,6,"",("8.8.8.8",443))]):
    self.assertEqual(len(m.playlist_rows(raw,m.BR_PLAYLIST,"channels","Canais")),150)
+ def test_orphan_url_not_channel(self):
+  raw='#EXTM3U\nhttps://x.example/orphan.m3u8\n#EXTINF:-1,Canal A\nhttps://x.example/a.m3u8\nhttps://x.example/b.m3u8\n'
+  with patch.object(socket,"getaddrinfo",return_value=[(2,1,6,"",("8.8.8.8",443))]):
+   rows=m.playlist_rows(raw,m.BR_PLAYLIST,"channels","Canais")
+   self.assertEqual([x["title"] for x in rows],["Canal A"])
+ def test_fair_budget_and_dedup(self):
+  a=lambda i,line:{"id":str(i),"url":str(i),"_source_line":line}
+  rows=m.fair_candidates([a(0,0)],[a(1,1),a(2,1),a(3,1),a(1,2),a(4,2),a(5,3)],"url",4)
+  self.assertEqual([x["id"] for x in rows],["0","1","5","2"])
+  self.assertTrue(all("_source_line" not in x for x in rows))
+ def test_each_source_has_turn(self):
+  a=lambda i,line:{"id":str(i),"url":str(i),"_source_line":line}
+  rows=m.fair_candidates([], [a(1,1),a(2,1),a(3,1),a(4,2),a(5,3)],"url",3)
+  self.assertEqual([x["id"] for x in rows],["1","4","5"])
 unittest.main()
 

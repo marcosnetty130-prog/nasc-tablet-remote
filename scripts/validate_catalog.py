@@ -177,16 +177,17 @@ def expand(title,url,kind,cat,extra=None):
     return out[:MAX_ITEMS]
 
 def playlist_rows(body,base,kind,cat):
-    out=[];name="";attrs={}
+    out=[];name="";attrs={};pending=False
     for line in body.splitlines():
         line=line.strip()
-        if line.startswith("#EXTINF:"):name,attrs=extinf(line)
+        if line.startswith("#EXTINF:"):name,attrs=extinf(line);pending=True
         elif line and not line.startswith("#"):
+            if not pending:continue
             try:
                 candidate=urllib.parse.urljoin(base,line)
                 out.append(item(name,candidate,kind,attrs.get("group-title",cat),{"poster":attrs.get("tvg-logo",""),"description":attrs.get("description",""),"tvg_id":attrs.get("tvg-id","")}))
             except Exception:pass
-            name="";attrs={}
+            name="";attrs={};pending=False
     return out[:MAX_TV_PROBES if kind=="channels" else MAX_ITEMS]
 
 def manual(kind):
@@ -245,7 +246,7 @@ def manual(kind):
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         for entry,(rows,status) in zip(selected,pool.map(work,selected)):
             audit.append({"line":entry[0],"status":status,"discovered":len(rows)})
-            out.extend(rows)
+            out.extend(dict(row,_source_line=entry[0]) for row in rows)
     SOURCE_AUDIT[kind]=sorted(audit,key=lambda x:x["line"])
     return out
 
@@ -309,6 +310,27 @@ def probe(row,kind):
                 except Exception:pass
         return x,"ok"
     except Exception as e:return None,type(e).__name__
+def fair_candidates(base,manual_rows,key,limit):
+    # Keep base entries first, then round-robin across registered sources.
+    from collections import deque
+    groups={}
+    seen=set()
+    output=[]
+    def add(row):
+        u=row.get(key)
+        if not u or not row.get("id") or u in seen or len(output)>=limit:return
+        seen.add(u)
+        output.append({k:v for k,v in row.items() if k!="_source_line"})
+    for row in base:add(row)
+    for row in manual_rows:
+        groups.setdefault(row.get("_source_line",0),deque()).append(row)
+    active=deque(groups.values())
+    while active and len(output)<limit:
+        group=active.popleft()
+        add(group.popleft())
+        if group:active.append(group)
+    return output
+
 def main():
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):raise SystemExit("FFmpeg missing; preserving all catalogs")
     for kind in ("channels","movies"):
@@ -316,12 +338,8 @@ def main():
         try:previous=json.loads(dest.read_text())
         except Exception:previous={}
         base_rows=json.loads(Path(kind+".json").read_text())["items"]
-        rows=base_rows+manual(kind)
         key="url" if kind=="channels" else "url360"
-        unique={}
-        for row in rows:
-            if row.get("id") and row.get(key):unique.setdefault(row[key],row)
-        rows=list(unique.values())[:MAX_TV_PROBES if kind=="channels" else MAX_PROBES]
+        rows=fair_candidates(base_rows,manual(kind),key,MAX_TV_PROBES if kind=="channels" else MAX_PROBES)
         health={}
         if kind=="channels":
             from tv_health_check import bounded
