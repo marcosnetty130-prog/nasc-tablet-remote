@@ -4,6 +4,42 @@
   "target": 49,
   "items": [
     {
+      "id": "tv_5f169753cff70c094261",
+      "kind": "tv",
+      "country": "BR",
+      "language": "pt-BR",
+      "language_evidence": "BR/PT directory",
+      "title": "Canal Gov",
+      "logo": "https://i.imgur.com/rHPY0Yv.png",
+      "category": "Legislative",
+      "resolver": "tv",
+      "urls": [
+        "https://canalgov-stream.ebc.com.br/index.m3u8"
+      ],
+      "state": "metadata_only",
+      "authorization": "official_publisher_candidate",
+      "source_type": "iptv",
+      "source_ref": "https://canalgov-stream.ebc.com.br/index.m3u8"
+    },
+    {
+      "id": "tv_e32d17d11bc8f8b21121",
+      "kind": "tv",
+      "country": "BR",
+      "language": "pt-BR",
+      "language_evidence": "BR/PT directory",
+      "title": "TV Brasil",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvBrasil2023.png/960px-TvBrasil2023.png",
+      "category": "Undefined",
+      "resolver": "tv",
+      "urls": [
+        "https://tvbrasil-stream.ebc.com.br/index.m3u8"
+      ],
+      "state": "metadata_only",
+      "authorization": "official_publisher_candidate",
+      "source_type": "iptv",
+      "source_ref": "https://tvbrasil-stream.ebc.com.br/index.m3u8"
+    },
+    {
       "id": "tv_beb1478f9e0fb17ff96c",
       "kind": "tv",
       "country": "BR",
@@ -38,6 +74,42 @@
       "authorization": "official_publisher_candidate",
       "source_type": "iptv",
       "source_ref": "https://stream3.camara.gov.br/tv2/manifest.m3u8"
+    },
+    {
+      "id": "tv_29b0c7be038bbdf2acff",
+      "kind": "tv",
+      "country": "BR",
+      "language": "pt-BR",
+      "language_evidence": "BR/PT directory",
+      "title": "TV Cultura",
+      "logo": "https://i.ibb.co/nm0jXMM/cultura-3x.png",
+      "category": "Undefined",
+      "resolver": "tv",
+      "urls": [
+        "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8"
+      ],
+      "state": "metadata_only",
+      "authorization": "official_publisher_candidate",
+      "source_type": "iptv",
+      "source_ref": "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8"
+    },
+    {
+      "id": "tv_36f08cab0f31993f1d21",
+      "kind": "tv",
+      "country": "BR",
+      "language": "pt-BR",
+      "language_evidence": "BR/PT directory",
+      "title": "Canal Educacao",
+      "logo": "https://i.imgur.com/OOB7nrS.png",
+      "category": "Education",
+      "resolver": "tv",
+      "urls": [
+        "https://canaleducacao-stream.ebc.com.br/index.m3u8"
+      ],
+      "state": "metadata_only",
+      "authorization": "official_publisher_candidate",
+      "source_type": "iptv",
+      "source_ref": "https://canaleducacao-stream.ebc.com.br/index.m3u8"
     },
     {
       "id": "tv_e8fd9f0a117bd43ff845",
