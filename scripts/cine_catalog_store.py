@@ -93,7 +93,7 @@ def poster_ok(row):
     except (ValueError,TypeError):return False
 def pt_cine(row):
     if not portuguese(row.get("audio_language")) or not accepted(row) or not poster_ok(row):return False
-    if float(row["duration"])<(1080 if row["category"]=="Séries" else 3000):return False
+    if float(row["duration"])<(900 if row["category"]=="Séries" else 3000):return False
     title=clean_title(row.get("title"))
     if not title or re.search(r"(?i)\b(trailer|teaser|preview|sample|clip|entrevista|interview|ceremony|cerimônia|newsreel|excerpt|making.of|compilation|compilação|music video|videoclipe|full album|documentary|documentário|amador|test footage)\b",title):return False
     if row.get("work_type")!=("episode" if row["category"]=="Séries" else "film"):return False
@@ -102,7 +102,7 @@ def pt_cine(row):
     return True
 def pt_tv(row):
     try:
-        return (portuguese(row.get("audio_language")) and row.get("validation") in ("runner_probe","last_known_good") and row.get("video_codec")=="h264" and row.get("profile") in ("Baseline","Constrained Baseline") and row.get("audio_codec")=="aac" and 0<int(row["width"])<=640 and 0<int(row["height"])<=360)
+        return (portuguese(row.get("audio_language")) and row.get("validation") in ("runner_probe","last_known_good") and row.get("video_codec")=="h264" and row.get("profile") in ("Baseline","Constrained Baseline","Main") and row.get("audio_codec")=="aac" and 0<int(row["width"])<=854 and 0<int(row["height"])<=480)
     except (KeyError,ValueError,TypeError):return False
 def normalized_genre(row):
     import unicodedata

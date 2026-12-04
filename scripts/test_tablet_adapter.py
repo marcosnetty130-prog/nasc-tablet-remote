@@ -11,7 +11,7 @@ class TestAdapter(unittest.TestCase):
   k,r=from_catalog(movie(),config());self.assertEqual(k,"cine");self.assertEqual(r["origin_url"],r["url360"]);self.assertEqual(r["id"],identity(r["url360"]))
  def test_tv(self):
   k,r=from_catalog(tv(),config());self.assertEqual(k,"tv");self.assertEqual(r["selected_url"],r["url"])
- def test_tv_main_denied(self):self.assertIsNone(from_catalog(dict(tv(),profile="Main"),config()))
+ def test_tv_main_480(self):self.assertIsNotNone(from_catalog(dict(tv(),profile="Main",width=854,height=480),config()))
  def test_short_denied(self):self.assertIsNone(from_catalog(dict(movie(),duration=20),config()))
  def test_metadata_denied(self):self.assertIsNone(from_catalog(movie("https://media.example.org/embed/1"),config()))
  def test_wrong_host_denied(self):self.assertIsNone(from_catalog(movie("https://other.example.org/a.mp4"),config()))

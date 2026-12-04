@@ -17,6 +17,12 @@
       "filters": [],
       "status": "review_required",
       "description": "Lista ampla: revisar direitos e limite de importação antes de habilitar."
+    },
+    {
+      "id": "tv_por_oficial",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/languages/por.m3u",
+      "enabled": true
     }
   ],
   "movie_sources": [
@@ -38,14 +44,20 @@
       "url": "https://cinemaxx.megaembed.com",
       "enabled": false,
       "status": "unsupported_embed"
+    },
+    {
+      "id": "archive_br_films",
+      "type": "web",
+      "url": "https://archive.org/advancedsearch.php?q=%28subject%3A%22filmes+brasileiros%22+OR+language%3Apor%29+AND+mediatype%3Amovies&fl%5B%5D=identifier&rows=80&output=json",
+      "enabled": true
     }
   ],
   "policy": {
     "audio_language": "pt",
     "minimum_film_seconds": 3000,
-    "minimum_episode_seconds": 1080,
+    "minimum_episode_seconds": 900,
     "cinema_max_height": 480,
-    "tv_max_height": 360,
+    "tv_max_height": 480,
     "require_verified_work": false,
     "require_decoded_poster": true,
     "approved_only": true,

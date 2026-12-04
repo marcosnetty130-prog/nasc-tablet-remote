@@ -32,7 +32,7 @@ def from_catalog(row,registry):
         if store.pt_cine(clean):return kind,clean
     else:
         try:
-            if not (clean["video_codec"]=="h264" and clean["profile"] in ("Baseline","Constrained Baseline") and clean["audio_codec"]=="aac" and type(clean["width"]) is int and type(clean["height"]) is int and 0<clean["width"]<=640 and 0<clean["height"]<=360):return None
+            if not (clean["video_codec"]=="h264" and clean["profile"] in ("Baseline","Constrained Baseline","Main") and clean["audio_codec"]=="aac" and type(clean["width"]) is int and type(clean["height"]) is int and 0<clean["width"]<=854 and 0<clean["height"]<=480):return None
         except KeyError:return None
         if not store.pt_tv(clean):return None
         clean.update(url=url,selected_url=url,category=clean["category"] or "Canais")

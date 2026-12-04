@@ -92,11 +92,19 @@ jobs:
           for name in ("channels_validated.json","movies_validated.json","quarantine.json"):
               p=Path(name)
               result=json.loads((Path("/tmp/everest-results")/name).read_text())
+              if name=="movies_validated.json":
+                  prior=json.loads(p.read_text())["items"]
+                  by_id={x["id"]:x for x in prior}
+                  by_id.update({x["id"]:x for x in result["items"]})
+                  result["items"]=list(by_id.values())[:2000]
               if name!="quarantine.json" and result["items"]:result["status"]="ready"
               if name=="channels_validated.json":
                   from scripts.cine_catalog_store import curate_tv
                   prior=curate_tv(json.loads(p.read_text())["items"])
-                  result["items"]=curate_tv(result["items"])
+                  fresh=curate_tv(result["items"])
+                  by_id={x["id"]:x for x in prior}
+                  by_id.update({x["id"]:x for x in fresh})
+                  result["items"]=list(by_id.values())[:100]
                   if prior and not result["items"]:
                       raise SystemExit("TV canary failed: preserving prior published index")
               p.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
