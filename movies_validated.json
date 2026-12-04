@@ -1,76 +1,76 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T03:53:21.554506+00:00",
+  "generated_utc": "2026-12-04T03:55:05.071885+00:00",
   "status": "no_compatible_sources",
   "items": [],
   "rejected": [
     {
       "id": "everest_safety_in_offices",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_basic_typing_1",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_six_murderous_beliefs",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_forty_years_of_human_service",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_safety_harm_hides",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_pipeline_to_the_clouds",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_news_parade_of_1945",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_folgers_11",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_BoulderD1931",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_gilbert_slot_racers",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_soundie_4",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_FarSpeak1935",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_soundie_6",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_Careofth1949",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_ScottiesTiss",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_kentucky_pioneers",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     },
     {
       "id": "everest_ShowEmth1954",
-      "reason": "audio_language_not_portuguese"
+      "reason": "work_or_poster_not_reviewed"
     }
   ],
   "source_audit": [
@@ -81,23 +81,8 @@
     },
     {
       "line": -101,
-      "status": "no_direct_media",
-      "discovered": 0
-    },
-    {
-      "line": 11,
-      "status": "no_direct_media",
-      "discovered": 0
-    },
-    {
-      "line": 16,
-      "status": "http_404",
-      "discovered": 0
-    },
-    {
-      "line": 20,
-      "status": "http_404",
-      "discovered": 0
+      "status": "registry_disabled",
+      "source_id": "archive_public_domain"
     }
   ],
   "probe_count": 17
