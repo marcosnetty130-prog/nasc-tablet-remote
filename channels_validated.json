@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-04T10:02:48.275638+00:00",
+  "generated_utc": "2026-12-04T12:20:02.714609+00:00",
   "status": "ready",
   "items": [
     {
@@ -22,7 +22,7 @@
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_sample_rate": "48000",
-      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/c4ed213a-112a-4a86-b98c-cd76b9216498:TUL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
+      "selected_url": "https://dai.google.com/linear/hls/pa/event/1XSOdtQ0SH2G8OEmEfGgjQ/stream/aeec4744-520f-4088-baa5-0e72d0c2303a:TUL/variant/38cbb5fdcb3f7656595f37d8ed4a031d/bandwidth/623100.m3u8",
       "display_aspect_ratio": "16:9",
       "audio_language": "por"
     },
@@ -286,7 +286,7 @@
     },
     {
       "id": "tv_camara",
-      "reason": "TimeoutExpired"
+      "reason": "audio_language_not_portuguese"
     },
     {
       "id": "tvbrasil_ebc",
