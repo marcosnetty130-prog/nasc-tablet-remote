@@ -1,1 +1,7 @@
-# Fontes antigas desativadas pelo modo de qualidade. Use sources.json.
+# NASC — canais de TV
+# Uma URL HTTPS por linha. Linhas vazias e comentários são ignorados.
+# Cadastre apenas mídia que você está autorizado a baixar/retransmitir.
+# Novos domínios precisam de autorização em catalog/custom_sources.json (txt_authorizations).
+# Não insira cookies, senhas, tokens, URLs assinadas ou endereços privados.
+# Guia: GUIA_MINHAS_FONTES.md
+
