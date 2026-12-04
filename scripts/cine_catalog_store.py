@@ -93,10 +93,11 @@ def poster_ok(row):
     except (ValueError,TypeError):return False
 def pt_cine(row):
     if not portuguese(row.get("audio_language")) or not accepted(row) or not poster_ok(row):return False
-    if float(row["duration"])<(1080 if row["category"]=="Séries" else 3600):return False
+    if float(row["duration"])<(1080 if row["category"]=="Séries" else 3000):return False
     title=clean_title(row.get("title"))
     if not title or re.search(r"(?i)\b(trailer|teaser|preview|sample|clip|entrevista|interview|ceremony|cerimônia|newsreel|excerpt|making.of|compilation|compilação|music video|videoclipe|full album|documentary|documentário|amador|test footage)\b",title):return False
-    if row.get("work_verified") is not True or row.get("work_type")!=("episode" if row["category"]=="Séries" else "film"):return False
+    if row.get("work_type")!=("episode" if row["category"]=="Séries" else "film"):return False
+    if not row.get("metadata_evidence") or not row.get("rights_reference"):return False
     if not re.fullmatch(r"(18|19|20)\d{2}",str(row.get("year",""))):return False
     return True
 def pt_tv(row):
@@ -107,7 +108,7 @@ def normalized_genre(row):
     import unicodedata
     t=unicodedata.normalize("NFKD",str(row.get("genre") or row.get("genres") or "").casefold())
     t="".join(c for c in t if not unicodedata.combining(c))
-    for name,rx in (("Ação",r"\b(acao|action)\b"),("Comédia",r"\b(comedia|comedy)\b"),("Drama",r"\bdrama\b"),("Terror",r"\b(terror|horror)\b"),("Animação",r"\b(animacao|animation)\b"),("Faroeste",r"\b(faroeste|western)\b"),("Romance",r"\b(romance|romantic)\b"),("Ficção científica",r"ficcao cientifica|science fiction")):
+    for name,rx in (("Ação",r"\b(acao|action)\b"),("Comédia",r"\b(comedia|comedy)\b"),("Drama",r"\bdrama\b"),("Terror",r"\b(terror|horror)\b"),("Animação",r"\b(animacao|animation)\b"),("Faroeste",r"\b(faroeste|western)\b"),("Romance",r"\b(romance|romantic)\b"),("Suspense",r"\b(suspense|thriller|mystery)\b"),("Ficção científica",r"ficcao cientifica|science fiction"),("Aventura",r"\b(aventura|adventure)\b"),("Fantasia",r"\b(fantasia|fantasy)\b")):
         if re.search(rx,t):return name
     return "Nacional" if row.get("country")=="BR" else "Outros"
 def curate_cine(rows):

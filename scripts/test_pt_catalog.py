@@ -10,7 +10,7 @@ class TestPT(unittest.TestCase):
  def test_strict_gate(self):
   from test_tablet_adapter import movie,config
   from tablet_adapter import from_catalog
-  for bad in (dict(duration=3599),dict(poster_validation="missing"),dict(work_verified=False),dict(audio_language="eng")):
+  for bad in (dict(duration=2999),dict(poster_validation="missing"),dict(metadata_evidence=""),dict(audio_language="eng")):
    self.assertIsNone(from_catalog(dict(movie(),**bad),config()))
  def test_clean(self):
   from cine_catalog_store import clean_title

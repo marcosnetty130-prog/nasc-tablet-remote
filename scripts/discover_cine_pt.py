@@ -15,7 +15,7 @@ def license_ok(x):
  return bool(re.fullmatch(r"https?://(?:www\.)?creativecommons\.org/(?:publicdomain/(?:mark|zero)/1\.0|licenses/(?:by|by-sa)/[234]\.0)/?",str(x)))
 def qualifies(x):
  d=number(x.get("duration"));series=x.get("category")=="Séries"
- return math.isfinite(d) and d>=(900 if series else 2700) and (not series or bool(x.get("series")) and isinstance(x.get("season"),int) and x["season"]>=0 and isinstance(x.get("episode"),int) and x["episode"]>0)
+ return math.isfinite(d) and d>=(1080 if series else 3000) and (not series or bool(x.get("series")) and isinstance(x.get("season"),int) and x["season"]>=0 and isinstance(x.get("episode"),int) and x["episode"]>0)
 def inspect(doc,series):
  ident=doc.get("identifier","")
  if not re.fullmatch(r"[A-Za-z0-9_.-]{1,160}",ident):return []
@@ -27,7 +27,7 @@ def inspect(doc,series):
   rows=[]
   for f in data.get("files",[]):
    name=str(f.get("name",""));d=number(f.get("length"));w=number(f.get("width"));h=number(f.get("height"))
-   if not name.lower().endswith(".mp4") or d<(900 if series else 2700) or not (0<w<=854 and 0<h<=480):continue
+   if not name.lower().endswith(".mp4") or d<(1080 if series else 3000) or not (0<w<=854 and 0<h<=480):continue
    ep=re.search(r"(?i)(.*?)\b(?:S|T)(\d{1,2})\s*E(\d{1,3})\b",title+" "+name)
    if series and not ep:continue
    url="https://archive.org/download/"+urllib.parse.quote(ident,safe="")+"/"+urllib.parse.quote(name,safe="")
@@ -50,6 +50,9 @@ def probe(row):
   if not re.search(r"frame=\s*[1-9]\d*",p.stderr) or "black_start:" in p.stderr or "silence_start:" in p.stderr:return None
   from cine_catalog_store import portuguese
   if not portuguese(a.get("tags",{}).get("language","und")):return None
+  from validate_catalog import reviewed_cinema
+  row=reviewed_cinema(row)
+  if row is None:return None
   return dict(row,width=v["width"],height=v["height"],video_codec="h264",audio_codec=a["codec_name"],profile=v["profile"],direct_stream=True,validation="runner_probe",playback="verified",audio_language=a.get("tags",{}).get("language","und"))
  except Exception:return None
 def main():
@@ -61,7 +64,7 @@ def main():
  for series,collection in [(False,"feature_films"),(True,"classic_tv"),(False,"moviesandfilms"),(True,"television")]:
   cur=state["collections"][collection]
   if cur["done"]:continue
-  q="mediatype:movies AND collection:"+collection+" AND (language:por OR language:Portuguese OR language:pt) AND licenseurl:*publicdomain*"
+  q="mediatype:movies AND collection:"+collection+" AND (language:por OR language:Portuguese OR language:pt)"
   params=urllib.parse.urlencode({"q":q,"fl[]":["identifier","title"],"rows":pagination.PAGE_SIZE,"page":cur["page"],"output":"json","sort[]":"identifier asc"},doseq=True)
   try:docs=read("https://archive.org/advancedsearch.php?"+params)["response"]["docs"]
   except Exception as e:print("PAGE_RETRY",collection,type(e).__name__,flush=True);continue

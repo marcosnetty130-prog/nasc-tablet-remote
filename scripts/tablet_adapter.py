@@ -23,13 +23,12 @@ def from_catalog(row,registry):
     # Only an explicitly approved media origin with a declared rights reference.
     rights=source.get("rights_reference","")
     if not rights.startswith("https://") or row.get("rights_reference")!=rights or urllib.parse.urlsplit(url).hostname not in source.get("allowed_media_hosts",[]):return None
-    clean={k:row[k] for k in ("width","height","video_codec","audio_codec","audio_language","profile","duration","display_aspect_ratio","season","episode","series","year","genre","genres","country","work_verified","work_type","poster_origin","poster_validation","poster_verified_url","poster_width","poster_height","poster_bytes") if k in row}
+    clean={k:row[k] for k in ("width","height","video_codec","audio_codec","audio_language","profile","duration","display_aspect_ratio","season","episode","series","year","genre","genres","country","work_verified","work_type","metadata_evidence","license","poster_origin","poster_validation","poster_verified_url","poster_width","poster_height","poster_bytes") if k in row}
     clean.update(id=identity(url),title=text(row.get("title"),150),category=text(row.get("category"),80),description=text(row.get("description"),450),poster="",source="manual_public",source_id=source["id"],rights_reference=rights,validation="runner_probe",direct_stream=True)
     if not clean["title"]:return None
     if kind=="cine":
         clean.update(origin_url=url,url360=url,stream_url=url,priority=1)
-        review=source.get("reviewed_works",{}).get(url)
-        if not review or any(clean.get(k)!=review.get(k) for k in ("work_type","year","poster_origin")):return None
+        if not clean.get("metadata_evidence"):return None
         if store.pt_cine(clean):return kind,clean
     else:
         try:

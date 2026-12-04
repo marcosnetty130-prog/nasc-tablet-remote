@@ -4,22 +4,22 @@
     "feature_films": {
       "page": 1,
       "offset": 0,
-      "done": true
+      "done": false
     },
     "classic_tv": {
       "page": 1,
       "offset": 0,
-      "done": true
+      "done": false
     },
     "moviesandfilms": {
       "page": 1,
-      "offset": 6,
+      "offset": 0,
       "done": false
     },
     "television": {
       "page": 1,
       "offset": 0,
-      "done": true
+      "done": false
     }
   }
 }

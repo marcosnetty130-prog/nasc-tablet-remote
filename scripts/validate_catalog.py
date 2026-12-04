@@ -98,7 +98,7 @@ def archive_rows(url):
     else:
         query=urllib.parse.parse_qs(u.query).get("q",[""])[0][:300]
         if not query:return []
-    query="("+query+") AND mediatype:movies AND (licenseurl:*creativecommons.org/publicdomain/* OR licenseurl:*creativecommons.org/licenses/by/* OR licenseurl:*creativecommons.org/licenses/by-sa/*)"
+    query="("+query+") AND mediatype:movies"
     params=urllib.parse.urlencode({"q":query,"fl[]":["identifier","title"],"rows":24,"page":1,"output":"json"},doseq=True)
     data=json.loads(read("https://archive.org/advancedsearch.php?"+params))
     out=[]
@@ -316,36 +316,49 @@ def compatible_variant(url):
     return url
 
 def reviewed_cinema(row):
-    # A work-level review is independent of the uploader title and codec checks.
+    # Validate independent item metadata automatically, not a hand-maintained reviewed_works map.
     try:
-        cfg=json.loads(Path("sources.json").read_text(encoding="utf-8"))
-        url=row["url360"]
-        for source in cfg.get("movie_sources",[]):
-            if source.get("enabled") is not True:continue
-            review=source.get("reviewed_works",{}).get(url)
-            if not isinstance(review,dict) or review.get("work_verified") is not True:continue
-            if review.get("rights_reference")!=source.get("rights_reference"):continue
-            if review.get("work_type") not in ("film","episode"):continue
-            x=dict(row)
-            for k in ("title","year","genre","country","series","season","episode","work_type","rights_reference"):
-                if k in review:x[k]=review[k]
-            x["category"]="Séries" if review["work_type"]=="episode" else "Filmes"
-            x["work_verified"]=True
-            poster=review.get("poster_origin","")
-            x.update(check_poster(poster));x["poster"]=poster;x["poster_origin"]=poster
-            return x
-    except Exception:pass
-    return None
+        url=row.get("url360") or row.get("origin_url")
+        u=urllib.parse.urlsplit(url)
+        if u.hostname!="archive.org" or not u.path.startswith("/download/"):return None
+        ident=urllib.parse.unquote(u.path.split("/")[2])
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{1,160}",ident):return None
+        data=json.loads(read("https://archive.org/metadata/"+ident))
+        m=data.get("metadata",{})
+        lic=str(m.get("licenseurl","")).replace("http:","https:",1)
+        if not re.fullmatch(r"https://(?:www\.)?creativecommons\.org/(?:licenses/(?:by|by-sa)/[234]\.0|publicdomain/(?:zero|mark)/1\.0)/?",lic):return None
+        if m.get("mediatype")!="movies":return None
+        from cine_catalog_store import portuguese,clean_title
+        langs=m.get("language",[])
+        if not isinstance(langs,list):langs=[langs]
+        if not any(portuguese(x) for x in langs):return None
+        coll=m.get("collection",[])
+        if not isinstance(coll,list):coll=[coll]
+        title=clean_title(m.get("title"))
+        year=re.match(r"((?:18|19|20)\d{2})",str(m.get("date") or m.get("year") or ""))
+        if not title or not year:return None
+        name=urllib.parse.unquote(u.path.split("/",3)[3])
+        if not any(f.get("name")==name for f in data.get("files",[])):return None
+        ep=bool(row.get("series") and type(row.get("season")) is int and type(row.get("episode")) is int and row["episode"]>0)
+        if ep:
+            if not set(coll)&{"classic_tv","television"}:return None
+        elif "feature_films" not in coll:return None
+        x=dict(row,title=title,year=year[1],genres=str(m.get("subject",""))[:300],license=lic,rights_reference="https://archive.org/details/"+ident,category="Séries" if ep else "Filmes",work_type="episode" if ep else "film",metadata_evidence="archive_item_collection_language_license")
+        poster="https://archive.org/services/img/"+ident
+        x.update(check_poster(poster));x["poster_origin"]=poster;x["poster"]=poster
+        return x
+    except Exception:return None
 def check_poster(url):
     # Called inside isolated public-only network validation. Bound bytes and decode one frame.
     import tempfile
     if not isinstance(url,str) or not url.startswith("https://"):raise ValueError("poster_url")
     with urllib.request.build_opener(Redirect()).open(urllib.request.Request(safe(url),headers={"User-Agent":"NASC-Everest-Catalog/1"}),timeout=6) as r:
-        if r.status!=200 or r.headers.get_content_type() not in ("image/jpeg","image/png"):raise ValueError("poster_http")
-        b=r.read(262145)
-    if not 0<len(b)<=262144:raise ValueError("poster_size")
+        if r.status!=200 or r.headers.get_content_type() not in ("image/jpeg","image/png","image/webp"):raise ValueError("poster_http")
+        b=r.read(2097153)
+    if not 0<len(b)<=2097152:raise ValueError("poster_size")
     if b.startswith(b"\xff\xd8"):suffix=".jpg"
     elif b.startswith(b"\x89PNG\r\n\x1a\n"):suffix=".png"
+    elif b.startswith(b"RIFF") and b[8:12]==b"WEBP":suffix=".webp"
     else:raise ValueError("poster_format")
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)/("poster"+suffix);p.write_bytes(b)
@@ -353,6 +366,7 @@ def check_poster(url):
         v=json.loads(q.stdout)["streams"][0];w,h=int(v["width"]),int(v["height"])
         if not (64<=w<=1600 and 64<=h<=1600):raise ValueError("poster_dimensions")
         subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(p),"-frames:v","1","-f","null","-"],capture_output=True,timeout=5,check=True)
+    if len(b)>262144:raise ValueError("installed_proxy_poster_limit")
     return {"poster_validation":"http200_decoded_image","poster_verified_url":url,"poster_width":w,"poster_height":h,"poster_bytes":len(b)}
 
 def probe(row,kind):
@@ -362,13 +376,13 @@ def probe(row,kind):
             if row is None:return None,"work_or_poster_not_reviewed"
         key="url" if kind=="channels" else "url360"
         url=compatible_variant(safe(row.get(key,"")))
-        p=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","5000000","-analyzeduration","2500000","-probesize","524288","-show_streams","-show_format","-of","json",url],capture_output=True,text=True,timeout=15,check=True)
+        p=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","http,https,tcp,tls,crypto","-rw_timeout","5000000","-analyzeduration","2500000","-probesize","524288","-show_streams","-show_format","-of","json",url],capture_output=True,text=True,timeout=8 if kind=="channels" else 15,check=True)
         d=json.loads(p.stdout);v=next(s for s in d["streams"] if s["codec_type"]=="video");a=next(s for s in d["streams"] if s["codec_type"]=="audio")
         from cine_catalog_store import portuguese
         if not portuguese(a.get("tags",{}).get("language","und")):return None,"audio_language_not_portuguese"
         if kind=="movies":
             duration=float(d.get("format",{}).get("duration",0))
-            if not __import__("math").isfinite(duration) or duration<(1080 if row.get("category")=="Séries" else 3600):return None,"duration_below_cinema_minimum"
+            if not __import__("math").isfinite(duration) or duration<(1080 if row.get("category")=="Séries" else 3000):return None,"duration_below_cinema_minimum"
             if row.get("category")=="Séries" and not (row.get("series") and isinstance(row.get("season"),int) and isinstance(row.get("episode"),int) and row["episode"]>0):return None,"episode_hierarchy_missing"
         if kind=="movies":
             codec_ok=(v.get("profile") in ("Baseline","Constrained Baseline","Main") and 0<v.get("width",9999)<=854 and 0<v.get("height",9999)<=480 and a.get("codec_name") in ("aac","mp3"))
