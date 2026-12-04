@@ -228,7 +228,7 @@ const twistLocal = "http://192.168.0.81:8787"
 const twistLoop = "http://127.0.0.1:8081/twist/"
 var twistHost=regexp.MustCompile("^(?:[a-z0-9-]+\\.trycloudflare\\.com|[a-z0-9-]+\\.(?:app\\.lhr\\.life|lhr\\.life|lhr\\.rocks|lhrtunnel\\.link)|[a-f0-9]{10,40}\\.localhost\\.run)$")
 var twistToken=regexp.MustCompile("^[A-Za-z0-9_-]{43,128}$")
-var twistPath=regexp.MustCompile("^(?:tv\\.json|cine\\.json|queue\\.json|art\\.png|art/[A-Za-z0-9_-]{1,80}\\.jpg|media/[A-Za-z0-9_-]{1,80}/(?:index\\.m3u8|video\\.mp4|seg[0-9]{8}\\.ts)|release/[A-Za-z0-9_-]{1,80}|yt/[A-Za-z0-9_-]{11}/(?:index\\.m3u8|seg[0-9]{8}\\.ts))$")
+var twistPath=regexp.MustCompile("^(?:tv\\.json|cine\\.json|queue\\.json|art\\.png|art/[A-Za-z0-9_-]{1,80}\\.jpg|media/[A-Za-z0-9_-]{1,80}/(?:index\\.m3u8|video\\.mp4|seg[0-9]{8}\\.ts)|release/[A-Za-z0-9_-]{1,80}|yt/[A-Za-z0-9_-]{11}/(?:index\\.m3u8|video\\.mp4|seg[0-9]{8}\\.ts))$")
 var twistSeg=regexp.MustCompile("^seg[0-9]{8}\\.ts$")
 type twistDiscovery struct { Schema int `json:"schema"`; Origin string `json:"origin"`; Issued int64 `json:"issued_at"`; Expires int64 `json:"expires_at"`; Signature string `json:"signature"` }
 func twistVerify(raw,key []byte,now int64)(twistDiscovery,error){
