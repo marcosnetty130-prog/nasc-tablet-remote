@@ -11,6 +11,11 @@ CAP=4_000_000_000
 ID=re.compile(r"[A-Za-z0-9_-]{1,80}")
 SEG=re.compile(r"seg[0-9]{8}\.ts")
 YT=re.compile(r"[A-Za-z0-9_-]{11}")
+def manifest_buffer_ready(body,min_seconds=0,min_segments=2):
+    segments=re.findall(rb"#EXTINF:([0-9]+(?:\.[0-9]+)?),",body)
+    if not segments:return False
+    if b"#EXT-X-ENDLIST" in body:return True
+    return len(segments)>=min_segments and sum(float(x) for x in segments)>=min_seconds
 class Bridge:
  def __init__(self,base=BASE,canary=False):
   self.base=base;self.conf=base/"config";self.work=base/"cache"/("qa_hls" if canary else "production_hls")
@@ -68,7 +73,7 @@ class Bridge:
    if row.get("mode")=="remux" and row.get("codec_verified") is True:a+=["-c","copy"]
    else:a+=["-vf",f"scale={w}:{h}:force_original_aspect_ratio=decrease:force_divisible_by=2,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24","-c:v","libx264","-profile:v","baseline","-level:v","3.0","-pix_fmt","yuv420p","-preset","ultrafast","-threads","1","-b:v","650k" if row["group"]=="tv" else "850k","-maxrate","1000k","-bufsize","1800k","-g","72","-keyint_min","24","-sc_threshold","0","-force_key_frames","expr:gte(t,if(lt(n_forced,4),n_forced,3+3*(n_forced-3)))","-c:a","aac","-ar","44100","-ac","2","-b:a","96k"]
    self.epoch=int(time.time())%90_000_000
-   a+=["-f","hls","-hls_init_time","1","-hls_time","3","-hls_list_size","3","-hls_delete_threshold","8","-hls_flags","delete_segments+independent_segments+temp_file","-start_number",str(self.epoch),"-hls_segment_filename",str(self.work/"seg%08d.ts"),str(self.work/"index.m3u8")]
+   a+=["-f","hls","-hls_init_time","1","-hls_time","3","-hls_list_size","12","-hls_delete_threshold","8","-hls_flags","delete_segments+independent_segments+temp_file","-start_number",str(self.epoch),"-hls_segment_filename",str(self.work/"seg%08d.ts"),str(self.work/"index.m3u8")]
    self.proc=await asyncio.create_subprocess_exec(*a,stdout=asyncio.subprocess.DEVNULL,stderr=asyncio.subprocess.DEVNULL)
    self.active=ident;self.last=time.monotonic()
  async def cleanup(self):
@@ -86,7 +91,7 @@ class Bridge:
     p=self.work/"index.m3u8"
     if p.is_file():
      b=p.read_bytes()
-     if b.count(b"#EXTINF:")>=5 or (b"#EXT-X-ENDLIST" in b and b"#EXTINF:" in b):return b
+     if manifest_buffer_ready(b,min_segments=5):return b
     if not self.proc or self.proc.returncode is not None:break
    await asyncio.sleep(.5)
   raise web.HTTPServiceUnavailable(text="buffer unavailable")
