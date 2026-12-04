@@ -46,14 +46,15 @@ def main():
             origins=[]
             def read():
                 for line in p.stdout:
-                    m=re.search(r"([a-zA-Z0-9-]+\.(?:lhr\.life|lhr\.rocks|localhost\.run|lhrtunnel\.link))\s+tunneled with tls termination,\s+https://\1(?:\s|$)",line,re.I)
-                    if m:
-                        origins.append("https://"+m.group(1));print("TUNNEL_ASSIGNED_HOST",m.group(1),flush=True)
+                    # Accept only the random tunnel domains, never support/admin links.
+                    for host in re.findall(r"https://([a-zA-Z0-9-]+\.(?:lhr\.life|lhr\.rocks|lhrtunnel\.link))(?![a-zA-Z0-9.-])",line,re.I):
+                        if "https://"+host not in origins:
+                            origins.append("https://"+host);print("TUNNEL_ASSIGNED_HOST",host,flush=True)
             threading.Thread(target=read,daemon=True).start()
             for _ in range(15):
                 if p.poll() is not None or origins:break
                 time.sleep(2)
-            if not origins:raise RuntimeError("no public origin")
+            if not origins:raise RuntimeError("no assigned tunnel hostname")
             origin=origins[-1]
             for attempt in range(5):
                 try:verify(origin);break
@@ -69,7 +70,7 @@ def main():
                 if origins[-1]!=origin:
                     origin=origins[-1];verify(origin)
                 publish(origin)
-        except Exception as e:print("TUNNEL_RETRY",type(e).__name__,getattr(e,"code",""),flush=True)
+        except Exception as e:print("TUNNEL_RETRY",type(e).__name__,getattr(e,"code",""),str(e) if isinstance(e,RuntimeError) else "",flush=True)
         finally:
             if p and p.poll() is None:
                 p.terminate()
