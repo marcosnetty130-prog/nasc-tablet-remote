@@ -1,0 +1,63 @@
+"""Authenticated lazy bridge adapter for the existing on-device HLS engine."""
+import argparse, asyncio, json, time
+from pathlib import Path
+from aiohttp import web
+from lazy_catalog import resolve
+from stream_production_rc import Bridge
+class LazyBridge(Bridge):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.cfg=json.loads((self.base/"catalog_sources.json").read_text())
+        self.resolve_lock=asyncio.Lock()
+        self.attempts={}
+        self.pending={}
+    def rows(self):
+        rows=super().rows()
+        index=self.base/"catalog_index.json"
+        if not index.exists():return rows
+        for r in json.loads(index.read_text())["items"]:
+            if r.get("state")!="metadata_only" or r.get("language")!="pt-BR":continue
+            if r.get("authorization") not in ("official_publisher_candidate","item_license_declared"):continue
+            i=r["id"]
+            if i in rows:continue
+            rows[i]=dict(r,group=r["kind"],lazy=True)
+        return rows
+    async def start(self,ident,row):
+        if not row.get("lazy"):return await super().start(ident,row)
+        async with self.resolve_lock:
+            if self.active==ident and self.proc and (self.proc.returncode is None or (self.work/"index.m3u8").exists()):
+                self.last=time.monotonic();return
+            if self.yt_active or (self.active and time.monotonic()-self.last<90):raise web.HTTPServiceUnavailable(text="busy")
+            try: urls=await asyncio.wait_for(asyncio.to_thread(resolve,row,self.cfg),25)
+            except Exception:raise web.HTTPBadGateway(text="catalog resolution failed")
+            if not urls:raise web.HTTPBadGateway(text="no eligible source")
+            self.pending[ident]=list(urls[:3]);self.attempts[ident]=row
+            await self.next_source(ident)
+    async def next_source(self,ident):
+        if not self.pending.get(ident):raise web.HTTPBadGateway(text="sources unavailable")
+        row=self.attempts[ident];u=self.pending[ident].pop(0)
+        await super().start(ident,dict(row,url=u,trusted_publisher_manifest=True,mode="transcode"))
+    async def ready(self,ident):
+        try:return await super().ready(ident)
+        except web.HTTPServiceUnavailable:
+            async with self.resolve_lock:
+                if self.active!=ident or not self.pending.get(ident):raise
+                async with self.lock:await self.stop()
+                await self.next_source(ident)
+            return await super().ready(ident)
+    def app(self):
+        app=super().app()
+        async def catalog(r):
+            self.auth(r.match_info["token"]);kind=r.match_info["kind"]
+            if kind not in ("tv","cine"):raise web.HTTPNotFound()
+            items=[{k:v for k,v in x.items() if k in ("id","title","logo","poster","category","duration","series","season","episode","state")} for x in self.rows().values() if x["group"]==kind]
+            return web.json_response({"state":"metadata_only_not_playback_verified","items":items})
+        async def status(r):
+            index=[x for x in self.rows().values() if x.get("lazy")]
+            return web.json_response({"service":"nasc-twist","mode":"lazy_catalog","indexed":{k:sum(x["group"]==k for x in index) for k in ("tv","cine")},"max_concurrent":1,"playback_homologated":False})
+        app.router.add_get("/catalog/{token}/{kind}",catalog)
+        app.router.add_get("/lazy-health",status)
+        return app
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8787);p.add_argument("--bind",default="127.0.0.1");a=p.parse_args()
+    web.run_app(LazyBridge().app(),host=a.bind,port=a.port,access_log=None,handler_cancellation=True)
