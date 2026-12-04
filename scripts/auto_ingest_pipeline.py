@@ -2,6 +2,7 @@
 """Authorized public HTTPS movie download intake. No credentials, DRM bypass, torrents or arbitrary crawling.
 The default mode fetches the configured manifest, ranks candidates and stages receipts only.
 """
+import fcntl
 import argparse, hashlib, http.client, ipaddress, json, os, re, shutil, socket, ssl, subprocess, tempfile, time
 from html.parser import HTMLParser
 from pathlib import Path
@@ -196,7 +197,7 @@ def plan(row,src,page):
         try:public_url(poster,src["allowed_hosts"])
         except ValueError:poster=""
     identity=src["id"]+"|"+title.casefold()+"|"+str(year)
-    return {"id":"custom_"+hashlib.sha256(identity.encode()).hexdigest()[:20],"source_id":src["id"],"title":title,"description":clean(row.get("description"),800),"year":year,"genres":[clean(x,80) for x in genres[:12]],"poster":poster,"language":lang,"language_evidence":evidence or ("source_item_language:"+lang),"rights_reference":clean(src["rights_reference"],500),"candidates":sorted(seen.values(),key=lambda x:x["rank"])}
+    return {"work_type":"film","id":"custom_"+hashlib.sha256(identity.encode()).hexdigest()[:20],"source_id":src["id"],"title":title,"description":clean(row.get("description"),800),"year":year,"genres":[clean(x,80) for x in genres[:12]],"poster":poster,"language":lang,"language_evidence":evidence or ("source_item_language:"+lang),"rights_reference":clean(src["rights_reference"],500),"candidates":sorted(seen.values(),key=lambda x:x["rank"])}
 def probe(path,item):
     p=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","file","-show_streams","-show_format","-of","json",str(path)],capture_output=True,timeout=20)
     if p.returncode or p.stderr:raise ValueError("ffprobe_error")
@@ -206,7 +207,7 @@ def probe(path,item):
     if a is None and len(aud)==1 and normlang(aud[0].get("tags",{}).get("language")) in ("","und") and item["language"] in PT:a=aud[0]
     if not v or not a:raise ValueError("missing_pt_audio_or_video")
     dur=float(d["format"].get("duration",0))
-    if not 3000<=dur<=21600:raise ValueError("duration")
+    if not (900 if item.get("work_type")=="episode" else 3000)<=dur<=21600:raise ValueError("duration")
     sample=subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-protocol_whitelist","file","-i",str(path),"-map","0:"+str(v["index"]),"-map","0:"+str(a["index"]),"-t","3","-f","null","-"],capture_output=True,timeout=30)
     if sample.returncode:raise ValueError("decode_sample")
     return {"video_index":v["index"],"audio_index":a["index"],"duration":dur,"video":v.get("codec_name"),"audio":a.get("codec_name"),"height":v.get("height"),"audio_language":normlang(a.get("tags",{}).get("language")) or "und","sample_decoded":True}
@@ -226,7 +227,7 @@ def encode(input_path,output_path,q,budget):
     return {"duration":duration,"bytes":output_path.stat().st_size,"profile":"H.264 Constrained Baseline L3.0 / AAC-LC 44100 stereo","width":854,"height":480,"sample_decoded":True}
 def used(root):
     return sum(p.stat().st_size for p in root.glob("*.mp4") if p.is_file())
-def stage_one(item,src,base,convert=False):
+def _stage_one(item,src,base,convert=False):
     # Intentionally stage-only: no catalog or source_ledger mutation until the actual site adapter is reviewed.
     root=base/"cache/everest_preconvert";root.mkdir(parents=True,exist_ok=True,mode=0o700)
     stage=base/"catalog/custom_ingest";stage.mkdir(parents=True,exist_ok=True,mode=0o700)
@@ -259,22 +260,41 @@ def stage_one(item,src,base,convert=False):
         except Exception as e:
             print("CUSTOM_CANDIDATE_REJECTED",item["id"],type(e).__name__,flush=True)
     return None
+def stage_one(item,src,base,convert=False,promotion=False):
+    root=base/"cache/everest_preconvert";root.mkdir(parents=True,exist_ok=True,mode=0o700)
+    with (root/".preconvert.lock").open("a") as lock:
+        try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:return None
+        if promotion:
+            from custom_promotion import promote,local_receipt,read
+            row={"id":item["id"],"authorization":"authorized_download","resolver":"custom_cache","language":"pt-BR","custom_source_id":src["id"]}
+            if local_receipt(base,row):return None
+            staged=root/(item["id"]+".staged.mp4")
+            receipt=base/"catalog/custom_ingest"/(item["id"]+".json")
+            result=read(receipt) if staged.is_file() else _stage_one(item,src,base,True)
+            if result and staged.is_file():
+                promote(base,item,src,staged,result)
+                print("CUSTOM_PROMOTION_PASS",item["id"],flush=True)
+                return result
+            return None
+        return _stage_one(item,src,base,convert)
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--base",type=Path,default=BASE);p.add_argument("--config-file",type=Path);p.add_argument("--probe-one",action="store_true");p.add_argument("--convert-one",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--base",type=Path,default=BASE);p.add_argument("--config-file",type=Path);p.add_argument("--probe-one",action="store_true");p.add_argument("--convert-one",action="store_true");p.add_argument("--promote",action="store_true");a=p.parse_args()
     os.umask(0o077);raw=a.config_file.read_bytes() if a.config_file else get(CONFIG,["raw.githubusercontent.com"],MAX_CONFIG)[0]
     if len(raw)>MAX_CONFIG:raise ValueError("config_size")
-    sources=validate_config(json.loads(raw));plans=[]
+    sources=validate_config(json.loads(raw));plans=[];promoted=False
     for src in sources:
         try:
             raw,typ,page=get(src["url"],src["allowed_hosts"],MAX_CONFIG)
             for row in item_rows(raw,typ,page,src):
                 item=plan(row,src,page)
                 if not item:continue
-                if a.probe_one or a.convert_one:stage_one(item,src,a.base,a.convert_one)
+                if a.promote and not promoted:promoted=bool(stage_one(item,src,a.base,True,True))
+                elif a.probe_one or a.convert_one:stage_one(item,src,a.base,a.convert_one)
                 plans.append({k:v for k,v in item.items() if k!="candidates"}|{"candidate_count":len(item["candidates"]),"candidate_hints":[{k:c[k] for k in ("height_hint","size_hint","language_hint")} for c in item["candidates"]]})
                 if len(plans)>=100:break
                 if a.probe_one or a.convert_one:break
         except Exception as e:print("CUSTOM_SOURCE_REJECTED",src["id"],type(e).__name__,flush=True)
-    atomic(a.base/"catalog/custom_ingest_plan.json",{"schema":1,"checked_at":time.time(),"enabled_sources":len(sources),"plans":plans,"promotion_enabled":False})
+    atomic(a.base/"catalog/custom_ingest_plan.json",{"schema":1,"checked_at":time.time(),"enabled_sources":len(sources),"plans":plans,"promotion_enabled":a.promote})
     print("CUSTOM_PLAN_OK",len(sources),len(plans),flush=True)
 if __name__=="__main__":main()
