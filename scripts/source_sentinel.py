@@ -1,5 +1,5 @@
 """Bounded source root sentinel; source liveness never proves media eligibility."""
-import argparse, concurrent.futures as F, json, os, socket, time, urllib.request as R, urllib.error as E
+import argparse, fcntl, concurrent.futures as F, json, os, socket, time, urllib.request as R, urllib.error as E
 from pathlib import Path
 from source_ledger import atomic,seed,source_state,report
 def check(src):
@@ -18,7 +18,7 @@ def check(src):
         if isinstance(e.reason,TimeoutError):return "timeout","timeout"
         return "root_error",type(e.reason).__name__
     except Exception as e:return "root_error",type(e).__name__
-def run(base):
+def _run(base):
     now=time.time();path=base/"catalog/source_ledger.json"
     cfg=json.loads((base/"catalog_sources.json").read_text())
     old=json.loads(path.read_text()) if path.exists() else None
@@ -42,6 +42,10 @@ def run(base):
     atomic(path,d);r=report(d);atomic(base/"catalog/source_coverage.json",r)
     print("SOURCE_SENTINEL_OK",json.dumps(r,ensure_ascii=False),flush=True)
     return r
+def run(base):
+    with (base/"catalog/ledger_write.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        return _run(base)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--base",type=Path,default=Path.home()/"nasc-twist");a=p.parse_args()
     os.umask(0o077);run(a.base)
