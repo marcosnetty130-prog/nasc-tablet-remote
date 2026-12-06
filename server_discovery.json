@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://origins-melbourne-reforms-ceo.trycloudflare.com",
-  "issued_at": 1796530185,
-  "expires_at": 1796551785,
-  "signature": "d5866596a7c197e00068cc214e523050f70e1dd032c4a545b85b07fc92d115f5"
+  "origin": "https://95155f850a0023.app.lhr.life",
+  "issued_at": 1796531933,
+  "expires_at": 1796553533,
+  "signature": "f47abd408947ad19df736332f8afe9c19f939fe675505cabb6abf57f917dba6a"
 }
