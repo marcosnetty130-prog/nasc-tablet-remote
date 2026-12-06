@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://outlined-public-goto-wars.trycloudflare.com",
-  "issued_at": 1796517123,
-  "expires_at": 1796538723,
-  "signature": "d1c69e47f8e4ff685262f953e389beaf823390ef026d57e6533fde41fd37b3c1"
+  "origin": "https://regions-problems-appeals-hundreds.trycloudflare.com",
+  "issued_at": 1796517611,
+  "expires_at": 1796539211,
+  "signature": "c11fa3e4d14d25a0f0f2038abd03f2b38ee2173066ac4908d09a9a1fd8f5cd02"
 }
