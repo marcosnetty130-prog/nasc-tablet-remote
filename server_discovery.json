@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://vessel-cyber-weblogs-aerospace.trycloudflare.com",
-  "issued_at": 1796590444,
-  "expires_at": 1796612044,
-  "signature": "70c4062b60822187cf49767e5cc49bd36577c1a9a401efa8a35f601754fd9c7f"
+  "origin": "https://572a168b541f8a.app.lhr.life",
+  "issued_at": 1796590603,
+  "expires_at": 1796612203,
+  "signature": "ab934c7efc22dbbafd35e97f779d45a9693c80df7023a033f6778cc277e67a8e"
 }
