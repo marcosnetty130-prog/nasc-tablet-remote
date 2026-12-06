@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "origin": "https://revealed-maui-bite-plenty.trycloudflare.com",
-  "issued_at": 1796564399,
-  "expires_at": 1796585999,
-  "signature": "1e57b4dd24c2092aa67349804ce6fb42fe64589199f482a32f7662b2141550a5"
+  "issued_at": 1796575213,
+  "expires_at": 1796596813,
+  "signature": "b64fe31dde60a0b5b596de3cb83e1261ed7340189c68265ec05ec462940f3378"
 }
