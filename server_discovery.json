@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://02878efe41ff5b.app.lhr.life",
-  "issued_at": 1796590830,
-  "expires_at": 1796612430,
-  "signature": "d5783cd65f21ff90517b7300f766c42369823c8a69071109fd90433467f6a536"
+  "origin": "https://wisdom-halloween-crest-bibliographic.trycloudflare.com",
+  "issued_at": 1796590930,
+  "expires_at": 1796612530,
+  "signature": "cef4760a5fadfb7f83ba56e3e76e66c06894a0315ed56570adec01b1026e1b8d"
 }
