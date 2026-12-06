@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "origin": "https://wiki-procedure-phil-fioricet.trycloudflare.com",
-  "issued_at": 1796595272,
-  "expires_at": 1796681672,
-  "signature": "LLWffLz2V1ZOUT+weSAdPyP7AASSHOe5XRn7eFlg5+eH4VsvoGBnQNsrnX2Szy4G5V6lx5Z1Cceao9lVA/yECA==",
+  "origin": "https://age-linking-expo-cookie.trycloudflare.com",
+  "issued_at": 1796595622,
+  "expires_at": 1796682022,
+  "signature": "QhcnmgsqhDGs9X5iFS26nYHSHGPh3NBSE5Zu3/I1wDQrXOw5pVfrjbEyxL5EniNVRIRJeTjvZVXkSTCXKD3jAA==",
   "standby": "https://symptoms-numbers-updated-sufficient.trycloudflare.com",
-  "pair_signature": "I24NKRAehlqR5SWnCzgFCuRRBjPZfQqbL7UvNHuNgVouzjOd0zBCw2DyfZXo33NEcigSWs1ld85bHvlJlepGDw=="
+  "pair_signature": "IEIcwmNnKnDVl3nX5BwDuXrqSi0g54lR4jP2+Sk3mbRVgCsQLra99h128GWmLcEY3WYq6pLIPsTK9Ft8Ha/TDQ=="
 }
