@@ -34,7 +34,7 @@ jobs:
           from urllib.parse import urlsplit
           p=pathlib.Path(os.environ["RUNNER_TEMP"])/"catalog_index.json"
           rows=json.loads(p.read_text())["items"]
-          for kind,limit in (("tv",49),("cine",300)):
+          for kind,limit in (("tv",120),("cine",300)):
               items=[x for x in rows if x["kind"]==kind and x["state"]=="metadata_only"]
               target=pathlib.Path("data/catalog_"+kind+".json")
               old=json.loads(target.read_text())["items"] if target.exists() else []
