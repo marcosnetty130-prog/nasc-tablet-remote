@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "state": "metadata_only",
-  "target": 120,
+  "target": 49,
   "items": [
     {
       "id": "tv_36f08cab0f31993f1d21",
@@ -9,7 +9,7 @@
       "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
-      "language_evidence": "BR/PT directory",
+      "language_evidence": "BR playlist metadata; audio language not independently verified",
       "title": "Canal Educacao",
       "logo": "https://i.imgur.com/OOB7nrS.png",
       "category": "Education",
@@ -20,7 +20,13 @@
       "state": "metadata_only",
       "authorization": "official_publisher_candidate",
       "source_type": "iptv",
-      "source_ref": "https://canaleducacao-stream.ebc.com.br/index.m3u8"
+      "source_ref": "https://canaleducacao-stream.ebc.com.br/index.m3u8",
+      "normalized_name": "canal educacao",
+      "play_mode": "transcode",
+      "transcode_profile": "dl16_hls_360p",
+      "probe_status": "green_g9_metadata",
+      "publication_ready": false,
+      "network": null
     },
     {
       "id": "tv_5f169753cff70c094261",
@@ -28,7 +34,7 @@
       "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
-      "language_evidence": "BR/PT directory",
+      "language_evidence": "BR playlist metadata; audio language not independently verified",
       "title": "Canal Gov",
       "logo": "https://i.imgur.com/rHPY0Yv.png",
       "category": "Legislative",
@@ -39,7 +45,13 @@
       "state": "metadata_only",
       "authorization": "official_publisher_candidate",
       "source_type": "iptv",
-      "source_ref": "https://canalgov-stream.ebc.com.br/index.m3u8"
+      "source_ref": "https://canalgov-stream.ebc.com.br/index.m3u8",
+      "normalized_name": "canal gov",
+      "play_mode": "transcode",
+      "transcode_profile": "dl16_hls_360p",
+      "probe_status": "green_g9_metadata",
+      "publication_ready": false,
+      "network": null
     },
     {
       "id": "tv_e32d17d11bc8f8b21121",
@@ -47,7 +59,7 @@
       "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
-      "language_evidence": "BR/PT directory",
+      "language_evidence": "BR playlist metadata; audio language not independently verified",
       "title": "TV Brasil",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvBrasil2023.png/960px-TvBrasil2023.png",
       "category": "Undefined",
@@ -58,7 +70,13 @@
       "state": "metadata_only",
       "authorization": "official_publisher_candidate",
       "source_type": "iptv",
-      "source_ref": "https://tvbrasil-stream.ebc.com.br/index.m3u8"
+      "source_ref": "https://tvbrasil-stream.ebc.com.br/index.m3u8",
+      "normalized_name": "tv brasil",
+      "play_mode": "transcode",
+      "transcode_profile": "dl16_hls_360p",
+      "probe_status": "green_g9_metadata",
+      "publication_ready": false,
+      "network": "TV Brasil"
     },
     {
       "id": "tv_29b0c7be038bbdf2acff",
@@ -66,7 +84,7 @@
       "source_id": "iptv_org_br",
       "country": "BR",
       "language": "pt-BR",
-      "language_evidence": "BR/PT directory",
+      "language_evidence": "BR playlist metadata; audio language not independently verified",
       "title": "TV Cultura",
       "logo": "https://i.ibb.co/nm0jXMM/cultura-3x.png",
       "category": "Undefined",
@@ -77,7 +95,13 @@
       "state": "metadata_only",
       "authorization": "official_publisher_candidate",
       "source_type": "iptv",
-      "source_ref": "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8"
+      "source_ref": "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8",
+      "normalized_name": "tv cultura",
+      "play_mode": "transcode",
+      "transcode_profile": "dl16_hls_360p",
+      "probe_status": "green_g9_metadata",
+      "publication_ready": false,
+      "network": "Cultura"
     },
     {
       "id": "tv_beb1478f9e0fb17ff96c",
@@ -96,45 +120,9 @@
       "state": "metadata_only",
       "authorization": "official_publisher_candidate",
       "source_type": "iptv",
-      "source_ref": "https://stream3.camara.gov.br/tv1/manifest.m3u8"
-    },
-    {
-      "id": "tv_5c38c701ae06b88b663e",
-      "kind": "tv",
-      "source_id": "iptv_org_br",
-      "country": "BR",
-      "language": "pt-BR",
-      "language_evidence": "BR/PT directory",
-      "title": "TV Camara 2",
-      "logo": "https://i.imgur.com/dHrUG1R.png",
-      "category": "Legislative",
-      "resolver": "tv",
-      "urls": [
-        "https://stream3.camara.gov.br/tv2/manifest.m3u8"
-      ],
-      "state": "metadata_only",
-      "authorization": "official_publisher_candidate",
-      "source_type": "iptv",
-      "source_ref": "https://stream3.camara.gov.br/tv2/manifest.m3u8"
-    },
-    {
-      "id": "tv_e8fd9f0a117bd43ff845",
-      "kind": "tv",
-      "source_id": "iptv_org_br",
-      "country": "BR",
-      "language": "pt-BR",
-      "language_evidence": "BR/PT directory",
-      "title": "Canal Libras",
-      "logo": "https://i.imgur.com/LnWWKzP.png",
-      "category": "General",
-      "resolver": "tv",
-      "urls": [
-        "https://canallibras-stream.ebc.com.br/mux_video_ts/index-1.m3u8"
-      ],
-      "state": "metadata_only",
-      "authorization": "official_publisher_candidate",
-      "source_type": "iptv",
-      "source_ref": "https://canallibras-stream.ebc.com.br/mux_video_ts/index-1.m3u8"
+      "source_ref": "https://stream3.camara.gov.br/tv1/manifest.m3u8",
+      "play_mode": "transcode",
+      "probe_status": "green_g9_metadata"
     }
   ]
 }
