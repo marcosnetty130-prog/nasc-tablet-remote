@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://c26bd82967e5e1.app.lhr.life",
-  "issued_at": 1796653298,
-  "expires_at": 1796674898,
-  "signature": "5eef5457cc7f3c80fd9203ea6946c1872c8ef8247975abec4fc6c82ffe1dc951"
+  "origin": "https://fare-implications-mileage-spice.trycloudflare.com",
+  "issued_at": 1796653785,
+  "expires_at": 1796675385,
+  "signature": "7cc48942005770da9db7be86df9e22f6f683308a1091b30967914de51152f42a"
 }
