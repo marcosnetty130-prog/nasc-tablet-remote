@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "origin": "https://age-linking-expo-cookie.trycloudflare.com",
+  "issued_at": 1796683275,
+  "expires_at": 1796769675,
+  "signature": "hjWUvkDK8DMTAeh/H5LM7KcxsVGRX9YyaBPnRnmJWFrxKuFxDEg85tfxUAlEi+UURLAHqEFMZ3LfFsyd1dpYCA==",
   "standby": "https://covering-illustration-distribute-drug.trycloudflare.com",
-  "issued_at": 1796630073,
-  "expires_at": 1796716473,
-  "signature": "oGy2MgHOIyyvEknE6p+84L674oy1g84mME3/jigSQ4ep6qUQIgm9dLIFUcQ16P2PEGDnLe304zmEe9J6YGVeAA==",
-  "pair_signature": "V1U2Rb3jeLNP51Pc+f+/bgj83CHN6IsX9OYi0gqHP/a7uaiCH1u0ajB7A1EwoYmHylWDp5Kt9V1OHfobilYcDw=="
+  "pair_signature": "QpD9Naz5FRhTj42R3leV/UN89JQq+8G5EGoscsuQ7mQdVhRWFEhvSVwuAqehzxtVQOfgjdG+usczjDofJDzmDw=="
 }
