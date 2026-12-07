@@ -2,8 +2,8 @@
   "schema": 1,
   "collections": {
     "feature_films": {
-      "page": 2,
-      "offset": 24,
+      "page": 3,
+      "offset": 0,
       "done": false
     },
     "classic_tv": {
@@ -13,12 +13,12 @@
     },
     "moviesandfilms": {
       "page": 2,
-      "offset": 18,
+      "offset": 24,
       "done": false
     },
     "television": {
       "page": 2,
-      "offset": 18,
+      "offset": 24,
       "done": false
     }
   }
