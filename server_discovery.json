@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "origin": "https://fare-implications-mileage-spice.trycloudflare.com",
-  "issued_at": 1796675404,
-  "expires_at": 1796697004,
-  "signature": "cbc8196333718775a194d872fb631b48775fa90947dfeb9af4f6c710718fec4b"
+  "issued_at": 1796686213,
+  "expires_at": 1796707813,
+  "signature": "6de00ff812e8c04ba86c2cbae4b7921c37c9cf9a215325cbceedca15586496ad"
 }
