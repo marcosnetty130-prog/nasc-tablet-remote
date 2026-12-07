@@ -6,7 +6,7 @@
       "type": "m3u_remote",
       "category": "tv",
       "policy": "publisher_review",
-      "unique_ids": 388,
+      "unique_ids": 381,
       "http": 200,
       "status": "metadata_discovered"
     },
@@ -15,7 +15,7 @@
       "type": "m3u_remote",
       "category": "tv",
       "policy": "discovery_only",
-      "unique_ids": 343,
+      "unique_ids": 339,
       "http": 200,
       "status": "metadata_discovered"
     },
@@ -71,7 +71,7 @@
       "type": "m3u_remote",
       "category": "tv",
       "policy": "discovery_only",
-      "unique_ids": 2668,
+      "unique_ids": 2667,
       "http": 200,
       "status": "metadata_discovered"
     },
