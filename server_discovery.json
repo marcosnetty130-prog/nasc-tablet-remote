@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://mounts-got-consult-hobby.trycloudflare.com",
-  "issued_at": 1796650476,
-  "expires_at": 1796672076,
-  "signature": "8f783fe377862d5f45dda0f53fff1157b09fec2d78bf50491c2e0ab8758c9ca4"
+  "origin": "https://625740ff590720.app.lhr.life",
+  "issued_at": 1796653229,
+  "expires_at": 1796674829,
+  "signature": "f8d11092e5dfa8288e0a34384d724a33924120238308a6f0c151abf3c81a0cef"
 }
