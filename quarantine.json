@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-06T18:22:29.632792+00:00",
+  "generated_utc": "2026-12-07T00:46:34.867702+00:00",
   "items": [
     {
       "id": "tv_senado",
@@ -11,19 +11,19 @@
     {
       "id": "tv_camara_senado",
       "title": "TV Senado (Câmara)",
-      "reason": "timeout_3s",
+      "reason": "http_404",
       "status": "QUARANTINE"
     },
     {
       "id": "tv_camara",
       "title": "TV Câmara",
-      "reason": "timeout_3s",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
       "id": "tvbrasil_ebc",
       "title": "TV Brasil",
-      "reason": "audio_language_not_portuguese",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
