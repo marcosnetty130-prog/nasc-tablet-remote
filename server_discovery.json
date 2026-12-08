@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://view-equilibrium-consider-forecast.trycloudflare.com",
-  "issued_at": 1796741167,
-  "expires_at": 1796762767,
-  "signature": "6908eafc8fff6217d562c1c34372443b6b6935094e09e68ee063bee8442e7f93"
+  "origin": "https://43c69ccc8f4351.app.lhr.life",
+  "issued_at": 1796773130,
+  "expires_at": 1796794730,
+  "signature": "e4135ba4c34179131d4c15ecc61847620e80fa8575a205d2c317da95f5aa645d"
 }
