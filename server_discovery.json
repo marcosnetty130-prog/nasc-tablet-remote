@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "origin": "https://faced-get-approximately-met.trycloudflare.com",
-  "issued_at": 1796698316,
-  "expires_at": 1796719916,
-  "signature": "94885c5d5287e66e39e9f94757ec6ad1b02409569028eefe1e049e22b0d7061b"
+  "issued_at": 1796709125,
+  "expires_at": 1796730725,
+  "signature": "3e6fd27fa11d74e7bad9ce6d5876de30086d0b21ec6216f61ef5ed211884f633"
 }
