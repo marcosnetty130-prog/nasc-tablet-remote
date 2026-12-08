@@ -4,7 +4,7 @@
     "feature_films": {
       "page": 3,
       "offset": 0,
-      "done": false
+      "done": true
     },
     "classic_tv": {
       "page": 1,
@@ -12,13 +12,13 @@
       "done": true
     },
     "moviesandfilms": {
-      "page": 2,
-      "offset": 24,
+      "page": 3,
+      "offset": 0,
       "done": false
     },
     "television": {
-      "page": 2,
-      "offset": 24,
+      "page": 3,
+      "offset": 0,
       "done": false
     }
   }
