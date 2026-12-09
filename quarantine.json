@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-08T20:59:33.897069+00:00",
+  "generated_utc": "2026-12-09T05:21:18.960986+00:00",
   "items": [
     {
       "id": "tv_senado",
@@ -17,13 +17,13 @@
     {
       "id": "tv_camara",
       "title": "TV Câmara",
-      "reason": "audio_language_not_portuguese",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
       "id": "tvbrasil_ebc",
       "title": "TV Brasil",
-      "reason": "audio_language_not_portuguese",
+      "reason": "TimeoutExpired",
       "status": "QUARANTINE"
     },
     {
