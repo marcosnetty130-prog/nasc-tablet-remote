@@ -13,12 +13,12 @@
     },
     "moviesandfilms": {
       "page": 3,
-      "offset": 12,
-      "done": false
+      "offset": 0,
+      "done": true
     },
     "television": {
       "page": 3,
-      "offset": 12,
+      "offset": 18,
       "done": false
     }
   }
