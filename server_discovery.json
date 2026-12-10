@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://tobago-endless-ping-tires.trycloudflare.com",
-  "issued_at": 1796863857,
-  "expires_at": 1796885457,
-  "signature": "97c5c4dcfdc463214c4ed761315872e5b16705eca33c2b7c3f8a775627eddb47"
+  "origin": "https://2edb87429f743a.app.lhr.life",
+  "issued_at": 1796865261,
+  "expires_at": 1796886861,
+  "signature": "e047a0cf22a55de3195c18a15499769fc7756eef8bcbd62abba1adf9ea3aff04"
 }
