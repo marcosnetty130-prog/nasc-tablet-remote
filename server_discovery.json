@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://0a08aa2869ae42.app.lhr.life",
-  "issued_at": 1796987725,
-  "expires_at": 1797009325,
-  "signature": "7613f227040861bcd15e37a162ecb08fbfec7f6c0d1fe127ac0578ba79f8d43d"
+  "origin": "https://simple-dis-wide-foundation.trycloudflare.com",
+  "issued_at": 1796987793,
+  "expires_at": 1797009393,
+  "signature": "5653505e4fedb77890f0f51d1c20cfa539158f643a6a285aaaf3b6f390186533"
 }
