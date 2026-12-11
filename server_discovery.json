@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://desperate-identifier-jpeg-paste.trycloudflare.com",
-  "issued_at": 1797020177,
-  "expires_at": 1797041777,
-  "signature": "6884f89613b64a3f75a07ae3d09121d41ce5d325b4369f73d42fdc48ee403ab7"
+  "origin": "https://1c5e39af83cd17.app.lhr.life",
+  "issued_at": 1797022945,
+  "expires_at": 1797044545,
+  "signature": "35fffa89229f1710197f333e4f4d0647349b01e91e127188d3ff285d90f12212"
 }
