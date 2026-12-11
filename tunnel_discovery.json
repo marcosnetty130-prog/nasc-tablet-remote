@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "origin": "https://taste-tanks-blackjack-superb.trycloudflare.com",
-  "issued_at": 1796902972,
-  "expires_at": 1796989372,
-  "signature": "hoVIhhMCCbB4MixigAHUVSfBDEQReWkx05QNTVKtoP68Zyw85czrYa1Gp0e8l1voLaeoJOW09pxsYKOu8BlqAA==",
+  "issued_at": 1796967781,
+  "expires_at": 1797054181,
+  "signature": "2APKZ10yi+4B13ELO5gLCjLWNiPw+5S4h7PtY3r2Gz0or2VnGNHPdUJaFyLzdHpZwwaV53RhCTfRsqzrgWBJAQ==",
   "standby": "https://bidder-reading-journals-caring.trycloudflare.com",
-  "pair_signature": "dk5wykFyuLzFDbwAMjD/dcBXcNoDdmgq6HBJBX2e20zTqyMipY9qwMmfJyABHPLdOml8GqtOylt3zHbQBtBxCQ=="
+  "pair_signature": "jkhpwFxfhQoTGu9LywFhYB4AwDiMi+BWDEoAnGD48TN6SxUieJDLqQ1NwQ7MvcaAfIYoBPZFqHVxiicY12M5CQ=="
 }
