@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "origin": "https://scout-limousines-player-additionally.trycloudflare.com",
-  "issued_at": 1797045357,
-  "expires_at": 1797066957,
-  "signature": "16d2ab3bcb8461fd880937f916f5cb0dcd76b43cda9eacbaf5086c8b84a81342"
+  "origin": "https://a44dd9ed7c11b0.app.lhr.life",
+  "issued_at": 1797051606,
+  "expires_at": 1797073206,
+  "signature": "b5f3f08f89c1f9c07e4c712471b0cd10ffed811ab1a961726946692bf45bc2d8"
 }
